@@ -1,7 +1,7 @@
 import { createTheme, colors } from "@mui/material";
 
 /*
- * 기본 테마 정의
+ * 기본 테마 정의 인터페이스
  */
 declare module "@mui/material/styles" {
   interface Theme {
@@ -17,26 +17,26 @@ declare module "@mui/material/styles" {
 }
 
 /**
- * 커스텀 색상
+ * 커스텀 색상 인터페이스 - 특정 이름의 색상 추가 시 사용
  */
 declare module "@mui/material/styles/createPalette" {
   interface Palette {
-    reserve: Palette['primary'];
+    reserve: Palette["primary"];
   }
   interface PaletteOptions {
-    reserve: PaletteOptions['primary'];
+    reserve: PaletteOptions["primary"];
   }
 }
 
 /**
- * 색상과 폰트 정의
+ * 색상과 폰트 등 기본적인 테마 정의
  */
 const theme = createTheme({
   status: {
     danger: "#e53e3e",
   },
   typography: {
-    fontFamily:"NanumSquareNeo",
+    fontFamily: "NanumSquareNeo",
   },
   palette: {
     primary: {
@@ -46,8 +46,8 @@ const theme = createTheme({
       main: "#277DFD",
     },
     reserve: {
-      main: "#27FD96"
-    }
+      main: "#27FD96",
+    },
   },
 });
 
