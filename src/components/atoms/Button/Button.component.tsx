@@ -51,18 +51,6 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
       lineHeight: `${lh}px`,
       letterSpacing: `${ls}px`,
       flex: "0 0 auto",
-
-      "&.primary": {
-        backgroundColor: theme.palette.primary,
-      },
-      "&.secondary": {
-        backgroundColor: "var(--green)",
-        color: "var(--black)",
-      },
-      "&.basic": {
-        backgroundColor: "var(--blue)",
-        color: "var(--white)",
-      },
     };
   }
 );
@@ -73,7 +61,7 @@ export const Button: FC<StyledButtonProps> = ({
   ...rest
 }) => {
   return (
-    <StyledButton btnSize={btnSize} {...rest}>
+    <StyledButton disableRipple btnSize={btnSize} {...rest}>
       {children}
     </StyledButton>
   );

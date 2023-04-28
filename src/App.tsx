@@ -1,14 +1,20 @@
 import { ThemeProvider } from "@emotion/react";
-import { StyledButton } from "./components";
+import { Button, StyledButton } from "./components";
 import theme from "./theme";
 
 function App() {
   return (
     <div className="App">
       <ThemeProvider theme={theme}>
-        <StyledButton variant="contained" className="primary" btnSize={30}>
+        <Button variant="contained" color="primary" btnSize={30}>
           버튼1
-        </StyledButton>
+        </Button>
+        <Button variant="contained" color="secondary" btnSize={40}>
+          버튼2
+        </Button>
+        <Button variant="contained" color="reserve" btnSize={54}>
+          버튼3
+        </Button>
       </ThemeProvider>
     </div>
   );

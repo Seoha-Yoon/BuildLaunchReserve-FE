@@ -16,15 +16,39 @@ declare module "@mui/material/styles" {
   }
 }
 
+/**
+ * 커스텀 색상
+ */
+declare module "@mui/material/styles/createPalette" {
+  interface Palette {
+    reserve: Palette['primary'];
+  }
+  interface PaletteOptions {
+    reserve: PaletteOptions['primary'];
+  }
+}
+
+/**
+ * 색상과 폰트 정의
+ */
 const theme = createTheme({
   status: {
     danger: "#e53e3e",
+  },
+  typography: {
+    fontFamily:"NanumSquareNeo",
   },
   palette: {
     primary: {
       main: "#FD2769",
     },
+    secondary: {
+      main: "#277DFD",
+    },
+    reserve: {
+      main: "#27FD96"
+    }
   },
-  spacing: (factor: any) => `${factor}dp`,
 });
+
 export default theme;

@@ -4,3 +4,13 @@ export interface StyledButtonProps extends ButtonProps {
   btnSize?: 30 | 40 | 54 | number;
   disabled?: boolean;
 }
+
+/**
+ * 버튼 색상에 커스텀 색상 추가
+ */
+declare module '@mui/material/Button' {
+  interface ButtonPropsColorOverrides {
+    reserve: true;
+  }
+}
+
