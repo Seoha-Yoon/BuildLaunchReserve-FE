@@ -1,7 +1,6 @@
 import { ThemeProvider } from "@emotion/react";
-import { Button, Image, StyledButton } from "./components";
 import theme from "./theme";
-import { ReservationCompleteMain } from "./components/templates";
+import { ReservationCompleteMain } from "./components";
 
 function App() {
   return (

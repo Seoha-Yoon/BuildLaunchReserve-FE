@@ -1,29 +1,19 @@
 import { createTheme, colors } from "@mui/material";
 
-/*
- * 기본 테마 정의 인터페이스
- */
-declare module "@mui/material/styles" {
-  interface Theme {
-    status: {
-      danger: string;
-    };
-  }
-  interface ThemeOptions {
-    status: {
-      danger: React.CSSProperties["color"];
-    };
-  }
-}
-
 /**
  * 커스텀 색상 인터페이스 - 특정 이름의 색상 추가 시 사용
  */
-declare module "@mui/material/styles/createPalette" {
-  interface Palette {
+declare module "@mui/material/styles" {
+  interface CustomPalette {
     reserve: Palette["primary"];
+    gray: {
+      deep: string;
+      medium: string;
+      light: string;
+    };
   }
-  interface PaletteOptions {
+  interface Palette extends CustomPalette {}
+  interface PaletteOptions extends CustomPalette {
     reserve: PaletteOptions["primary"];
   }
 }
@@ -32,9 +22,6 @@ declare module "@mui/material/styles/createPalette" {
  * 색상과 폰트 등 기본적인 테마 정의
  */
 const theme = createTheme({
-  status: {
-    danger: "#e53e3e",
-  },
   typography: {
     fontFamily: "NanumSquareNeo",
   },
@@ -47,6 +34,11 @@ const theme = createTheme({
     },
     reserve: {
       main: "#27FD96",
+    },
+    gray: {
+      deep: "#4E4E4E",
+      medium: "#DDDDDD",
+      light: "#EBEBEB",
     },
   },
 });

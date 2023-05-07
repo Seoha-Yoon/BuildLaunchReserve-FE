@@ -8,7 +8,6 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
     const br: number = 100; // borderRadius
     let bh: number = btnSize ? btnSize : 18; // height
     let bw: number = 100;
-    let pd: string = "0"; // padding
     let fw: number = 400; // fontWeight
     let fs: number = 16; // fontSize
     let lh: number = 16; // lineHeight
@@ -17,24 +16,21 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
     switch (btnSize) {
       case 30: {
         bw = 90;
-        pd = "8px 20px";
-        fw = 700;
+        fw = 400;
         fs = 14;
         lh = 20;
         break;
       }
       case 40: {
         bw = 120;
-        pd = "14px 24px";
-        fw = 700;
+        fw = 400;
         fs = 16;
         lh = 18;
         break;
       }
       case 54: {
         bw = 150;
-        pd = "8px 20px";
-        fw = 700;
+        fw = 400;
         fs = 16;
         lh = 20;
         break;
@@ -51,6 +47,8 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
       lineHeight: `${lh}px`,
       letterSpacing: `${ls}px`,
       flex: "0 0 auto",
+      boxShadow: "none",
+      padding: "0",
     };
   }
 );
