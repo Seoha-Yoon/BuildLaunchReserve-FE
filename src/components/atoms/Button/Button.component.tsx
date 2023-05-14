@@ -1,10 +1,9 @@
 import { styled } from "@mui/material";
-import React, { FC } from "react";
 import MuiButton from "@mui/material/Button";
 import { StyledButtonProps } from "./Button.type";
 
 export const StyledButton = styled(MuiButton)<StyledButtonProps>(
-  ({ btnSize, theme }) => {
+  ({ btnSize }) => {
     const br = 100; // borderRadius
     const bh: number = btnSize || 18; // height
     let bw = 100;
@@ -60,11 +59,7 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
   }
 );
 
-export const Button: FC<StyledButtonProps> = ({
-  btnSize,
-  children,
-  ...rest
-}) => (
+export const Button = ({ btnSize, children, ...rest }: StyledButtonProps) => (
   <StyledButton disableRipple btnSize={btnSize} {...rest}>
     {children}
   </StyledButton>

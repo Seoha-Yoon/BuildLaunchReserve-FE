@@ -11,6 +11,7 @@ const App = () => (
           path="/reservation-complete"
           element={<ReservationCompleteMain />}
         />
+        <Route path="/" element={<ReservationCompleteMain />} />
       </Routes>
     </ThemeProvider>
   </div>

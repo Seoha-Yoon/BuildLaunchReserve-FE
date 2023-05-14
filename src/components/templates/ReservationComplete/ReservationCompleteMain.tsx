@@ -29,7 +29,7 @@ const ConfirmInfoMessage = styled(Typography)(({ theme }) => ({
   color: theme.palette.gray.deep,
 }));
 
-const ButtonWrapper = styled(Grid)(({ theme }) => ({
+const ButtonWrapper = styled(Grid)(() => ({
   justifyContent: "center",
   alignItems: "center",
 }));
