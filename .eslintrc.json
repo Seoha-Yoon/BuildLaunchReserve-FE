@@ -24,13 +24,13 @@
   "plugins": ["@typescript-eslint"],
   "rules": {
     "react/react-in-jsx-scope": "off",
-    "react/jsx-props-no-spreading": "off", // TODO descide later
+    "react/jsx-props-no-spreading": "off",
     "react/jsx-filename-extension": [
       2,
       { "extensions": ["js", ".jsx", ".ts", ".tsx"] }
     ],
-    "@typescript-eslint/no-unused-vars": "off", // TODO change to error later
-    "@typescript-eslint/no-empty-interface": "warn", // TODO descide later
+    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/no-empty-interface": "off",
     "react/function-component-definition": [
       "error",
       {
