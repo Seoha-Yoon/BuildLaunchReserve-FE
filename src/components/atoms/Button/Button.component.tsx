@@ -1,17 +1,17 @@
 import { styled } from "@mui/material";
-import { StyledButtonProps } from "./Button.type";
 import React, { FC } from "react";
 import MuiButton from "@mui/material/Button";
+import { StyledButtonProps } from "./Button.type";
 
 export const StyledButton = styled(MuiButton)<StyledButtonProps>(
   ({ btnSize, theme }) => {
-    const br: number = 100; // borderRadius
-    let bh: number = btnSize ? btnSize : 18; // height
-    let bw: number = 100;
-    let fw: number = 400; // fontWeight
-    let fs: number = 16; // fontSize
-    let lh: number = 16; // lineHeight
-    let ls: number = 0; // letterSpacing
+    const br = 100; // borderRadius
+    const bh: number = btnSize || 18; // height
+    let bw = 100;
+    let fw = 400; // fontWeight
+    let fs = 16; // fontSize
+    let lh = 16; // lineHeight
+    const ls = 0; // letterSpacing
 
     switch (btnSize) {
       case 30: {
@@ -32,6 +32,13 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
         bw = 150;
         fw = 400;
         fs = 16;
+        lh = 20;
+        break;
+      }
+      default: {
+        bw = 90;
+        fw = 400;
+        fs = 14;
         lh = 20;
         break;
       }
@@ -57,12 +64,10 @@ export const Button: FC<StyledButtonProps> = ({
   btnSize,
   children,
   ...rest
-}) => {
-  return (
-    <StyledButton disableRipple btnSize={btnSize} {...rest}>
-      {children}
-    </StyledButton>
-  );
-};
+}) => (
+  <StyledButton disableRipple btnSize={btnSize} {...rest}>
+    {children}
+  </StyledButton>
+);
 
 export default Button;

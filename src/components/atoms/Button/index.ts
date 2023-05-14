@@ -1,2 +1,2 @@
-export * from './Button.component';
-export * from './Button.type';
+export * from "./Button.component";
+export * from "./Button.type";
