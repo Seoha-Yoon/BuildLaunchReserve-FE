@@ -47,7 +47,7 @@ const ConfirmInfoMessage = styled(Typography)(({ theme }) => ({
   color: theme.palette.gray[400],
 }));
 
-const ButtonWrapper = styled(Grid)(() => ({
+const ButtonWrapper = styled(Box)(() => ({
   justifyContent: "center",
   alignItems: "center",
 }));
@@ -73,7 +73,7 @@ export const ReservationCompleteMain: FC<ReservationCompleteMainProps> = () => {
           쾌적한 사용을 위해 입장 시간을 꼭 지켜주세요!
         </ConfirmInfoMessage>
       </ConfirmMessageBox>
-      <ButtonWrapper container direction="row">
+      <ButtonWrapper>
         <Button
           variant="contained"
           color="secondary"
