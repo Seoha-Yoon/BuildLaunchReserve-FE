@@ -44,7 +44,7 @@ const ConfirmInfoMessage = styled(Typography)(({ theme }) => ({
     lineHeight: "40px",
   },
   fontSize: "15px",
-  color: theme.palette.gray[400],
+  color: theme.palette.grey[400],
 }));
 
 const ButtonWrapper = styled(Box)(() => ({

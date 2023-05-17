@@ -12,14 +12,14 @@ export const StyledSelect = styled(MuiSelect)<SelectProps>(({ theme }) => ({
   width: "150px",
   height: "36px",
   fontSize: "17px",
-  border: theme.palette.gray[300],
-  color: theme.palette.gray[300],
+  border: theme.palette.grey[300],
+  color: theme.palette.grey[300],
   "&.MuiOutlinedInput-root": {
     ".Mui-focused .MuiOutlinedInput-notchedOutline": {
-      border: `1px solid ${theme.palette.gray[300]}`,
+      border: `1px solid ${theme.palette.grey[300]}`,
     },
     ".MuiOutlinedInput-notchedOutline": {
-      border: `1px solid ${theme.palette.gray[300]}`,
+      border: `1px solid ${theme.palette.grey[300]}`,
     },
   },
 }));

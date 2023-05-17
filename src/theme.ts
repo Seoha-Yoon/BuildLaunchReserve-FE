@@ -17,7 +17,7 @@ type Partialize<T> = {
 };
 
 type CustomPalette = Record<"reserve", PaletteColor>;
-type CustomSimple = Record<"gray", Color>;
+type CustomSimple = Record<"grey", Color>;
 
 declare module "@mui/material/styles" {
   interface Palette extends CustomPalette, CustomSimple {}
@@ -68,7 +68,7 @@ const theme = createTheme({
     reserve: {
       main: "#27FD96",
     },
-    gray: {
+    grey: {
       400: "#4E4E4E",
       300: "#888888",
       200: "#DDDDDD",

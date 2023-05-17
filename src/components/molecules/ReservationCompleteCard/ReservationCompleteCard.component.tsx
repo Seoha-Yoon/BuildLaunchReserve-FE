@@ -1,4 +1,6 @@
 import { styled, Table, TableCell, TableRow } from "@mui/material";
+import { FC } from "react";
+import { ReservationCompleteCardType } from "./ReservationCompleteCard.type";
 
 const StyledTable = styled(Table)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
@@ -7,7 +9,7 @@ const StyledTable = styled(Table)(({ theme }) => ({
   },
   width: "300px",
   borderRadius: "8px",
-  backgroundColor: theme.palette.gray[100],
+  backgroundColor: theme.palette.grey[100],
 }));
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -19,7 +21,7 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
   borderRadius: "8px",
 }));
 
-export const ReservationCompleteCard = () => (
+export const ReservationCompleteCard: FC<ReservationCompleteCardType> = () => (
   <StyledTable>
     <tbody>
       <TableRow>
