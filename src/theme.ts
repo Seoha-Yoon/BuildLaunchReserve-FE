@@ -8,12 +8,6 @@ import {
 /**
  * 커스텀 색상 인터페이스 - 특정 이름의 색상 추가 시 사용
  */
-interface GrayColor {
-  deep: string;
-  medium: string;
-  light: string;
-}
-
 type Partialize<T> = {
   [P in keyof T]?: T[P] extends Function
     ? T[P]
@@ -22,8 +16,12 @@ type Partialize<T> = {
     : Partial<T[P]>;
 };
 
-type CustomPalette = Record<"reserve", PaletteColor>;
-type CustomSimple = Record<"gray", Color & GrayColor>;
+type CustomPalette = Record<
+  "selectGreen" | "primaryPink" | "secondaryBlue",
+  PaletteColor
+>;
+
+type CustomSimple = Record<"grey", Color>;
 
 declare module "@mui/material/styles" {
   interface Palette extends CustomPalette, CustomSimple {}
@@ -33,26 +31,52 @@ declare module "@mui/material/styles" {
 }
 
 /**
+ * custom breakpoints
+ */
+declare module "@mui/material/styles" {
+  interface BreakpointOverrides {
+    xs: false; // removes the `xs` breakpoint
+    sm: false;
+    md: false;
+    lg: false;
+    xl: false;
+    mobile: true; // adds the `mobile` breakpoint
+    tablet: true;
+    laptop: true;
+    desktop: true;
+  }
+}
+
+/**
  * 색상과 폰트 등 기본적인 테마 정의
  */
 const theme = createTheme({
   typography: {
     fontFamily: "NanumSquareNeo",
   },
+  breakpoints: {
+    values: {
+      mobile: 0,
+      tablet: 640,
+      laptop: 1024,
+      desktop: 1200,
+    },
+  },
   palette: {
-    primary: {
+    primaryPink: {
       main: "#FD2769",
     },
-    secondary: {
+    secondaryBlue: {
       main: "#277DFD",
     },
-    reserve: {
+    selectGreen: {
       main: "#27FD96",
     },
-    gray: {
-      deep: "#4E4E4E",
-      medium: "#DDDDDD",
-      light: "#EBEBEB",
+    grey: {
+      400: "#4E4E4E",
+      300: "#888888",
+      200: "#DDDDDD",
+      100: "#EBEBEB",
     },
   },
 });

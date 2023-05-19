@@ -1,7 +1,7 @@
 import { ButtonProps } from "@mui/material/Button";
 
 export interface StyledButtonProps extends ButtonProps {
-  btnSize?: 30 | 40 | 54 | number;
+  btnsize?: 30 | 40 | 54 | number;
   disabled?: boolean;
 }
 
@@ -10,6 +10,7 @@ export interface StyledButtonProps extends ButtonProps {
  */
 declare module "@mui/material/Button" {
   interface ButtonPropsColorOverrides {
-    reserve: true;
+    primaryPink: true;
+    secondaryBlue: true;
   }
 }
