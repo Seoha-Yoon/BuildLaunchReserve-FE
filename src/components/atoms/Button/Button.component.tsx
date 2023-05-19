@@ -69,6 +69,7 @@ export const StyledButton = styled(MuiButton)<StyledButtonProps>(
       flex: "0 0 auto",
       boxShadow: "none",
       padding: "0",
+      color: "#ffffff",
     };
   }
 );

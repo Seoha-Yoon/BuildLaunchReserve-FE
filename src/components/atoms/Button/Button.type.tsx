@@ -10,6 +10,7 @@ export interface StyledButtonProps extends ButtonProps {
  */
 declare module "@mui/material/Button" {
   interface ButtonPropsColorOverrides {
-    reserve: true;
+    primaryPink: true;
+    secondaryBlue: true;
   }
 }

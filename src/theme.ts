@@ -16,7 +16,11 @@ type Partialize<T> = {
     : Partial<T[P]>;
 };
 
-type CustomPalette = Record<"reserve", PaletteColor>;
+type CustomPalette = Record<
+  "selectGreen" | "primaryPink" | "secondaryBlue",
+  PaletteColor
+>;
+
 type CustomSimple = Record<"grey", Color>;
 
 declare module "@mui/material/styles" {
@@ -59,13 +63,13 @@ const theme = createTheme({
     },
   },
   palette: {
-    primary: {
+    primaryPink: {
       main: "#FD2769",
     },
-    secondary: {
+    secondaryBlue: {
       main: "#277DFD",
     },
-    reserve: {
+    selectGreen: {
       main: "#27FD96",
     },
     grey: {

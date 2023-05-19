@@ -76,14 +76,14 @@ export const ReservationCompleteMain: FC<ReservationCompleteMainProps> = () => {
       <ButtonWrapper>
         <Button
           variant="contained"
-          color="secondary"
+          color="secondaryBlue"
           btnsize={mobileScreen ? 30 : 60}
         >
           메인으로
         </Button>
         <Button
           variant="contained"
-          color="primary"
+          color="primaryPink"
           btnsize={mobileScreen ? 30 : 60}
           sx={{ ml: `${mobileScreen ? 5 : 15}PX` }}
         >
