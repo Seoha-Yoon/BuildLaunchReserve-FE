@@ -1,3 +1,5 @@
 import { AvatarProps as MuiAvatarProps } from "@mui/material";
 
-export type AvatarProps = MuiAvatarProps;
+export interface AvatarProps extends MuiAvatarProps {
+  size?: "s" | "m" | "l";
+}

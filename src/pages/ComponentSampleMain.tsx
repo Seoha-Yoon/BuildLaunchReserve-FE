@@ -1,6 +1,7 @@
-import { Avatar, MenuItem } from "@mui/material";
+import { MenuItem } from "@mui/material";
 import { FC } from "react";
-import { ChipButton, IconButton, Select } from "../components";
+import { ChipButton, IconButton, Select, Avatar } from "../components";
+import menuIcon from "../assets/img/ico_menu.svg";
 
 export const ComponentSampleMain: FC = () => (
   <div>
@@ -13,8 +14,12 @@ export const ComponentSampleMain: FC = () => (
       </MenuItem>
     </Select>
 
-    <IconButton icoUrl="../assets/img/ico_menu" icoAlt="menu" />
+    <IconButton icoUrl={menuIcon} icoAlt="menu" />
     <ChipButton label="samplechip" />
-    <Avatar src="/assets/img/img_profile_01.svg" />
+    <ChipButton label="samplechip" className="check" />
+    <ChipButton label="samplechip" disabled />
+    <Avatar src="/assets/img/img_profile_01.svg" size="s" />
+    <Avatar src="/assets/img/img_profile_01.svg" size="m" />
+    <Avatar src="/assets/img/img_profile_01.svg" size="l" />
   </div>
 );
