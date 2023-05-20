@@ -13,8 +13,8 @@ const MuiAvatarView = styled(MuiAvatar)<AvatarProps>(({ size }) => {
       break;
     }
     case "m": {
-      width = 56;
-      height = 56;
+      width = 60;
+      height = 60;
       break;
     }
     case "l": {
