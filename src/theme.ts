@@ -17,7 +17,7 @@ type Partialize<T> = {
 };
 
 type CustomPalette = Record<
-  "selectGreen" | "primaryPink" | "secondaryBlue",
+  "selectGreen" | "primaryPink" | "secondaryBlue" | "cancelRed" | "white",
   PaletteColor
 >;
 
@@ -63,6 +63,9 @@ const theme = createTheme({
     },
   },
   palette: {
+    white: {
+      main: "#ffffff",
+    },
     primaryPink: {
       main: "#FD2769",
     },
@@ -71,6 +74,9 @@ const theme = createTheme({
     },
     selectGreen: {
       main: "#27FD96",
+    },
+    cancelRed: {
+      main: "#FD2679",
     },
     grey: {
       400: "#4E4E4E",
