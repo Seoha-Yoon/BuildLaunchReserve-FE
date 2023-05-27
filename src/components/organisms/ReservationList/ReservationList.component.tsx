@@ -57,7 +57,10 @@ export const ReservationList = () => (
     <StyledH2>*예약 내역은 당월만 볼 수 있어요.</StyledH2>
     {reservations &&
       reservations.map((reservation) => (
-        <ReservationDateInfo {...reservation} />
+        <ReservationDateInfo
+          {...reservation}
+          key={reservation.type + reservation.date + reservation.time}
+        />
       ))}
   </ReservationListWrapper>
 );
