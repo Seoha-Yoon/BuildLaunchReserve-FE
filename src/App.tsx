@@ -1,9 +1,8 @@
 import { Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import customTheme from "./theme";
-import { ReservationCompleteMain } from "./components";
+import { MyPage, ReservationCompleteMain } from "./components";
 import { ComponentSampleMain } from "./pages";
-import { MyPage } from "./components/templates/MyPage";
 
 // Notes
 // 각 컴포넌트의 크기는 테블릿을 기준으로 커지고

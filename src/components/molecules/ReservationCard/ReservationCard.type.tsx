@@ -1,2 +1,3 @@
-
-export interface ReservationCardProps {}
+export interface ReservationCardProps {
+  reservationType: string;
+}

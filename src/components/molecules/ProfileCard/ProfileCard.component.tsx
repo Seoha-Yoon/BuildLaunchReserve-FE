@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from "react";
 import { Grid, Theme, Typography, styled, useMediaQuery } from "@mui/material";
 import { Avatar } from "../../atoms/Avatar";
-import { ProfilCardProps } from "./ProfilCard.type";
+import { ProfilCardProps } from "./ProfileCard.type";
 
 const FONT_S = "14px";
 const FONT_M = "16px";
@@ -48,7 +48,7 @@ const Nickname = styled(Typography)(({ theme }) => ({
   },
 }));
 
-export const ProfilCard: FC<ProfilCardProps> = () => {
+export const ProfileCard: FC<ProfilCardProps> = () => {
   const [fontSize, setFontSize] = useState<string>(FONT_L);
 
   const isMobile = useMediaQuery((theme: Theme) =>
@@ -63,7 +63,13 @@ export const ProfilCard: FC<ProfilCardProps> = () => {
   }, [isMobile]);
 
   return (
-    <div style={{ display: "flex", alignItems: "center", flexWrap: "nowrap" }}>
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        flexWrap: "nowrap",
+      }}
+    >
       <div>
         <StyledAvatar
           src="/assets/img/img_profile_01.svg"
