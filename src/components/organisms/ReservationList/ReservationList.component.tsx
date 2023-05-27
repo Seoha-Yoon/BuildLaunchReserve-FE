@@ -1,5 +1,6 @@
 import { Typography, styled, Box } from "@mui/material";
 import { ReservationDateInfo } from "../../molecules";
+import { ReservationListTypographyProps } from "./ReservationList.type";
 
 const reservations = [
   {
@@ -37,24 +38,21 @@ const ReservationListWrapper = styled(Box)(({ theme }) => ({
   width: "100%",
 }));
 
-const StyledH1 = styled(Typography)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    fontSize: "16px",
-  },
-  fontSize: "24px",
-}));
-
-const StyledH2 = styled(Typography)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    fontSize: "12px",
-  },
-  fontSize: "16px",
-}));
+const StyledTypography = styled(Typography)<ReservationListTypographyProps>(
+  ({ theme, type }) => ({
+    [theme.breakpoints.down("tablet")]: {
+      fontSize: type === "title" ? "16px" : "12px",
+    },
+    fontSize: type === "title" ? "24px" : "16px",
+  })
+);
 
 export const ReservationList = () => (
   <ReservationListWrapper>
-    <StyledH1>{`예약 내역 (${reservations.length})`}</StyledH1>
-    <StyledH2>*예약 내역은 당월만 볼 수 있어요.</StyledH2>
+    <StyledTypography type="title">{`예약 내역 (${reservations.length})`}</StyledTypography>
+    <StyledTypography type="description">
+      *예약 내역은 당월만 볼 수 있어요.
+    </StyledTypography>
     {reservations &&
       reservations.map((reservation) => (
         <ReservationDateInfo

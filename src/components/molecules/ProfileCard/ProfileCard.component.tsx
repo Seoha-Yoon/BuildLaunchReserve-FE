@@ -1,7 +1,7 @@
 import { FC } from "react";
-import { Grid, Theme, Typography, styled, useMediaQuery } from "@mui/material";
+import { Grid, Theme, Box, styled, useMediaQuery } from "@mui/material";
 import { Avatar } from "../../atoms/Avatar";
-import { ProfilCardProps } from "./ProfileCard.type";
+import { ProfilCardProps, ProfilCardTextBoxProps } from "./ProfileCard.type";
 
 const FONT_S = "14px";
 const FONT_M = "16px";
@@ -25,31 +25,21 @@ const ProfileInfoWrapper = styled(Grid)(({ theme }) => ({
   },
 }));
 
-const TeamName = styled(Typography)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    marginTop: theme.spacing(0.5),
-    marginBottom: theme.spacing(0.5),
-    fontSize: FONT_S,
-  },
-  [theme.breakpoints.up("tablet")]: {
-    marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1),
-    fontSize: FONT_M,
-  },
-}));
-
-const Nickname = styled(Typography)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    marginTop: theme.spacing(0.5),
-    marginBottom: theme.spacing(0.5),
-    fontSize: FONT_M,
-  },
-  [theme.breakpoints.up("tablet")]: {
-    marginTop: theme.spacing(1),
-    marginBottom: theme.spacing(1),
-    fontSize: FONT_L,
-  },
-}));
+const ProfilCardTextBox = styled(Box)<ProfilCardTextBoxProps>(
+  ({ theme, type }) => ({
+    [theme.breakpoints.down("tablet")]: {
+      marginTop: theme.spacing(0.5),
+      marginBottom: theme.spacing(0.5),
+      fontSize: type === "nickname" ? FONT_M : FONT_S,
+    },
+    [theme.breakpoints.up("tablet")]: {
+      marginTop: theme.spacing(1),
+      marginBottom: theme.spacing(1),
+      fontSize: type === "nickname" ? FONT_L : FONT_M,
+    },
+    wordBreak: "keep-all",
+  })
+);
 
 export const ProfileCard: FC<ProfilCardProps> = () => {
   const isMobile = useMediaQuery((theme: Theme) =>
@@ -61,6 +51,7 @@ export const ProfileCard: FC<ProfilCardProps> = () => {
       style={{
         display: "flex",
         alignItems: "center",
+        justifyContent: "flex-start",
       }}
     >
       <div>
@@ -70,8 +61,11 @@ export const ProfileCard: FC<ProfilCardProps> = () => {
         />
       </div>
       <ProfileInfoWrapper>
-        <Nickname noWrap>CS_Lea(이지아)</Nickname>
-        <TeamName noWrap>빌드센터 클라우드서비스개발팀</TeamName>
+        <ProfilCardTextBox type="nickname">AB_CDE (김아무개)</ProfilCardTextBox>
+        <ProfilCardTextBox type="teamname">
+          환상적인본부의 엄청난개발팀 환상적인본부의 엄청난개발팀 환상적인본부의
+          엄청난개발팀
+        </ProfilCardTextBox>
       </ProfileInfoWrapper>
     </div>
   );

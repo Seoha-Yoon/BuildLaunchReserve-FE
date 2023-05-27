@@ -12,7 +12,9 @@ const StyledTypography = styled(Typography)(({ theme }) => ({
 
 const CardArea = styled(Box)(() => ({}));
 
-// row spacing이 제대로 동작하기 위해선 nested grid의 경우 grid가 item과 container를 동시에 할 수 없다.
+// Notes
+// 각 컴포넌트의 크기는 테블릿을 기준으로 커지고
+// 레이아웃은 랩탑을 기준으로 바뀌게 구성
 export const MyPage = () => {
   const isMobile = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("tablet")
@@ -24,6 +26,8 @@ export const MyPage = () => {
     theme.breakpoints.up("laptop")
   );
   return (
+    // row spacing이 제대로 동작하기 위해선 nested grid의 경우
+    // grid가 item과 container를 동시에 할 수 없다.
     <Grid2 container rowSpacing={4} margin="20px 20px">
       <Grid2 mobile={12} laptop={6}>
         <Grid2

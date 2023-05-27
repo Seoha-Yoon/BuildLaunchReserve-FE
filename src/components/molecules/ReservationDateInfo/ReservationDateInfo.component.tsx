@@ -3,9 +3,6 @@ import { styled, Box } from "@mui/material";
 import { ReservationDateInfoProps } from "./ReservationDateInfo.type";
 
 const DateInfoWrapper = styled(Box)(({ theme }) => ({
-  filter: "drop-shadow(0px 4px 4px rgba(0, 0, 0, 0.25))",
-  background: "#FFFFFF",
-  borderRadius: "8px",
   [theme.breakpoints.down("tablet")]: {
     fontSize: "14px",
     padding: "24px 24px",
@@ -18,6 +15,9 @@ const DateInfoWrapper = styled(Box)(({ theme }) => ({
     marginTop: "15px",
     marginBottom: "15px",
   },
+  boxShadow: "0px 4px 4px rgba(0, 0, 0, 0.25)",
+  background: "#FFFFFF",
+  borderRadius: "8px",
   textAlign: "center",
   whiteSpace: "nowrap",
   overflow: "hidden",
