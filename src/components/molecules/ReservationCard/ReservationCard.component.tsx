@@ -29,6 +29,7 @@ const StyledChipButton = styled(ChipButton)(({ theme }) => ({
     margin: theme.spacing(3, 3),
   },
   borderRadius: "100px",
+  cursor: "pointer",
 }));
 
 // TODO 이거 ImageWrapper말고 그냥 Image로 바꿔보자

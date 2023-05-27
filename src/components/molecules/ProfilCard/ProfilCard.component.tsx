@@ -1,12 +1,5 @@
 import { FC, useEffect, useState } from "react";
-import {
-  Box,
-  Grid,
-  Theme,
-  Typography,
-  styled,
-  useMediaQuery,
-} from "@mui/material";
+import { Grid, Theme, Typography, styled, useMediaQuery } from "@mui/material";
 import { Avatar } from "../../atoms/Avatar";
 import { ProfilCardProps } from "./ProfilCard.type";
 
@@ -14,49 +7,43 @@ const FONT_S = "14px";
 const FONT_M = "16px";
 const FONT_L = "20px";
 
-const ProfileCardWrapper = styled(Grid)({
-  alignContent: "center",
-  width: "100%",
-  flexWrap: "nowrap",
-});
-
-const AvaterWrapper = styled(Box)({
-  width: "20%",
-  display: "flex",
-  justifyContent: "flex-end",
-});
+const StyledAvatar = styled(Avatar)(({ theme }) => ({
+  [theme.breakpoints.down("tablet")]: {
+    margin: theme.spacing(2, 2, 2, 2),
+  },
+  [theme.breakpoints.up("tablet")]: {
+    margin: theme.spacing(3, 3, 3, 3),
+  },
+}));
 
 const ProfileInfoWrapper = styled(Grid)(({ theme }) => ({
   [theme.breakpoints.down("tablet")]: {
-    margin: theme.spacing(1, 1, 1, 2),
+    margin: theme.spacing(1, 2, 1, 1),
   },
   [theme.breakpoints.up("tablet")]: {
-    margin: theme.spacing(2, 2, 2, 3),
+    margin: theme.spacing(2, 3, 2, 2),
   },
+  width: "fit-content",
 }));
 
 const TeamName = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.down("tablet")]: {
-    marginBottom: theme.spacing(0.5),
-    marginTop: theme.spacing(0.5),
+    marginBottom: theme.spacing(1),
     fontSize: FONT_S,
   },
   [theme.breakpoints.up("tablet")]: {
-    marginBottom: theme.spacing(1),
-    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(2),
     fontSize: FONT_M,
   },
 }));
 
 const Nickname = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.down("tablet")]: {
-    marginBottom: theme.spacing(0.5),
-    marginTop: theme.spacing(0.5),
+    marginBottom: theme.spacing(1),
     fontSize: FONT_M,
   },
   [theme.breakpoints.up("tablet")]: {
-    marginBottom: theme.spacing(1),
-    marginTop: theme.spacing(1),
+    marginBottom: theme.spacing(2),
     fontSize: FONT_L,
   },
 }));
@@ -76,13 +63,13 @@ export const ProfilCard: FC<ProfilCardProps> = () => {
   }, [isMobile]);
 
   return (
-    <ProfileCardWrapper container direction="row">
-      <AvaterWrapper>
-        <Avatar
+    <div style={{ display: "flex", alignItems: "center", flexWrap: "nowrap" }}>
+      <div>
+        <StyledAvatar
           src="/assets/img/img_profile_01.svg"
           size={isMobile ? "m" : "l"}
         />
-      </AvaterWrapper>
+      </div>
       <ProfileInfoWrapper container direction="column">
         <Nickname noWrap lineHeight={fontSize}>
           CS_Lea(이지아)
@@ -91,6 +78,6 @@ export const ProfilCard: FC<ProfilCardProps> = () => {
           빌드센터 클라우드서비스개발팀
         </TeamName>
       </ProfileInfoWrapper>
-    </ProfileCardWrapper>
+    </div>
   );
 };
