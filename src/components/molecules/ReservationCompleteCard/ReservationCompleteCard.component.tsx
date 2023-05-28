@@ -4,8 +4,8 @@ import { ReservationCompleteCardType } from "./ReservationCompleteCard.type";
 
 const StyledTable = styled(Table)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    width: "600px",
-    height: "200px",
+    width: "500px",
+    height: "160px",
   },
   width: "300px",
   borderRadius: "8px",
@@ -14,7 +14,7 @@ const StyledTable = styled(Table)(({ theme }) => ({
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    fontSize: "25px",
+    fontSize: "20px",
   },
   fontSize: "14px",
   border: 0,
