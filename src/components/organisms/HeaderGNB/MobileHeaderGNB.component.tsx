@@ -1,0 +1,112 @@
+import { FC, useState } from "react";
+import {
+  styled,
+  Box,
+  AppBar,
+  Toolbar,
+  SwipeableDrawer,
+  ListItem,
+  List,
+  ListItemText,
+  ListItemButton,
+} from "@mui/material";
+import { MobileHeaderGNBType } from "./MobileHeaderGNB.type";
+import { IconButton } from "../../../components";
+
+import menuIcon from "../../../assets/img/ico_menu.svg";
+import homeIcon from "../../../assets/img/ico_home.svg";
+import userIcon from "../../../assets/img/ico_user.svg";
+import exitIcon from "../../../assets/img/ico_exit.svg";
+
+const HeaderWrapper = styled(Box)(() => ({}));
+
+const CustomToolbar = styled(Toolbar)(({ theme }) => ({
+  backgroundColor: "#ffffff",
+  border: `1px solid ${theme.palette.grey[100]}`,
+}));
+
+const PageTitle = styled(Box)(({ theme }) => ({
+  marginLeft: theme.spacing(3),
+  color: "black",
+  size: "20px",
+}));
+
+const MenuTitle = styled(ListItemText)(({ theme }) => ({
+  marginLeft: theme.spacing(2),
+  color: "black",
+  "&.MuiListItemText-root .MuiListItemText-primary": {
+    fontSize: "16px",
+  },
+}));
+
+const SubMenuTitle = styled(ListItemText)(({ theme }) => ({
+  marginLeft: theme.spacing(3),
+  color: "black",
+  "&.MuiListItemText-root .MuiListItemText-primary": {
+    fontSize: "14px",
+  },
+}));
+
+const CustomListItem = styled(ListItem)(() => ({
+  width: "273px",
+  padding: "4px",
+}));
+
+const ProfileCard = styled(Box)(() => ({
+  height: "70px",
+  textAlign: "center",
+}));
+export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({ title }) => {
+  const [open, setOpen] = useState<boolean>(false);
+
+  return (
+    <HeaderWrapper>
+      <AppBar position="fixed" elevation={0}>
+        <CustomToolbar>
+          <IconButton
+            icoUrl={menuIcon}
+            icoAlt="menu"
+            onClick={() => setOpen(true)}
+          />
+          <PageTitle>{title}</PageTitle>
+        </CustomToolbar>
+      </AppBar>
+      <SwipeableDrawer
+        open={open}
+        onOpen={() => setOpen(true)}
+        onClose={() => setOpen(false)}
+      >
+        <ProfileCard>프로필카드 영역</ProfileCard>
+        <List>
+          <CustomListItem>
+            <ListItemButton onClick={() => ({})}>
+              <IconButton icoUrl={homeIcon} icoAlt="home" />
+              <MenuTitle>예약서비스</MenuTitle>
+            </ListItemButton>
+          </CustomListItem>
+          <ListItemButton>
+            <SubMenuTitle>안마의자</SubMenuTitle>
+          </ListItemButton>
+          <ListItemButton>
+            <SubMenuTitle>보드게임</SubMenuTitle>
+          </ListItemButton>
+          <ListItemButton>
+            <SubMenuTitle>이벤트존</SubMenuTitle>
+          </ListItemButton>
+          <CustomListItem>
+            <ListItemButton onClick={() => ({})}>
+              <IconButton icoUrl={userIcon} icoAlt="user" />
+              <MenuTitle>마이페이지</MenuTitle>
+            </ListItemButton>
+          </CustomListItem>
+          <CustomListItem>
+            <ListItemButton onClick={() => ({})}>
+              <IconButton icoUrl={exitIcon} icoAlt="exit" />
+              <MenuTitle>로그아웃</MenuTitle>
+            </ListItemButton>
+          </CustomListItem>
+        </List>
+      </SwipeableDrawer>
+    </HeaderWrapper>
+  );
+};

@@ -14,14 +14,14 @@ import { ReservationCompleteCard } from "../../molecules";
 const ReservationCompleteWrapper = styled(Grid)({
   justifyContent: "center",
   alignItems: "center",
-  minHeight: "100vh",
+  minHeight: "calc(100vh + 70px)",
   width: "100%",
 });
 
 const ConfirmMessage = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    margin: theme.spacing(6, "auto"),
-    fontSize: "25px",
+    margin: theme.spacing(5, "auto"),
+    fontSize: "20px",
   },
   margin: theme.spacing(4, "auto"),
   fontSize: "16px",
@@ -29,7 +29,7 @@ const ConfirmMessage = styled(Typography)(({ theme }) => ({
 
 const ConfirmMessageBox = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    margin: theme.spacing(10, "auto"),
+    margin: theme.spacing(8, "auto"),
   },
   margin: theme.spacing(7, "auto"),
   display: "flex",
@@ -40,8 +40,8 @@ const ConfirmMessageBox = styled(Box)(({ theme }) => ({
 
 const ConfirmInfoMessage = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    fontSize: "20px",
-    lineHeight: "40px",
+    fontSize: "18px",
+    lineHeight: "30px",
   },
   fontSize: "15px",
   color: theme.palette.grey[400],
@@ -61,7 +61,7 @@ export const ReservationCompleteMain: FC<ReservationCompleteMainProps> = () => {
       <Image
         src="/assets/img/img_check.svg"
         alt="check img"
-        width={mobileScreen ? "auto" : "123"}
+        width={mobileScreen ? "auto" : "100"}
       />
       <ConfirmMessage>CS_Lea(이지아)님, 예약이 완료되었어요!</ConfirmMessage>
       <ReservationCompleteCard />
