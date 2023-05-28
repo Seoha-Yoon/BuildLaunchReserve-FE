@@ -28,7 +28,12 @@ export const MyPage = () => {
   return (
     // row spacing이 제대로 동작하기 위해선 nested grid의 경우
     // grid가 item과 container를 동시에 할 수 없다.
-    <Grid2 container rowSpacing={4} margin="20px 20px">
+    <Grid2
+      container
+      rowSpacing={4}
+      margin="20px 20px"
+      paddingTop={isMobile || isTablet ? "50px" : "120px"}
+    >
       <Grid2 mobile={12} laptop={6}>
         <Grid2
           container
