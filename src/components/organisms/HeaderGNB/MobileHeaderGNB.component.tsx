@@ -11,7 +11,7 @@ import {
   ListItemButton,
 } from "@mui/material";
 import { MobileHeaderGNBType } from "./MobileHeaderGNB.type";
-import { IconButton } from "../../../components";
+import { IconButton, ProfileCard } from "../../../components";
 
 import menuIcon from "../../../assets/img/ico_menu.svg";
 import homeIcon from "../../../assets/img/ico_home.svg";
@@ -52,10 +52,10 @@ const CustomListItem = styled(ListItem)(() => ({
   padding: "4px",
 }));
 
-const ProfileCard = styled(Box)(() => ({
-  height: "70px",
-  textAlign: "center",
-}));
+// const ProfileCard = styled(Box)(() => ({
+//   height: "70px",
+//   textAlign: "center",
+// }));
 export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({ title }) => {
   const [open, setOpen] = useState<boolean>(false);
 
@@ -76,7 +76,7 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({ title }) => {
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
       >
-        <ProfileCard>프로필카드 영역</ProfileCard>
+        <ProfileCard inSidebar />
         <List>
           <CustomListItem>
             <ListItemButton onClick={() => ({})}>

@@ -7,6 +7,15 @@ const StyledChipButton = styled(Chip)<ChipButtonProps>(({ theme }) => ({
     "&.check": {
       backgroundColor: theme.palette.selectGreen.main,
     },
+    "&.cancel": {
+      backgroundColor: theme.palette.cancelRed.main,
+      color: theme.palette.white.main,
+    },
+  },
+  [theme.breakpoints.up("tablet")]: {
+    width: "120px",
+    height: "40px",
+    fontSize: "16px",
   },
   [theme.breakpoints.up("laptop")]: {
     width: "120px",

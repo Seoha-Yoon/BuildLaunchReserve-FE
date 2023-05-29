@@ -1,0 +1,100 @@
+import { FC } from "react";
+import { Grid, Theme, Box, styled, useMediaQuery } from "@mui/material";
+import { Avatar } from "../../atoms/Avatar";
+import {
+  ProfilCardProps,
+  ProfilCardTextBoxProps,
+  ProfileInfoWrapperProps,
+  StyledAvatarProps,
+} from "./ProfileCard.type";
+
+const FONT_S = "14px";
+const FONT_M = "16px";
+const FONT_L = "20px";
+
+const StyledAvatar = styled(Avatar)<StyledAvatarProps>(
+  ({ theme, inSidebar }) => ({
+    [theme.breakpoints.down("tablet")]: {
+      margin: theme.spacing(2, 2, 2, 2),
+    },
+    [theme.breakpoints.up("tablet")]: {
+      margin: inSidebar ? theme.spacing(2, 2, 2, 2) : theme.spacing(3, 3, 3, 3),
+    },
+  })
+);
+
+const ProfileInfoWrapper = styled(Grid)<ProfileInfoWrapperProps>(
+  ({ theme, inSidebar }) => ({
+    [theme.breakpoints.down("tablet")]: {
+      margin: theme.spacing(1, 2, 1, 1),
+    },
+    [theme.breakpoints.up("tablet")]: {
+      margin: inSidebar ? theme.spacing(1, 2, 1, 1) : theme.spacing(2, 3, 2, 2),
+    },
+  })
+);
+
+const ProfilCardTextBox = styled(Box)<ProfilCardTextBoxProps>(
+  ({ theme, type, inSidebar }) => ({
+    [theme.breakpoints.down("tablet")]: {
+      marginTop: theme.spacing(0.5),
+      marginBottom: theme.spacing(0.5),
+      fontSize: inSidebar
+        ? type === "nickname"
+          ? FONT_M
+          : FONT_S
+        : type === "nickname"
+        ? FONT_M
+        : FONT_S,
+    },
+    [theme.breakpoints.up("tablet")]: {
+      marginTop: inSidebar ? theme.spacing(0.5) : theme.spacing(1),
+      marginBottom: inSidebar ? theme.spacing(0.5) : theme.spacing(1),
+      fontSize: inSidebar
+        ? type === "nickname"
+          ? FONT_M
+          : FONT_S
+        : type === "nickname"
+        ? FONT_L
+        : FONT_M,
+    },
+    wordBreak: "keep-all",
+  })
+);
+
+export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
+  // const isMobile = useMediaQuery((theme: Theme) =>
+  //   theme.breakpoints.down("tablet")
+  // );
+  const isMobile = useMediaQuery((theme: Theme) =>
+    theme.breakpoints.down("tablet")
+  );
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "flex-start",
+        width: `${inSidebar ? "273px" : ""}`,
+      }}
+    >
+      <div>
+        <StyledAvatar
+          src="/assets/img/img_profile_01.svg"
+          size={inSidebar ? "m" : isMobile ? "m" : "l"}
+          inSidebar={inSidebar}
+        />
+      </div>
+      <ProfileInfoWrapper inSidebar={inSidebar}>
+        <ProfilCardTextBox type="nickname" inSidebar={inSidebar}>
+          AB_CDE (김아무개)
+        </ProfilCardTextBox>
+        <ProfilCardTextBox type="teamname" inSidebar={inSidebar}>
+          환상적인본부의 엄청난개발팀 환상적인본부의 엄청난개발팀 환상적인본부의
+          엄청난개발팀
+        </ProfilCardTextBox>
+      </ProfileInfoWrapper>
+    </div>
+  );
+};
