@@ -10,7 +10,7 @@ const App = () => (
       <HeaderGNB />
       <Routes>
         <Route path="/" element={<ComponentSampleMain />} />
-        <Route path="/user/:id" element={<MyPage />} />
+        <Route path="/mypage" element={<MyPage />} />
         <Route
           path="/reservation-complete"
           element={<ReservationCompleteMain />}

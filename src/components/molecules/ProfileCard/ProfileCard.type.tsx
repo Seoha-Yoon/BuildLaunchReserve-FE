@@ -6,7 +6,6 @@ interface SidebarProfileCardProps {
 }
 
 export interface ProfilCardProps extends SidebarProfileCardProps {}
-
 export interface ProfilCardTextBoxProps
   extends BoxProps,
     SidebarProfileCardProps {
