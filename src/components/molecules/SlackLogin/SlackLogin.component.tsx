@@ -1,7 +1,7 @@
-import { Box, Typography, styled } from "@mui/material";
+import { ButtonBase, Typography, styled } from "@mui/material";
 import { Image } from "../../atoms";
 
-const SlackLoginWrapper = styled(Box)(({ theme }) => ({
+const SlackLoginWrapper = styled(ButtonBase)(({ theme }) => ({
   display: "flex",
   justifyContent: "center",
   alignItems: "center",

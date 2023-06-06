@@ -6,7 +6,7 @@ const MobileSlackLoginPageContainer = styled(Box)(() => ({
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  paddingTop: "100px",
+  paddingTop: "50px",
 }));
 
 const DesktopSlackLoginPageContainer = styled(Box)(() => ({
