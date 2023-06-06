@@ -63,6 +63,9 @@ const theme = createTheme({
     },
   },
   palette: {
+    primary: {
+      main: "#888888",
+    },
     white: {
       main: "#ffffff",
     },

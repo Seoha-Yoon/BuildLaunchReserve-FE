@@ -4,3 +4,7 @@ export * from "./Select";
 export * from "./ChipButton";
 export * from "./Avatar";
 export * from "./IconButton";
+export * from "./Dialog";
+export * from "./DialogAction";
+export * from "./DialogContent";
+export * from "./DialogTitle";
