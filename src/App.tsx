@@ -6,6 +6,7 @@ import {
   ReservationCompleteMain,
   HeaderGNB,
   ReservationMain,
+  MainPage,
 } from "./components";
 import { ComponentSampleMain } from "./pages";
 
@@ -15,6 +16,7 @@ const App = () => (
       <HeaderGNB />
       <Routes>
         <Route path="/sample" element={<ComponentSampleMain />} />
+        <Route path="/" element={<MainPage />} />
         <Route path="/mypage" element={<MyPage />} />
         <Route
           path="/reservation-complete"
