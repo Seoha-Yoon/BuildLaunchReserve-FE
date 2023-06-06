@@ -1,0 +1,41 @@
+import { Box, Typography, styled } from "@mui/material";
+import { Image } from "../../atoms";
+
+const SlackLoginWrapper = styled(Box)(({ theme }) => ({
+  display: "flex",
+  justifyContent: "center",
+  alignItems: "center",
+  [theme.breakpoints.down("laptop")]: {
+    width: "296px",
+    height: "56px",
+    fontSize: "18px",
+  },
+  [theme.breakpoints.up("laptop")]: {
+    width: "350px",
+    height: "70px",
+    fontSize: "24px",
+  },
+  border: "1px solid #DDDDDD",
+  borderRadius: "56px",
+}));
+
+const StyledImage = styled(Image)(({ theme }) => ({
+  [theme.breakpoints.down("laptop")]: {
+    width: "24px",
+    height: "24px",
+  },
+  [theme.breakpoints.up("laptop")]: {
+    width: "32px",
+    height: "32px",
+  },
+  marginRight: "12px",
+}));
+
+export const SlackLogin = () => (
+  <SlackLoginWrapper>
+    <StyledImage src="/assets/img/img_slack.svg" />
+    <Typography fontFamily="Lato" fontWeight={700}>
+      Sign in with Slack
+    </Typography>
+  </SlackLoginWrapper>
+);
