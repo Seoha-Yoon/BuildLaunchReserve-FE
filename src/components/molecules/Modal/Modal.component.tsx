@@ -6,8 +6,8 @@ import { ModalProps } from "./Modal.type";
 
 const StyledDialog = styled(Dialog)(({ theme }) => ({
   "& .MuiDialog-paper": {
-    borderRadius: theme.spacing(2.5),
-    padding: theme.spacing(1),
+    borderRadius: "20px",
+    padding: "8px",
   },
   "& .MuiDialogTitle-root": {
     "&>p": {

@@ -20,12 +20,13 @@ const StyledChipButton = styled(Chip)<ChipButtonProps>(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
     width: "120px",
     height: "40px",
-    fontSize: "16px",
+    fontSize: "14px",
   },
-  width: "95px",
-  height: "30px",
+
   fontSize: "14px",
   borderRadius: "10px",
+  width: "120px",
+  height: "30px",
 }));
 
 export const ChipButton: FC<ChipButtonProps> = ({ ...rest }) => (

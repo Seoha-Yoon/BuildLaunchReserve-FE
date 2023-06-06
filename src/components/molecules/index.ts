@@ -1,4 +1,5 @@
 export * from "./ReservationCompleteCard";
+export * from "./TimeTable";
 export * from "./Modal";
 export * from "./ProfileCard";
 export * from "./ReservationCard";

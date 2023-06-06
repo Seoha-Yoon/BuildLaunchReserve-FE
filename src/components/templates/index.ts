@@ -1,2 +1,3 @@
 export * from "./ReservationComplete";
-export * from "./MyPage"
+export * from "./Reservation";
+export * from "./MyPage";

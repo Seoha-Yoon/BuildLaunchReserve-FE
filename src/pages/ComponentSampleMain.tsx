@@ -1,5 +1,9 @@
+/* eslint-disable import/no-extraneous-dependencies */
 import { Box, MenuItem, Typography } from "@mui/material";
 import { FC, useState } from "react";
+import { LocalizationProvider, StaticDatePicker } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+
 import {
   ChipButton,
   IconButton,
@@ -11,6 +15,15 @@ import {
 import menuIcon from "../assets/img/ico_menu.svg";
 
 export const ComponentSampleMain: FC = () => {
+  // for DatePicker
+  const formats = {
+    monthAndYear: "YYYY.MM",
+  };
+  const [date, setDate] = useState<Date | null>(null);
+  const handleDateChange = (newDate: Date | null) => {
+    setDate(newDate);
+  };
+
   const [open, setOpen] = useState(false);
   const handleModalOpen = () => {
     setOpen(true);
@@ -35,6 +48,17 @@ export const ComponentSampleMain: FC = () => {
       <Avatar src="/assets/img/img_profile_01.svg" size="s" />
       <Avatar src="/assets/img/img_profile_01.svg" size="m" />
       <Avatar src="/assets/img/img_profile_01.svg" size="l" />
+      <LocalizationProvider dateAdapter={AdapterDayjs} dateFormats={formats}>
+        <StaticDatePicker
+          disablePast
+          slots={{ toolbar: undefined }}
+          slotProps={{
+            actionBar: { sx: { display: "none" } },
+          }}
+          onChange={handleDateChange}
+          value={date}
+        />
+      </LocalizationProvider>
       <Button variant="contained" color="primaryPink" onClick={handleModalOpen}>
         모달 열기
       </Button>

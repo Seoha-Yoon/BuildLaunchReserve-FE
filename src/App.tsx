@@ -1,7 +1,12 @@
 import { Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import customTheme from "./theme";
-import { MyPage, ReservationCompleteMain, HeaderGNB } from "./components";
+import {
+  MyPage,
+  ReservationCompleteMain,
+  HeaderGNB,
+  ReservationMain,
+} from "./components";
 import { ComponentSampleMain } from "./pages";
 
 const App = () => (
@@ -15,6 +20,7 @@ const App = () => (
           path="/reservation-complete"
           element={<ReservationCompleteMain />}
         />
+        <Route path="/reservation" element={<ReservationMain />} />
       </Routes>
     </ThemeProvider>
   </div>
