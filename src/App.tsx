@@ -9,7 +9,7 @@ const App = () => (
     <ThemeProvider theme={customTheme}>
       <HeaderGNB />
       <Routes>
-        <Route path="/" element={<ComponentSampleMain />} />
+        <Route path="/sample" element={<ComponentSampleMain />} />
         <Route path="/mypage" element={<MyPage />} />
         <Route
           path="/reservation-complete"
