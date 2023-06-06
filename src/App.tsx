@@ -4,7 +4,9 @@ import customTheme from "./theme";
 import {
   MyPage,
   ReservationCompleteMain,
-  HeaderGNB,
+  SlackLoginPage,
+  AlwaysHeaderRequiredTemplate,
+  ConditionalHeaderRequiredTemplate,
   ReservationMain,
   MainPage,
 } from "./components";
@@ -13,16 +15,20 @@ import { ComponentSampleMain } from "./pages";
 const App = () => (
   <div className="App">
     <ThemeProvider theme={customTheme}>
-      <HeaderGNB />
       <Routes>
-        <Route path="/sample" element={<ComponentSampleMain />} />
-        <Route path="/" element={<MainPage />} />
-        <Route path="/mypage" element={<MyPage />} />
-        <Route
-          path="/reservation-complete"
-          element={<ReservationCompleteMain />}
-        />
-        <Route path="/reservation" element={<ReservationMain />} />
+        <Route element={<ConditionalHeaderRequiredTemplate />}>
+          <Route path="/login" element={<SlackLoginPage />} />
+        </Route>
+        <Route element={<AlwaysHeaderRequiredTemplate />}>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/sample" element={<ComponentSampleMain />} />
+          <Route path="/mypage" element={<MyPage />} />
+          <Route path="/reservation" element={<ReservationMain />} />
+          <Route
+            path="/reservation-complete"
+            element={<ReservationCompleteMain />}
+          />
+        </Route>
       </Routes>
     </ThemeProvider>
   </div>
