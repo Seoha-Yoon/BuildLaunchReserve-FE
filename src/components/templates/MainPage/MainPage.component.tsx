@@ -1,5 +1,6 @@
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 import { Grid, Typography, styled } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import { MainPageProps } from "./MainPage.type";
 
 import { ImageCardList } from "../../organisms";
@@ -22,9 +23,24 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
   marginTop: "-200px",
 }));
 
-export const MainPage: FC<MainPageProps> = () => (
-  <MainPageWrapper container direction="column">
-    <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
-    <ImageCardList />
-  </MainPageWrapper>
-);
+export const MainPage: FC<MainPageProps> = () => {
+  // 로그인 상태를 판단하는 임시 상태값
+  const [isLoggedIn] = useState<Boolean>(true);
+  const navigate = useNavigate();
+  useEffect(() => {
+    if (!isLoggedIn) {
+      navigate("/login");
+    }
+  }, []);
+
+  return (
+    <MainPageWrapper container direction="column">
+      {isLoggedIn && (
+        <>
+          <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
+          <ImageCardList />
+        </>
+      )}
+    </MainPageWrapper>
+  );
+};
