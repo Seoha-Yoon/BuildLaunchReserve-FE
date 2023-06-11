@@ -22,7 +22,7 @@ const App = () => (
         </Route>
         <Route element={<AlwaysHeaderRequiredTemplate />}>
           <Route path="/" element={<MainPage />} />
-          <Route path="/auth/additional-info" element={<AdditionalInfoMain />} />
+          <Route path="/add-info" element={<AdditionalInfoMain />} />
           <Route path="/sample" element={<ComponentSampleMain />} />
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/reservation" element={<ReservationMain />} />
