@@ -30,12 +30,24 @@ const Topic = styled(Typography)(({ theme }) => ({
   fontWeight: 700
 }));
 
-const StyledTableCell = styled(TableCell)(({ theme }) => ({
+const StyledTableCellKey = styled(TableCell)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
     fontSize: "25px",
+    width: "90px",
   },
   fontSize: "17px",
   border: 0,
+  width: "60px",
+}));
+
+const StyledTableCellValue = styled(TableCell)(({ theme }) => ({
+  [theme.breakpoints.up("laptop")]: {
+    fontSize: "25px",
+    width: "200px",
+  },
+  fontSize: "17px",
+  border: 0,
+  width: "160px",
 }));
 
 const ButtonWrapper = styled(Box)(({theme}) => ({
@@ -61,24 +73,24 @@ export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = () => {
       <Topic>추가 정보 기입</Topic>
     
       <TableRow>
-        <StyledTableCell align="center" variant="head">
-          센터:
-        </StyledTableCell>
-        <StyledTableCell align="center">빌드센터</StyledTableCell>
+        <StyledTableCellKey align="right" variant="head">
+          센터 :
+        </StyledTableCellKey>
+        <StyledTableCellValue align="left">빌드센터</StyledTableCellValue>
       </TableRow>
       <TableRow>
-        <StyledTableCell align="center" variant="head">
-          닉네임:
-        </StyledTableCell>
-        <StyledTableCell align="center">CS_Lea(이지아)</StyledTableCell>
+        <StyledTableCellKey align="right" variant="head">
+          닉네임 :
+        </StyledTableCellKey>
+        <StyledTableCellValue align="left">CS_Lea(이지아)</StyledTableCellValue>
       </TableRow>
       <TableRow>
-        <StyledTableCell align="center" variant="head">
-          팀명:
-        </StyledTableCell>
-        <StyledTableCell align="center">
+        <StyledTableCellKey align="right" variant="head">
+          팀명 :
+        </StyledTableCellKey>
+        <StyledTableCellValue align="left">
           <StyledSelect/>
-        </StyledTableCell>
+        </StyledTableCellValue>
       </TableRow>
       <ButtonWrapper>
         <Button
