@@ -12,8 +12,11 @@ import {
   ReservationMain,
 } from "./components";
 import { ComponentSampleMain } from "./pages";
+
+import { AdditionalInfoMain } from "./components/templates/AdditionalInfo";
 import { queryClient } from "./react-query/queryClient";
 import { MainPage } from "./pages/MainPage/MainPage";
+
 
 const App = () => (
   <div className="App">
@@ -25,6 +28,7 @@ const App = () => (
           </Route>
           <Route element={<AlwaysHeaderRequiredTemplate />}>
             <Route path="/" element={<MainPage />} />
+            <Route path="/add-info" element={<AdditionalInfoMain />} />
             <Route path="/sample" element={<ComponentSampleMain />} />
             <Route path="/mypage" element={<MyPage />} />
             <Route path="/reservation" element={<ReservationMain />} />
