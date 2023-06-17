@@ -1,7 +1,7 @@
 import { FC, useEffect, useState } from "react";
 import { Grid, Typography, styled } from "@mui/material";
 import { useNavigate } from "react-router-dom";
-import { MainPageProps } from "./MainPage.type";
+import { MainPageTemplateProps } from "./MainPageTemplate.type";
 
 import { ImageCardList } from "../../organisms";
 
@@ -23,7 +23,7 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
   marginTop: "-200px",
 }));
 
-export const MainPage: FC<MainPageProps> = () => {
+export const MainPageTemplate: FC<MainPageTemplateProps> = () => {
   // 로그인 상태를 판단하는 임시 상태값
   const [isLoggedIn] = useState<Boolean>(true);
   const navigate = useNavigate();
