@@ -1,4 +1,4 @@
 export const queryKeys = {
-  appointments: "appointments",
+  reservation: "reservation",
   menu: "menu",
 };

@@ -2,10 +2,11 @@ import { FC } from "react";
 
 import { styled, Grid } from "@mui/material";
 
-import { MobileTimeTableType } from "./MobileTimeTable.type";
+import { TimeTableType } from "./TimeTable.type";
 import { ChipButton, IconButton } from "../../atoms";
 import rightArrow from "../../../assets/img/ico_right_arrow.svg";
 import leftArrow from "../../../assets/img/ico_left_arrow.svg";
+import { useReservationStore } from "../../../zustand";
 
 const TimeTableWrapper = styled(Grid)(() => ({
   width: "100%",
@@ -23,43 +24,37 @@ const TimeTable = styled(Grid)(() => ({
   marginRight: "10px",
 }));
 
-const times = [
-  "6:00 - 6:30",
-  "6:30 - 7:00",
-  "7:00 - 7:30",
-  "7:30 - 8:00",
-  "8:00 - 8:30",
-  "8:30 - 9:00",
-  "9:00 - 9:30",
-  "9:30 - 10:00",
-  "10:00 - 10:30",
-  "10:30 - 11:00",
-  "11:00 - 11:30",
-  "11:30 - 12:00",
-  "12:00 - 12:30",
-  "12:30 - 13:00",
-  "13:00 - 13:30",
-  "13:30 - 14:00",
-  "14:00 - 14:30",
-  "14:30 - 15:00",
-  "15:00 - 15:30",
-  "15:30 - 16:00",
-  "16:00 - 16:30",
-  "16:30 - 17:00",
-  "17:00 - 17:30",
-  "17:30 - 18:00",
-  "18:00 - 18:30",
-  "18:30 - 19:00",
-];
+export const MobileTimeTable: FC<TimeTableType> = ({ timeTable }) => {
+  const { selectedTime, setSelectedTime, setIsReserved } =
+    useReservationStore();
 
-export const MobileTimeTable: FC<MobileTimeTableType> = () => (
-  <TimeTableWrapper container direction="row">
-    <IconButton icoUrl={leftArrow} icoAlt="leftArrow" />
-    <TimeTable columnGap={1}>
-      {times.map((value) => (
-        <ChipButton label={value} key={value} />
-      ))}
-    </TimeTable>
-    <IconButton icoUrl={rightArrow} icoAlt="rightArrow" />
-  </TimeTableWrapper>
-);
+  const handleChipBtnClick = (time: string) => {
+    setSelectedTime(time);
+    setIsReserved(false);
+  };
+
+  return (
+    <TimeTableWrapper container direction="row">
+      <IconButton icoUrl={leftArrow} icoAlt="leftArrow" />
+      <TimeTable columnGap={1}>
+        {timeTable.morning.map((time) => (
+          <ChipButton
+            className={selectedTime === time.startTime ? "check" : ""}
+            onClick={() => handleChipBtnClick(time.startTime)}
+            label={`${time.startTime} - ${time.endTime}`}
+            key={time.startTime}
+          />
+        ))}
+        {timeTable.afternoon.map((time) => (
+          <ChipButton
+            className={selectedTime === time.startTime ? "check" : ""}
+            onClick={() => handleChipBtnClick(time.startTime)}
+            label={`${time.startTime} - ${time.endTime}`}
+            key={time.startTime}
+          />
+        ))}
+      </TimeTable>
+      <IconButton icoUrl={rightArrow} icoAlt="rightArrow" />
+    </TimeTableWrapper>
+  );
+};

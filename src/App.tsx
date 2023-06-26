@@ -9,13 +9,13 @@ import {
   SlackLoginPage,
   AlwaysHeaderRequiredTemplate,
   ConditionalHeaderRequiredTemplate,
-  ReservationMain,
 } from "./components";
 import { ComponentSampleMain } from "./pages";
 
 import { AdditionalInfoMain } from "./components/templates/AdditionalInfo";
 import { queryClient } from "./react-query/queryClient";
 import { MainPage } from "./pages/MainPage/MainPage";
+import { ReservationPage } from "./pages/ReservationPage/ReservationPage";
 
 
 const App = () => (
@@ -31,9 +31,9 @@ const App = () => (
             <Route path="/add-info" element={<AdditionalInfoMain />} />
             <Route path="/sample" element={<ComponentSampleMain />} />
             <Route path="/mypage" element={<MyPage />} />
-            <Route path="/reservation" element={<ReservationMain />} />
+            <Route path="/reservation" element={<ReservationPage />} />
             <Route
-              path="/reservation-complete"
+              path="/reservation/complete"
               element={<ReservationCompleteMain />}
             />
           </Route>

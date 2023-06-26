@@ -48,6 +48,8 @@
     "no-restricted-exports": "off",
     "jsx-a11y/alt-text": "off", // TODO may not be needed
     "@typescript-eslint/ban-types": "off",
-    "no-nested-ternary": "off"
+    "no-nested-ternary": "off",
+    "@typescript-eslint/no-floating-promises": "off",
+    "@typescript-eslint/no-unsafe-call": "off"
   }
 }

@@ -1,10 +1,20 @@
-import { FC } from "react";
+import { FC, useEffect } from "react";
 
-import { styled, List, ListItem, Divider, Box } from "@mui/material";
+import {
+  styled,
+  List,
+  ListItem,
+  Divider,
+  Box,
+  Typography,
+} from "@mui/material";
 
-import { MobileReservationContentType } from "./MobileReservationContent.type";
+import { ReservationContentProps } from "./ReservationContent.type";
 import { MobileTimeTable } from "../../molecules";
 import { Button } from "../../atoms";
+import { useReservationStore } from "../../../zustand";
+import { ReservationInfo } from "../../../model/ReservationType";
+import { ReservationProfile } from "../../molecules/ReservationProfile";
 
 const ReservationContentWrapper = styled(List)(({ theme }) => ({
   position: "absolute",
@@ -23,22 +33,56 @@ const ButtonWrapper = styled(Box)({
   marginTop: "50px",
 });
 
-export const MobileReservationContent: FC<
-  MobileReservationContentType
-> = () => (
-  <ReservationContentWrapper>
-    <ListItem>
-      <MobileTimeTable />
-    </ListItem>
-    <Divider textAlign="left" sx={{ marginTop: "20px" }}>
-      예약 현황
-    </Divider>
-    <ListItem>
-      <ButtonWrapper>
-        <Button variant="contained" btnsize={54} color="secondaryBlue">
-          예약하기
-        </Button>
-      </ButtonWrapper>
-    </ListItem>
-  </ReservationContentWrapper>
-);
+export const MobileReservationContent: FC<ReservationContentProps> = ({
+  timeTable,
+  reservations,
+}) => {
+  const {
+    selectedTime,
+    isReserved,
+    setIsReserved,
+    setSelectedInfo,
+    selectedInfo,
+  } = useReservationStore();
+
+  const checkIsReserved = (): void => {
+    reservations?.reservedDtoList.forEach((reserve: ReservationInfo) => {
+      if (reserve.startTime.slice(0, 5) === selectedTime) {
+        setIsReserved(true);
+        setSelectedInfo(reserve);
+      }
+    });
+  };
+
+  useEffect(() => {
+    checkIsReserved();
+  }, [selectedTime]);
+
+  return (
+    <ReservationContentWrapper>
+      <ListItem>
+        {timeTable && <MobileTimeTable timeTable={timeTable} />}
+      </ListItem>
+      <Divider textAlign="left" sx={{ marginTop: "20px" }}>
+        예약 현황
+      </Divider>
+      <ListItem>
+        <ButtonWrapper>
+          {!selectedTime && <Typography>예약 시간을 선택해주세요.</Typography>}
+          {isReserved && selectedInfo && (
+            <ReservationProfile
+              name={selectedInfo.nickname}
+              imgUrl={selectedInfo.profileImageUrl}
+              size="s"
+            />
+          )}
+          {selectedTime && !isReserved && (
+            <Button variant="contained" btnsize={54} color="secondaryBlue">
+              예약하기
+            </Button>
+          )}
+        </ButtonWrapper>
+      </ListItem>
+    </ReservationContentWrapper>
+  );
+};

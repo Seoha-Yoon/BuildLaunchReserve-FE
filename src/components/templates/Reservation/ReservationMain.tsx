@@ -1,6 +1,6 @@
-/* eslint-disable import/no-extraneous-dependencies */
-import { FC, useState } from "react";
-
+import { FC, useState, useEffect } from "react";
+import dayjs from "dayjs";
+import customParseFormat from "dayjs/plugin/customParseFormat";
 import {
   styled,
   Grid,
@@ -16,6 +16,9 @@ import {
   MobileReservationContent,
   WebReservationContent,
 } from "../../organisms";
+import { TimeTable, TimeTableDetail } from "../../../model/ReservationType";
+import { useReservationStatus } from "../../../pages/ReservationPage/hooks/useReservationStatus";
+import { useReservationStore } from "../../../zustand";
 
 const ReservationWrapper = styled(Grid)(({ theme }) => ({
   justifyContent: "center",
@@ -37,7 +40,7 @@ const DatePickerWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-const CustomDatePicker = styled(StaticDatePicker<Date>)(({ theme }) => ({
+const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
     marginTop: "50px",
   },
@@ -81,20 +84,74 @@ const CustomDatePicker = styled(StaticDatePicker<Date>)(({ theme }) => ({
   },
 }));
 
-export const ReservationMain: FC<ReservationMainProps> = () => {
+export const ReservationMain: FC<ReservationMainProps> = ({
+  reservationRule,
+}) => {
+  // zustand
+  const {
+    selectedDate,
+    setSelectedDate,
+    setIsReserved,
+    setSelectedInfo,
+    setSelectedTime,
+  } = useReservationStore();
+  // react-query
+  const { reservations, updateDate } = useReservationStatus();
   // for DatePicker
   const formats = {
     monthAndYear: "YYYY.MM",
   };
 
-  const [date, setDate] = useState<Date | null>(null);
+  const maxDate = dayjs().add(reservationRule.availReserveDayBefore, "day");
+
+  const [timeTable, setTimeTable] = useState<TimeTable>();
   const handleDateChange = (newDate: Date | null) => {
-    setDate(newDate);
+    setSelectedDate(newDate);
+    updateDate(dayjs(newDate));
+    setIsReserved(false);
+    setSelectedInfo(undefined);
+    setSelectedTime("");
   };
 
   const mobileScreen = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("laptop")
   );
+
+  const createTimeTable = () => {
+    const morning: TimeTableDetail[] = [];
+    const afternoon: TimeTableDetail[] = [];
+
+    dayjs.extend(customParseFormat);
+    let startTime = dayjs(reservationRule.availStartTime, "HH:mm:ss");
+    const lastTime = dayjs(reservationRule.availEndTime, "HH:mm:ss");
+
+    // set morning time table
+    while (startTime < dayjs("12:00:00", "HH:mm:ss")) {
+      const endTime = startTime.add(reservationRule.intervalMin, "minute");
+      morning.push({
+        startTime: startTime.format("HH:mm").toString(),
+        endTime: endTime.format("HH:mm").toString(),
+      });
+
+      startTime = endTime;
+    }
+
+    while (startTime <= lastTime) {
+      const endTime = startTime.add(reservationRule.intervalMin, "minute");
+      afternoon.push({
+        startTime: startTime.format("HH:mm").toString(),
+        endTime: endTime.format("HH:mm").toString(),
+      });
+
+      startTime = endTime;
+    }
+
+    setTimeTable({ morning, afternoon });
+  };
+
+  useEffect(() => {
+    createTimeTable();
+  }, []);
 
   return (
     <ReservationWrapper container direction={mobileScreen ? "column" : "row"}>
@@ -104,7 +161,6 @@ export const ReservationMain: FC<ReservationMainProps> = () => {
             <Typography fontSize={25}>{"예약 서비스 > 안마의자"} </Typography>
           )}
           <CustomDatePicker
-            disablePast
             slots={{
               toolbar: undefined,
             }}
@@ -127,11 +183,24 @@ export const ReservationMain: FC<ReservationMainProps> = () => {
               },
             }}
             onChange={handleDateChange}
-            value={date}
+            value={dayjs(selectedDate)}
+            disablePast
+            defaultValue={dayjs(new Date())}
+            maxDate={maxDate}
           />
         </DatePickerWrapper>
       </LocalizationProvider>
-      {mobileScreen ? <MobileReservationContent /> : <WebReservationContent />}
+      {mobileScreen ? (
+        <MobileReservationContent
+          timeTable={timeTable}
+          reservations={reservations}
+        />
+      ) : (
+        <WebReservationContent
+          timeTable={timeTable}
+          reservations={reservations}
+        />
+      )}
     </ReservationWrapper>
   );
 };

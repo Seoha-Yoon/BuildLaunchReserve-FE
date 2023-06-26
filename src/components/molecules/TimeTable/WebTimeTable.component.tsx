@@ -2,11 +2,12 @@ import { FC, useState } from "react";
 
 import { styled, Box, Tabs, Tab, Grid } from "@mui/material";
 
-import { WebTimeTableType } from "./WebTimeTable.type";
+import { TimeTableType } from "./TimeTable.type";
 import { ChipButton } from "../../atoms";
+import { useReservationStore } from "../../../zustand";
 
 const ReservationContentWrapper = styled(Box)(() => ({
-  height: "300px",
+  height: "270px",
   width: "100%",
 }));
 
@@ -84,44 +85,22 @@ function a11yProps(index: number) {
 
 const TimeTableWrapper = styled(Grid)({});
 
-const am = [
-  "6:00 - 6:30",
-  "6:30 - 7:00",
-  "7:00 - 7:30",
-  "7:30 - 8:00",
-  "8:00 - 8:30",
-  "8:30 - 9:00",
-  "9:00 - 9:30",
-  "9:30 - 10:00",
-  "10:00 - 10:30",
-  "10:30 - 11:00",
-  "11:00 - 11:30",
-  "11:30 - 12:00",
-];
-
-const pm = [
-  "12:00 - 12:30",
-  "12:30 - 13:00",
-  "13:00 - 13:30",
-  "13:30 - 14:00",
-  "14:00 - 14:30",
-  "14:30 - 15:00",
-  "15:00 - 15:30",
-  "15:30 - 16:00",
-  "16:00 - 16:30",
-  "16:30 - 17:00",
-  "17:00 - 17:30",
-  "17:30 - 18:00",
-  "18:00 - 18:30",
-  "18:30 - 19:00",
-];
-
-export const WebTimeTable: FC<WebTimeTableType> = () => {
+export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
   const [value, setValue] = useState(0);
+  const { selectedTime, setSelectedTime, setIsReserved } =
+    useReservationStore();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
+    setIsReserved(false);
+    setSelectedTime("");
   };
+
+  const handleChipBtnClick = (time: string) => {
+    setSelectedTime(time);
+    setIsReserved(false);
+  };
+
   return (
     <ReservationContentWrapper>
       <TabWrapper>
@@ -135,15 +114,25 @@ export const WebTimeTable: FC<WebTimeTableType> = () => {
         </StyledTabs>
         <StyledTablPanel value={value} index={0}>
           <TimeTableWrapper container columnGap={1} rowGap={1}>
-            {am.map((v) => (
-              <ChipButton label={v} key={v} />
+            {timeTable.morning.map((time) => (
+              <ChipButton
+                className={selectedTime === time.startTime ? "check" : ""}
+                onClick={() => handleChipBtnClick(time.startTime)}
+                label={`${time.startTime} - ${time.endTime}`}
+                key={time.startTime}
+              />
             ))}
           </TimeTableWrapper>
         </StyledTablPanel>
         <StyledTablPanel value={value} index={1}>
           <TimeTableWrapper container columnGap={1} rowGap={1}>
-            {pm.map((v) => (
-              <ChipButton label={v} key={v} />
+            {timeTable.afternoon.map((time) => (
+              <ChipButton
+                className={selectedTime === time.startTime ? "check" : ""}
+                onClick={() => handleChipBtnClick(time.startTime)}
+                label={`${time.startTime} - ${time.endTime}`}
+                key={time.startTime}
+              />
             ))}
           </TimeTableWrapper>
         </StyledTablPanel>
