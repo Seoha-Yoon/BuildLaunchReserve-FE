@@ -7,10 +7,10 @@ import { Image } from "../../atoms";
 const ImageCardWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
     width: "188px",
-    height: "240px",
+    height: "250px",
   },
   width: "94px",
-  height: "131px",
+  height: "150px",
   alignItems: "center",
   justifyContent: "center",
   display: "flex",
@@ -20,20 +20,37 @@ const ImageCardWrapper = styled(Box)(({ theme }) => ({
   position: "relative",
 }));
 
-const ImageCardTitle = styled(Typography)(({ theme }) => ({
+const ImageCardTitleWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    fontSize: "25px",
     bottom: "20px",
+    width: "188px",
+    height: "60px",
   },
-  fontSize: "17px",
   position: "absolute",
   bottom: "10px",
+  width: "65px",
+  height: "50px",
+  display: "flex",
+  flexDirection: "column",
+  alignItems: "center",
+  justifyContent: "center",
 }));
+
+const StyledTypograpy = styled(Typography)(({ theme }) => ({
+  [theme.breakpoints.up("laptop")]: {
+    fontSize: "22px",
+  },
+  fontSize: "17px",
+}));
+
 const ImageWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
     marginBottom: "25px",
+    top: "50px",
   },
   marginBottom: "15px",
+  top: "25px",
+  position: "absolute",
 }));
 
 export const ImageCard: FC<ImageCardProps> = ({ title, src, onClick }) => {
@@ -41,12 +58,19 @@ export const ImageCard: FC<ImageCardProps> = ({ title, src, onClick }) => {
     theme.breakpoints.down("laptop")
   );
 
+  const titleArr = title.split(" ");
+
   return (
     <ImageCardWrapper onClick={onClick}>
       <ImageWrapper>
-        <Image src={src} width={!mobileScreen ? "100px" : "auto"} />
+        <Image src={src} width={!mobileScreen ? "100px" : "50px"} />
       </ImageWrapper>
-      <ImageCardTitle>{title}</ImageCardTitle>
+
+      <ImageCardTitleWrapper>
+        {titleArr.map((t) => (
+          <StyledTypograpy>{t}</StyledTypograpy>
+        ))}
+      </ImageCardTitleWrapper>
     </ImageCardWrapper>
   );
 };

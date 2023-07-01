@@ -1,7 +1,5 @@
 export interface MenuType {
+  thingId: number;
   name: string;
-}
-
-export interface MenuListType {
-  menu: MenuType[];
+  imageUrl: string;
 }

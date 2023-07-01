@@ -23,7 +23,7 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
   marginTop: "-200px",
 }));
 
-export const MainPageTemplate: FC<MainPageTemplateProps> = () => {
+export const MainPageTemplate: FC<MainPageTemplateProps> = ({ menuList }) => {
   // 로그인 상태를 판단하는 임시 상태값
   const [isLoggedIn] = useState<Boolean>(true);
   const navigate = useNavigate();
@@ -38,7 +38,7 @@ export const MainPageTemplate: FC<MainPageTemplateProps> = () => {
       {isLoggedIn && (
         <>
           <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
-          <ImageCardList />
+          <ImageCardList menuList={menuList} />
         </>
       )}
     </MainPageWrapper>

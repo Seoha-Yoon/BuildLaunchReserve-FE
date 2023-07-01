@@ -1,6 +1,12 @@
 import { create } from "zustand";
-import { ReserveSelectAction, ReserveSelectState } from "./zustand.type";
+import {
+  ReserveSelectAction,
+  ReserveSelectState,
+  MenuAction,
+  MenuState,
+} from "./zustand.type";
 import { ReservationInfo } from "../model/ReservationType";
+import { MenuType } from "../model/MenuType";
 
 export const useReservationStore = create<
   ReserveSelectState & ReserveSelectAction
@@ -20,5 +26,12 @@ export const useReservationStore = create<
   },
   setSelectedInfo(info: ReservationInfo | undefined) {
     set(() => ({ selectedInfo: info }));
+  },
+}));
+
+export const useMenuStore = create<MenuState & MenuAction>((set) => ({
+  selectedMenu: null,
+  setSelectedMenu(menu: MenuType) {
+    set(() => ({ selectedMenu: menu }));
   },
 }));

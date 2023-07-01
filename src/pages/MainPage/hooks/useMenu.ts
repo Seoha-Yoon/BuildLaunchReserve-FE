@@ -4,9 +4,7 @@ import { queryKeys } from "../../../react-query/constants";
 import Api from "../../../services/ApiService";
 
 async function getMenu(): Promise<MenuType[]> {
-  const { data } = await Api.get<MenuType[]>(
-    "/organization/teams?center=buildcenter"
-  );
+  const { data } = await Api.get<MenuType[]>("/thing");
   return data;
 }
 

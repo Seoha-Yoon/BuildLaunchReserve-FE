@@ -1,3 +1,4 @@
+import { MenuType } from "../model/MenuType";
 import { ReservationInfo } from "../model/ReservationType";
 
 export interface ReserveSelectState {
@@ -12,4 +13,11 @@ export interface ReserveSelectAction {
   setSelectedTime: (time: string) => void;
   setIsReserved: (status: boolean) => void;
   setSelectedInfo: (info: ReservationInfo | undefined) => void;
+}
+export interface MenuState {
+  selectedMenu: MenuType | null;
+}
+
+export interface MenuAction {
+  setSelectedMenu: (menu: MenuType) => void;
 }
