@@ -62,7 +62,12 @@ const ProfilCardTextBox = styled(Box)<ProfilCardTextBoxProps>(
   })
 );
 
-export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
+export const ProfileCard: FC<ProfilCardProps> = ({
+  inSidebar,
+  nickName,
+  teamName,
+  profileImgUrl,
+}) => {
   // const isMobile = useMediaQuery((theme: Theme) =>
   //   theme.breakpoints.down("tablet")
   // );
@@ -70,31 +75,34 @@ export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
     theme.breakpoints.down("tablet")
   );
 
-  return (
-    <div
-      style={{
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "flex-start",
-        width: `${inSidebar ? "273px" : ""}`,
-      }}
-    >
-      <div>
-        <StyledAvatar
-          src="/assets/img/img_profile_01.svg"
-          size={inSidebar ? "m" : isMobile ? "m" : "l"}
-          inSidebar={inSidebar}
-        />
+  if (nickName && teamName) {
+    return (
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "flex-start",
+          width: `${inSidebar ? "273px" : ""}`,
+        }}
+      >
+        <div>
+          <StyledAvatar
+            src={profileImgUrl || "/assets/img/img_profile_01.svg"}
+            size={inSidebar ? "m" : isMobile ? "m" : "l"}
+            inSidebar={inSidebar}
+          />
+        </div>
+        <ProfileInfoWrapper inSidebar={inSidebar}>
+          <ProfilCardTextBox type="nickname" inSidebar={inSidebar}>
+            {nickName}
+          </ProfilCardTextBox>
+          <ProfilCardTextBox type="teamname" inSidebar={inSidebar}>
+            {teamName}
+          </ProfilCardTextBox>
+        </ProfileInfoWrapper>
       </div>
-      <ProfileInfoWrapper inSidebar={inSidebar}>
-        <ProfilCardTextBox type="nickname" inSidebar={inSidebar}>
-          AB_CDE (김아무개)
-        </ProfilCardTextBox>
-        <ProfilCardTextBox type="teamname" inSidebar={inSidebar}>
-          환상적인본부의 엄청난개발팀 환상적인본부의 엄청난개발팀 환상적인본부의
-          엄청난개발팀
-        </ProfilCardTextBox>
-      </ProfileInfoWrapper>
-    </div>
-  );
+    );
+  }
+
+  return <div />;
 };

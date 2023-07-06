@@ -1,7 +1,9 @@
 import Grid2 from "@mui/material/Unstable_Grid2/Grid2";
 import { Box, Theme, Typography, styled, useMediaQuery } from "@mui/material";
+import { FC } from "react";
 import { ReservationCarousel, ReservationList } from "../../organisms";
 import { ProfileCard } from "../../molecules";
+import { MyPageTemplateProps } from "./MyPageTemplate.type";
 
 const StyledTypography = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.down("tablet")]: {
@@ -15,7 +17,13 @@ const CardArea = styled(Box)(() => ({}));
 // Notes
 // 각 컴포넌트의 크기는 테블릿을 기준으로 커지고
 // 레이아웃은 랩탑을 기준으로 바뀌게 구성
-export const MyPage = () => {
+export const MyPageTemplate: FC<MyPageTemplateProps> = ({
+  nickName,
+  teamName,
+  profileImgUrl,
+  scheduledReservation,
+  monthlyReservation,
+}) => {
   const isMobile = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("tablet")
   );
@@ -45,7 +53,11 @@ export const MyPage = () => {
             maxWidth={isMobile ? "400px" : isTablet ? "600px" : "400px"}
           >
             {isLaptop && <StyledTypography>내 프로필</StyledTypography>}
-            <ProfileCard />
+            <ProfileCard
+              nickName={nickName}
+              teamName={teamName}
+              profileImgUrl={profileImgUrl}
+            />
           </CardArea>
         </Grid2>
       </Grid2>
@@ -62,7 +74,9 @@ export const MyPage = () => {
           >
             <StyledTypography>예정된 예약</StyledTypography>
             <Grid2>
-              <ReservationCarousel />
+              <ReservationCarousel
+                scheduledReservation={scheduledReservation}
+              />
             </Grid2>
           </CardArea>
         </Grid2>
@@ -74,7 +88,7 @@ export const MyPage = () => {
           justifyContent="center"
           alignItems="center"
         >
-          <ReservationList />
+          <ReservationList monthlyReservation={monthlyReservation} />
         </Grid2>
       </Grid2>
     </Grid2>

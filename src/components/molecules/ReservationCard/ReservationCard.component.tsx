@@ -73,18 +73,23 @@ const StyledTypography = styled(Typography)<ReservationCardTypographyProps>(
 );
 
 export const ReservationCard: FC<ReservationCardProps> = ({
-  reservationType,
+  thingId,
+  reservationDate,
+  reservationStartTime,
+  reservationEndTime,
 }) => (
   <ReservationCardWrapper container direction="row">
     <ImageWrapper>
-      <Image src={`/assets/img/img_${reservationType}.svg`} />
+      <Image src={`/assets/img/img_${thingId}.svg`} />
     </ImageWrapper>
     <ReservationDateWrapper container direction="column">
       <StyledTypography noWrap type="date">
-        2023년 5월 20일
+        {reservationDate.split("-")[0]}년 {reservationDate.split("-")[1]}월{" "}
+        {reservationDate.split("-")[2]}일
       </StyledTypography>
       <StyledTypography noWrap type="time">
-        10:00 AM - 10:30 AM
+        {reservationStartTime.slice(0, reservationStartTime.length - 3)} - {" "}
+        {reservationEndTime.slice(0, reservationEndTime.length - 3)}
       </StyledTypography>
     </ReservationDateWrapper>
     <StyledChipButton label="취소하기" className="cancel" />

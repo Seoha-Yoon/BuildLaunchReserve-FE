@@ -56,7 +56,17 @@ const CustomListItem = styled(ListItem)(() => ({
 //   height: "70px",
 //   textAlign: "center",
 // }));
-export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({ title }) => {
+export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
+  title,
+  logoutHandler,
+  isLoggedIn,
+  myPageOnClickHandler,
+  nickName,
+  teamName,
+  profileImgUrl,
+  menuList,
+  menuItemClickHandler,
+}) => {
   const [open, setOpen] = useState<boolean>(false);
 
   return (
@@ -76,7 +86,12 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({ title }) => {
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
       >
-        <ProfileCard inSidebar />
+        <ProfileCard
+          inSidebar
+          nickName={nickName}
+          teamName={teamName}
+          profileImgUrl={profileImgUrl}
+        />
         <List>
           <CustomListItem>
             <ListItemButton onClick={() => ({})}>
@@ -84,27 +99,31 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({ title }) => {
               <MenuTitle>예약서비스</MenuTitle>
             </ListItemButton>
           </CustomListItem>
-          <ListItemButton>
-            <SubMenuTitle>안마의자</SubMenuTitle>
-          </ListItemButton>
-          <ListItemButton>
-            <SubMenuTitle>보드게임</SubMenuTitle>
-          </ListItemButton>
-          <ListItemButton>
-            <SubMenuTitle>이벤트존</SubMenuTitle>
-          </ListItemButton>
-          <CustomListItem>
+          {menuList &&
+            menuList.map((menuItem) => (
+              <ListItemButton
+                onClick={() => {
+                  setOpen(false);
+                  menuItemClickHandler(menuItem);
+                }}
+              >
+                <SubMenuTitle>{menuItem.name}</SubMenuTitle>
+              </ListItemButton>
+            ))}
+          <CustomListItem onClick={myPageOnClickHandler}>
             <ListItemButton onClick={() => ({})}>
               <IconButton icoUrl={userIcon} icoAlt="user" />
               <MenuTitle>마이페이지</MenuTitle>
             </ListItemButton>
           </CustomListItem>
-          <CustomListItem>
-            <ListItemButton onClick={() => ({})}>
-              <IconButton icoUrl={exitIcon} icoAlt="exit" />
-              <MenuTitle>로그아웃</MenuTitle>
-            </ListItemButton>
-          </CustomListItem>
+          {isLoggedIn && (
+            <CustomListItem>
+              <ListItemButton onClick={logoutHandler}>
+                <IconButton icoUrl={exitIcon} icoAlt="exit" />
+                <MenuTitle>로그아웃</MenuTitle>
+              </ListItemButton>
+            </CustomListItem>
+          )}
         </List>
       </SwipeableDrawer>
     </HeaderWrapper>

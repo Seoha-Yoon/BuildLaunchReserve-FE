@@ -1,2 +1,2 @@
-export * from "./SlackLoginPage.component";
-export * from "./SlackLoginPage.type";
+export * from "./SlackLoginPageTemplate.type";
+export * from "./SlackLoginPageTemplate.component";

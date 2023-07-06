@@ -1,28 +1,7 @@
 import { Box, styled } from "@mui/material";
+import { FC } from "react";
 import { ReservationCard } from "../../molecules/ReservationCard";
-
-const reservations = [
-  {
-    type: "comfy",
-    date: "2023년 5월22일",
-    time: "10:00 AM - 10:30 AM",
-  },
-  {
-    type: "event",
-    date: "2023년 5월24일",
-    time: "10:00 AM - 10:30 AM",
-  },
-  {
-    type: "game",
-    date: "2023년 5월26일",
-    time: "10:00 AM - 10:30 AM",
-  },
-  {
-    type: "comfy",
-    date: "2023년 5월29일",
-    time: "10:00 AM - 10:30 AM",
-  },
-];
+import { ReservatoinCarouselProps } from "./ReservationCarousel.type";
 
 const CarouselWrapper = styled(Box)(({ theme }) => ({
   display: "flex",
@@ -43,14 +22,29 @@ const CarouselContentWrapper = styled(Box)(({ theme }) => ({
   },
 }));
 
-export const ReservationCarousel = () => (
+export const ReservationCarousel: FC<ReservatoinCarouselProps> = ({
+  scheduledReservation,
+}) => (
   <CarouselWrapper>
-    {reservations.map((reservation) => (
-      <CarouselContentWrapper
-        key={reservation.date + reservation.time + reservation.type}
-      >
-        <ReservationCard reservationType={reservation.type} />
-      </CarouselContentWrapper>
-    ))}
+    {scheduledReservation && scheduledReservation.length > 0 ? (
+      scheduledReservation.map((reservation) => (
+        <CarouselContentWrapper
+          key={
+            reservation.reservationDate +
+            reservation.reservationStartTime +
+            reservation.thingId
+          }
+        >
+          <ReservationCard
+            thingId={reservation.thingId}
+            reservationDate={reservation.reservationDate}
+            reservationStartTime={reservation.reservationStartTime}
+            reservationEndTime={reservation.reservationEndTime}
+          />
+        </CarouselContentWrapper>
+      ))
+    ) : (
+      <div> 예정된 예약이 없습니다.</div>
+    )}
   </CarouselWrapper>
 );

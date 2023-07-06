@@ -4,9 +4,18 @@ import {
   ReserveSelectState,
   MenuAction,
   MenuState,
+  AuthState,
+  AuthAction,
 } from "./zustand.type";
 import { ReservationInfo } from "../model/ReservationType";
-import { MenuType } from "../model/MenuType";
+import { MenuType } from "../pages/MainPage/hooks/MenuType";
+
+export const useAuthStore = create<AuthState & AuthAction>((set) => ({
+  isLoggedIn: false,
+  atk: null,
+  setIsLoggedIn: (isLoggedIn: boolean) => set({ isLoggedIn }),
+  setAtk: (atk: string) => set({ atk }),
+}));
 
 export const useReservationStore = create<
   ReserveSelectState & ReserveSelectAction

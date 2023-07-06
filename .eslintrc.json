@@ -31,8 +31,11 @@
     ],
     "react/prop-types": "off",
     "react-hooks/exhaustive-deps": "warn",
-    "@typescript-eslint/no-unused-vars": "error",
+    "@typescript-eslint/no-unused-vars": 2,
     "@typescript-eslint/no-empty-interface": "off",
+    "@typescript-eslint/restrict-template-expressions": "warn",
+    "@typescript-eslint/no-floating-promises": "off",
+    "@typescript-eslint/no-misused-promises": "warn",
     "react/function-component-definition": [
       "error",
       {
@@ -49,7 +52,7 @@
     "jsx-a11y/alt-text": "off", // TODO may not be needed
     "@typescript-eslint/ban-types": "off",
     "no-nested-ternary": "off",
-    "@typescript-eslint/no-floating-promises": "off",
+    "no-shadow": "off",
     "@typescript-eslint/no-unsafe-call": "off"
   }
 }

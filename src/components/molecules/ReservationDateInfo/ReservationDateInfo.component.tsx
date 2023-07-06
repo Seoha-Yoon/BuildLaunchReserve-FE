@@ -28,6 +28,14 @@ const DateInfoWrapper = styled(Box)(({ theme }) => ({
 }));
 
 export const ReservationDateInfo: FC<ReservationDateInfoProps> = ({
-  date,
-  time,
-}) => <DateInfoWrapper>{`${date} ${time}`}</DateInfoWrapper>;
+  reservationDate,
+  reservationStartTime,
+  reservationEndTime,
+}) => (
+  <DateInfoWrapper>
+    {reservationDate.split("-")[0]}년 {reservationDate.split("-")[1]}월{" "}
+    {reservationDate.split("-")[2]}일{" "}
+    {reservationStartTime.slice(0, reservationStartTime.length - 3)} -{" "}
+    {reservationEndTime.slice(0, reservationEndTime.length - 3)}
+  </DateInfoWrapper>
+);

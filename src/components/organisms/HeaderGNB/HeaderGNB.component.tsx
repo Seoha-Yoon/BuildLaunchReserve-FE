@@ -1,9 +1,14 @@
-import { FC } from "react";
-import { useLocation } from "react-router-dom";
+import { FC, useCallback } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Box, useMediaQuery, Theme } from "@mui/material";
 import { MobileHeaderGNB } from "./MobileHeaderGNB.component";
 import { WebHeaderGNB } from "./WebHeaderGNB.component";
 import { HeaderGNBType } from "./HeaderGNB.type";
+import { useLogout } from "./hooks/useLogout.hook";
+import { useAuthStore, useMenuStore } from "../../../zustand";
+import { useMyPageInfo } from "../../../pages";
+import { useMenu } from "../../../pages/MainPage/hooks/useMenu";
+import { MenuType } from "../../../pages/MainPage/hooks/MenuType";
 
 export const HeaderGNB: FC<HeaderGNBType> = () => {
   const mobileScreen = useMediaQuery((theme: Theme) =>
@@ -11,9 +16,20 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   );
 
   const location = useLocation();
+  const navigate = useNavigate();
+  const { isLoggedIn } = useAuthStore();
+  const { refetch } = useLogout();
+  const { response: myPageInfoResponse } = useMyPageInfo();
+  const useMenuResponse = useMenu();
+  const { setSelectedMenu } = useMenuStore();
+
+  const handleMenuItemButtonClick = (menu: MenuType) => {
+    setSelectedMenu(menu);
+    navigate(`/reservation?thing=${menu.thingId}`);
+  };
 
   // url에 따른 제목 render
-  const renderPathname = (): string => {
+  const renderPathname = useCallback((): string => {
     if (location.pathname === "/") return "Build X Launch Reserve";
     if (
       location.pathname === "/reservation-complete" ||
@@ -21,14 +37,35 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
     )
       return "예약페이지 ";
     return "Build X Launch Reserve";
+  }, [location.pathname]);
+
+  const myPageOnClickHandler = () => {
+    if (isLoggedIn) navigate("/mypage");
+    else alert("로그인이 필요한 기능입니다");
   };
 
   return (
     <Box>
       {mobileScreen ? (
-        <MobileHeaderGNB title={renderPathname()} />
+        <MobileHeaderGNB
+          title={renderPathname()}
+          logoutHandler={() => refetch()}
+          isLoggedIn={isLoggedIn}
+          myPageOnClickHandler={myPageOnClickHandler}
+          nickName={myPageInfoResponse?.data.nickName}
+          teamName={myPageInfoResponse?.data.team}
+          profileImgUrl={myPageInfoResponse?.data.profileImgUrl}
+          menuList={useMenuResponse}
+          menuItemClickHandler={handleMenuItemButtonClick}
+        />
       ) : (
-        <WebHeaderGNB />
+        <WebHeaderGNB
+          logoutHandler={() => refetch()}
+          isLoggedIn={isLoggedIn}
+          myPageOnClickHandler={myPageOnClickHandler}
+          menuList={useMenuResponse}
+          menuItemClickHandler={handleMenuItemButtonClick}
+        />
       )}
     </Box>
   );

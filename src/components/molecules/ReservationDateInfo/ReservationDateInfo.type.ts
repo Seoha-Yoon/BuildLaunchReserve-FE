@@ -1,5 +1,3 @@
-export interface ReservationDateInfoProps {
-  type?: string;
-  date: string;
-  time: string;
-}
+import { Reservation } from "../../../pages";
+
+export interface ReservationDateInfoProps extends Reservation {}

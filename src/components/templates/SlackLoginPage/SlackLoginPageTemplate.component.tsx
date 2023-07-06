@@ -1,5 +1,8 @@
+import { FC } from "react";
 import { Box, Theme, Typography, styled, useMediaQuery } from "@mui/material";
 import { SlackLogin } from "../../molecules";
+import { BUILD_CENTER, LAUNCH_CETNER } from "../../../react-query/constants";
+import { SlackLoginPageTemplateProps } from "./SlackLoginPageTemplate.type";
 
 const MobileSlackLoginPageContainer = styled(Box)(() => ({
   display: "flex",
@@ -17,7 +20,7 @@ const DesktopSlackLoginPageContainer = styled(Box)(() => ({
   height: "650px",
 }));
 
-export const SlackLoginPage = () => {
+export const SlackLoginPageTemplate: FC<SlackLoginPageTemplateProps> = () => {
   const isTablet = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("laptop")
   );
@@ -36,11 +39,11 @@ export const SlackLoginPage = () => {
           <Typography fontSize="14px" marginTop="60px" marginBottom="5px">
             빌드센터 로그인
           </Typography>
-          <SlackLogin />
+          <SlackLogin center={BUILD_CENTER} />
           <Typography fontSize="14px" marginTop="24px" marginBottom="5px">
             론치센터 로그인
           </Typography>
-          <SlackLogin />
+          <SlackLogin center={LAUNCH_CETNER} />
           <Typography fontSize="12px" marginTop="12px">
             Slack을 통해 센터원 인증 후 로그인 해주세요.
           </Typography>
@@ -98,7 +101,7 @@ export const SlackLoginPage = () => {
           <Typography fontSize="25px" marginBottom="44px">
             빌드센터 로그인
           </Typography>
-          <SlackLogin />
+          <SlackLogin center={BUILD_CENTER} />
         </Box>
         <Box
           display="flex"
@@ -110,7 +113,7 @@ export const SlackLoginPage = () => {
           <Typography fontSize="25px" marginBottom="44px">
             론치센터 로그인
           </Typography>
-          <SlackLogin />
+          <SlackLogin center={BUILD_CENTER} />
         </Box>
       </Box>
     </DesktopSlackLoginPageContainer>

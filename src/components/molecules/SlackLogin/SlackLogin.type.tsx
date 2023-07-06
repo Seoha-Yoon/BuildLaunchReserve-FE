@@ -1,1 +1,3 @@
-export interface SlackLoginProps {}
+export interface SlackLoginProps {
+  center: String;
+}

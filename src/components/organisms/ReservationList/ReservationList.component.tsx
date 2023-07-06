@@ -1,29 +1,10 @@
 import { Typography, styled, Box } from "@mui/material";
+import { FC } from "react";
 import { ReservationDateInfo } from "../../molecules";
-import { ReservationListTypographyProps } from "./ReservationList.type";
-
-const reservations = [
-  {
-    type: "comfy",
-    date: "2023년 5월22일",
-    time: "10:00 AM - 10:30 AM",
-  },
-  {
-    type: "event",
-    date: "2023년 5월24일",
-    time: "10:00 AM - 10:30 AM",
-  },
-  {
-    type: "game",
-    date: "2023년 5월26일",
-    time: "10:00 AM - 10:30 AM",
-  },
-  {
-    type: "comfy",
-    date: "2023년 5월29일",
-    time: "10:00 AM - 10:30 AM",
-  },
-];
+import {
+  ReservationListProps,
+  ReservationListTypographyProps,
+} from "./ReservationList.type";
 
 const ReservationListWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
@@ -47,17 +28,33 @@ const StyledTypography = styled(Typography)<ReservationListTypographyProps>(
   })
 );
 
-export const ReservationList = () => (
+export const ReservationList: FC<ReservationListProps> = ({
+  monthlyReservation,
+}) => (
   <ReservationListWrapper>
-    <StyledTypography type="title">{`예약 내역 (${reservations.length})`}</StyledTypography>
-    <StyledTypography type="description">
-      *예약 내역은 당월만 볼 수 있어요.
+    <StyledTypography type="title">
+      예약 내역
+      {monthlyReservation && monthlyReservation.length > 0
+        ? ` (${monthlyReservation.length})`
+        : ""}
     </StyledTypography>
-    {reservations &&
-      reservations.map((reservation) => (
+
+    {monthlyReservation && monthlyReservation.length > 0 ? (
+      <StyledTypography type="description">
+        *예약 내역은 당월만 볼 수 있어요.
+      </StyledTypography>
+    ) : (
+      <div>당월 예약 내역이 존재하지 않습니다.</div>
+    )}
+    {monthlyReservation &&
+      monthlyReservation.map((reservation) => (
         <ReservationDateInfo
           {...reservation}
-          key={reservation.type + reservation.date + reservation.time}
+          key={
+            reservation.thingId +
+            reservation.reservationDate +
+            reservation.reservationStartTime
+          }
         />
       ))}
   </ReservationListWrapper>

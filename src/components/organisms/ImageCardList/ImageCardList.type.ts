@@ -1,4 +1,4 @@
-import { MenuType } from "../../../model/MenuType";
+import { MenuType } from "../../../pages/MainPage/hooks/MenuType";
 
 export interface ImageCardListProps {
   menuList: MenuType[];

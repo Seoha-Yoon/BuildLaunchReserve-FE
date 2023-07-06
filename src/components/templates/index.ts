@@ -5,3 +5,4 @@ export * from "./ConditionalHeaderRequiredTemplate";
 export * from "./Reservation";
 export * from "./MyPage";
 export * from "./MainPage";
+export * from "./AdditionalInfo";

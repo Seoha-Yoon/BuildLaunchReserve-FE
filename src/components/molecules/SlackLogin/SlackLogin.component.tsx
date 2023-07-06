@@ -1,5 +1,10 @@
 import { ButtonBase, Typography, styled } from "@mui/material";
 import { Image } from "../../atoms";
+import {
+  REDIRECT_SLACK_PATH,
+  SERVER_URL,
+} from "../../../react-query/constants";
+import { SlackLoginProps } from "./SlackLogin.type";
 
 const SlackLoginWrapper = styled(ButtonBase)(({ theme }) => ({
   display: "flex",
@@ -30,12 +35,16 @@ const StyledImage = styled(Image)(({ theme }) => ({
   },
   marginRight: "12px",
 }));
-
-export const SlackLogin = () => (
-  <SlackLoginWrapper>
-    <StyledImage src="/assets/img/img_slack.svg" />
-    <Typography fontFamily="Lato" fontWeight={700}>
-      Sign in with Slack
-    </Typography>
-  </SlackLoginWrapper>
+export const SlackLogin = ({ center }: SlackLoginProps) => (
+  <a
+    href={`${SERVER_URL + REDIRECT_SLACK_PATH}?center=${center}`}
+    style={{ textDecoration: "none", color: "black" }}
+  >
+    <SlackLoginWrapper>
+      <StyledImage src="/assets/img/img_slack.svg" />
+      <Typography fontFamily="Lato" fontWeight={700}>
+        Sign in with Slack
+      </Typography>
+    </SlackLoginWrapper>
+  </a>
 );

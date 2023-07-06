@@ -5,7 +5,11 @@ interface SidebarProfileCardProps {
   inSidebar?: boolean;
 }
 
-export interface ProfilCardProps extends SidebarProfileCardProps {}
+export interface ProfilCardProps extends SidebarProfileCardProps {
+  nickName: string | undefined;
+  teamName: string | undefined;
+  profileImgUrl: string | undefined;
+}
 export interface ProfilCardTextBoxProps
   extends BoxProps,
     SidebarProfileCardProps {

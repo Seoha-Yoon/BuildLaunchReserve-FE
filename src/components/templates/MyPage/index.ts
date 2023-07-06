@@ -1,2 +1,2 @@
-export * from "./MyPage.component";
-export * from "./MyPage.type";
+export * from "./MyPageTemplate.type";
+export * from "./MyPageTemplate.component";

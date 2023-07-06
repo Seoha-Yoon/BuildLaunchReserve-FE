@@ -1,4 +1,4 @@
-import { MenuType } from "../model/MenuType";
+import { MenuType } from "../pages/MainPage/hooks/MenuType";
 import { ReservationInfo } from "../model/ReservationType";
 
 export interface ReserveSelectState {
@@ -20,4 +20,14 @@ export interface MenuState {
 
 export interface MenuAction {
   setSelectedMenu: (menu: MenuType) => void;
+}
+
+export interface AuthState {
+  isLoggedIn: boolean;
+  atk: string | null;
+}
+
+export interface AuthAction {
+  setIsLoggedIn: (isLoggedIn: boolean) => void;
+  setAtk: (atk: string) => void;
 }

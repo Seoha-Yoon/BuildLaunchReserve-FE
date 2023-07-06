@@ -5,11 +5,11 @@ import { ReactComponent as ArrowDownIcon } from "../../../assets/img/ico_down_ar
 
 export const StyledSelect = styled(MuiSelect)<SelectProps>(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    width: "240px",
+    width: "300px",
     height: "56px",
     fontSize: "20px",
   },
-  width: "150px",
+  width: "180px",
   height: "36px",
   fontSize: "17px",
   border: theme.palette.grey[300],
