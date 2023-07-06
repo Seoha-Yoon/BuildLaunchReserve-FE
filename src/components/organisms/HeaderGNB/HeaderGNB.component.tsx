@@ -8,7 +8,7 @@ import { useLogout } from "./hooks/useLogout.hook";
 import { useAuthStore, useMenuStore } from "../../../zustand";
 import { useMyPageInfo } from "../../../pages";
 import { useMenu } from "../../../pages/MainPage/hooks/useMenu";
-import { MenuType } from "../../../pages/MainPage/hooks/MenuType";
+import { MenuType } from "../../../model/MenuType";
 
 export const HeaderGNB: FC<HeaderGNBType> = () => {
   const mobileScreen = useMediaQuery((theme: Theme) =>

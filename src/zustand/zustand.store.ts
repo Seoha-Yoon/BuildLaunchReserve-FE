@@ -8,7 +8,7 @@ import {
   AuthAction,
 } from "./zustand.type";
 import { ReservationInfo } from "../model/ReservationType";
-import { MenuType } from "../pages/MainPage/hooks/MenuType";
+import { MenuType } from "../model/MenuType";
 
 export const useAuthStore = create<AuthState & AuthAction>((set) => ({
   isLoggedIn: false,

@@ -1,4 +1,4 @@
-import { MenuType } from "../pages/MainPage/hooks/MenuType";
+import { MenuType } from "../model/MenuType";
 import { ReservationInfo } from "../model/ReservationType";
 
 export interface ReserveSelectState {

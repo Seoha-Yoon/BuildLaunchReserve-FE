@@ -3,7 +3,7 @@ import { Grid, Theme, styled, useMediaQuery } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import { ImageCard } from "../../molecules";
 import { ImageCardListProps } from "./ImageCardList.type";
-import { MenuType } from "../../../pages/MainPage/hooks/MenuType";
+import { MenuType } from "../../../model/MenuType";
 import { useMenuStore } from "../../../zustand";
 
 const MainPageWrapper = styled(Grid)({
