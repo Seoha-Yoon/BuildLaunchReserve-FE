@@ -29,7 +29,7 @@ function queryErrorHandler(error: unknown) {
       // alert("network error");
     }
   }
-  if (isLoginError(error)) {
+  else if (isLoginError(error)) {
     if (
       (error as LoginError).errorCode === LoginErrorCode.NO_CLIENT_DEVICE_ID
     ) {
