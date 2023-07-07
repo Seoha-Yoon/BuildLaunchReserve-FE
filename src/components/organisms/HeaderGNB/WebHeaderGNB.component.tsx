@@ -1,5 +1,4 @@
 import { FC, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { styled, Typography, Box } from "@mui/material";
 import { WebHeaderGNBType } from "./WebHeaderGNB.type";
 import { IconButton } from "../../atoms";
@@ -69,18 +68,19 @@ const LogoutWrapper = styled(Box)(() => ({
 }));
 
 export const WebHeaderGNB: FC<WebHeaderGNBType> = ({
+  titleWrapperClickHanlder,
   logoutHandler,
   isLoggedIn,
   myPageOnClickHandler,
   menuList,
   menuItemClickHandler,
+  reserveButtonClickHandler,
 }) => {
   const [hover, setHover] = useState<boolean>(false);
-  const navigate = useNavigate();
 
   return (
     <HeaderWrapper>
-      <TitleWrapper onClick={() => navigate("/")}>
+      <TitleWrapper onClick={titleWrapperClickHanlder}>
         <Typography fontSize={20} fontWeight={600}>
           Build X Launch Reserve
         </Typography>
@@ -93,6 +93,7 @@ export const WebHeaderGNB: FC<WebHeaderGNBType> = ({
           <MenuTitle
             onMouseEnter={() => setHover(true)}
             onMouseLeave={() => setHover(false)}
+            onClick={reserveButtonClickHandler}
           >
             <Typography fontSize={18}>예약서비스</Typography>
           </MenuTitle>
