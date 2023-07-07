@@ -7,9 +7,11 @@ export const AdditionalInfoMainPage = () => {
   const { response: myPageInfoResponse, isSuccess: myPageInfoIsSuccess } =
     useMyPageInfo(true);
   const { response: teamsResponse, isSuccess: teamsIsSuccess } = useTeams();
-  const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn({
-    name: selectedTeam,
-  });
+  const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn(
+    {
+      name: selectedTeam,
+    }
+  );
 
   const completeRegister = () => {
     if (selectedTeam === "") {

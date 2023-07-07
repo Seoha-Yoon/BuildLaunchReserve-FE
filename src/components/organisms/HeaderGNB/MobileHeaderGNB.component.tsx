@@ -1,5 +1,4 @@
 import { FC, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import {
   styled,
   Box,
@@ -67,9 +66,9 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
   profileImgUrl,
   menuList,
   menuItemClickHandler,
+  reserveButtonClickHandler,
 }) => {
   const [open, setOpen] = useState<boolean>(false);
-  const navigate = useNavigate();
   return (
     <HeaderWrapper>
       <AppBar position="fixed" elevation={0}>
@@ -97,7 +96,7 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
           <CustomListItem>
             <ListItemButton
               onClick={() => {
-                navigate("/");
+                reserveButtonClickHandler();
                 setOpen(false);
               }}
             >

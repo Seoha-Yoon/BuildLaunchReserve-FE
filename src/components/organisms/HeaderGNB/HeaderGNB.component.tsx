@@ -17,23 +17,43 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const { isLoggedIn } = useAuthStore();
+  const { isLoggedIn, isFirst } = useAuthStore();
   const { refetch } = useLogout();
   const { response: myPageInfoResponse } = useMyPageInfo(isLoggedIn);
   const useMenuResponse = useMenu(isLoggedIn);
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
 
   const handleMenuItemButtonClick = (menu: MenuType) => {
-    navigate(`/reservation?thingId=${menu.thingId}`);
+    if (isFirst) {
+      setHeaderTitle("추가정보를 기입해주세요.");
+      setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
+      setModalType("cancel");
+
+      window.location.assign("#error");
+    } else {
+      navigate(`/reservation?thingId=${menu.thingId}`);
+    }
   };
 
-  const handleReserveMenuButtonClick = () => {
+  const handleWebReserveMenuButtonClick = () => {
     if (!isLoggedIn) {
       setHeaderTitle("로그인이 필요한 기능입니다.");
       setMainContent(["로그인 해주시길 바랍니다."]);
       setModalType("cancel");
 
       window.location.assign("#error");
+    }
+  };
+
+  const handleMobileReserveMenuButtonClick = () => {
+    if (isFirst) {
+      setHeaderTitle("추가정보를 기입해주세요.");
+      setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
+      setModalType("cancel");
+
+      window.location.assign("#error");
+    } else {
+      navigate("/");
     }
   };
 
@@ -62,7 +82,15 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const myPageOnClickHandler = () => {
     if (isLoggedIn) {
-      navigate("/mypage");
+      if (isFirst) {
+        setHeaderTitle("추가정보를 기입해주세요.");
+        setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
+        setModalType("cancel");
+
+        window.location.assign("#error");
+      } else {
+        navigate("/mypage");
+      }
     } else {
       setHeaderTitle("로그인이 필요한 기능입니다.");
       setMainContent(["로그인 해주시길 바랍니다."]);
@@ -77,6 +105,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
       {mobileScreen ? (
         <MobileHeaderGNB
           title={renderPathname()}
+          reserveButtonClickHandler={handleMobileReserveMenuButtonClick}
           logoutHandler={() => refetch()}
           isLoggedIn={isLoggedIn}
           myPageOnClickHandler={myPageOnClickHandler}
@@ -94,7 +123,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
           myPageOnClickHandler={myPageOnClickHandler}
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}
-          reserveButtonClickHandler={handleReserveMenuButtonClick}
+          reserveButtonClickHandler={handleWebReserveMenuButtonClick}
         />
       )}
     </Box>

@@ -29,10 +29,12 @@ const initReservationState = {
 };
 
 export const useAuthStore = create<AuthState & AuthAction>((set) => ({
+  isFirst: true,
   isLoggedIn: false,
   atk: null,
   setIsLoggedIn: (isLoggedIn: boolean) => set({ isLoggedIn }),
   setAtk: (atk: string) => set({ atk }),
+  setIsFirst: (isFirst: boolean) => set({ isFirst }),
 }));
 
 export const useReservationStore = create<
