@@ -1,4 +1,5 @@
 import { FC, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   styled,
   Box,
@@ -68,7 +69,7 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
   menuItemClickHandler,
 }) => {
   const [open, setOpen] = useState<boolean>(false);
-
+  const navigate = useNavigate();
   return (
     <HeaderWrapper>
       <AppBar position="fixed" elevation={0}>
@@ -94,7 +95,12 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
         />
         <List>
           <CustomListItem>
-            <ListItemButton onClick={() => ({})}>
+            <ListItemButton
+              onClick={() => {
+                navigate("/");
+                setOpen(false);
+              }}
+            >
               <IconButton icoUrl={homeIcon} icoAlt="home" />
               <MenuTitle>예약서비스</MenuTitle>
             </ListItemButton>
@@ -110,7 +116,12 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
                 <SubMenuTitle>{menuItem.name}</SubMenuTitle>
               </ListItemButton>
             ))}
-          <CustomListItem onClick={myPageOnClickHandler}>
+          <CustomListItem
+            onClick={() => {
+              myPageOnClickHandler();
+              setOpen(false);
+            }}
+          >
             <ListItemButton onClick={() => ({})}>
               <IconButton icoUrl={userIcon} icoAlt="user" />
               <MenuTitle>마이페이지</MenuTitle>
