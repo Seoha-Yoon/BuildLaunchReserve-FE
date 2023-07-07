@@ -30,10 +30,10 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const handleReserveMenuButtonClick = () => {
     if (!isLoggedIn) {
       setHeaderTitle("로그인이 필요한 기능입니다.");
-      setMainContent(["로그인 페이지로 이동합니다."]);
+      setMainContent(["로그인 해주시길 바랍니다."]);
       setModalType("cancel");
 
-      window.location.assign("#confirm");
+      window.location.assign("#error");
     }
   };
 
@@ -42,10 +42,10 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
       navigate("/");
     } else {
       setHeaderTitle("로그인이 필요한 기능입니다.");
-      setMainContent(["로그인 페이지로 이동합니다."]);
+      setMainContent(["로그인 해주시길 바랍니다."]);
       setModalType("cancel");
 
-      window.location.assign("#confirm");
+      window.location.assign("#error");
     }
   };
 
@@ -65,10 +65,10 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
       navigate("/mypage");
     } else {
       setHeaderTitle("로그인이 필요한 기능입니다.");
-      setMainContent(["로그인 페이지로 이동합니다."]);
+      setMainContent(["로그인 해주시길 바랍니다."]);
       setModalType("cancel");
 
-      window.location.assign("#confirm");
+      window.location.assign("#error");
     }
   };
 
