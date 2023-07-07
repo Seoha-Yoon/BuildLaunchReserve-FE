@@ -18,7 +18,7 @@ export const HashModal = () => {
   const { headerTitle, mainContent, modalType } = useModalStore();
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-  const reserveThing = useReserveThing();
+  const reserveThing = useReserveThing();;
   const { selectedDate, selectedTime } = useReservationStore();
   const { selectedThing } = useThingStore();
   const { reservedInfo, reservedThingId } = useReserveCancelStore();

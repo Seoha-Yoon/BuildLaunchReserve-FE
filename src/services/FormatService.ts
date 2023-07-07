@@ -1,7 +1,11 @@
 class Format {
   public static dateISOFormat = function (this: any, date: Date): string {
     const newDate = new Date(date);
-    return newDate.toISOString().split("T")[0];
+    const isoDateTime = new Date(
+      newDate.getTime() - newDate.getTimezoneOffset() * 60000
+    ).toISOString();
+
+    return isoDateTime.split("T")[0];
   };
 
   public static dateToKoreanDate = function (this: any, date: Date): string {

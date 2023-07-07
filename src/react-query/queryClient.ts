@@ -24,9 +24,7 @@ function queryErrorHandler(error: unknown) {
   // 공통 로그인 처리 에러핸들러
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
-      // TODO toast 띄워주기
-      showErrorModal("network error");
-      // alert("network error");
+      showErrorModal("서버가 응답하지 않습니다.");
     }
   }
   else if (isLoginError(error)) {

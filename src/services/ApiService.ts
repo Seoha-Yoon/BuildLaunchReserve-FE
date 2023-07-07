@@ -101,8 +101,11 @@ axiosInstance.interceptors.response.use(
     }
     return response;
   },
-  // TODO 디버거에 breakpoint 설정해서 원하는 상황에만 에러가 핸들리되는지 확인
   async (error: AxiosError) => {
+    // network에러라면 silent 로그인 처리를 하지 않는다.
+    if (error.code === "ERR_NETWORK") {
+      throw error;
+    }
     // reissue 도중에 에러가 나도 두번째 if문으로 처리 되므로 여기서 reissue도중 에러가 난 상황은 걸러야함
     // 안그러면 무한루프...
     if (error.config?.url === "/auth/reissue") {
