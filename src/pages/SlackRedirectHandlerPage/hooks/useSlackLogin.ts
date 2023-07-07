@@ -17,7 +17,7 @@ const retrieveTokens = async (authCode: string | null) => {
 
 export const useSlackLogin = (authCode: string | null) => {
   const navigate = useNavigate();
-  const { setIsLoggedIn, setAtk } = useAuthStore();
+  const { setIsLoggedIn, setAtk, setIsFirst } = useAuthStore();
   const {
     data: response,
     isSuccess,
@@ -43,6 +43,7 @@ export const useSlackLogin = (authCode: string | null) => {
         if (response?.data.isFirst) {
           navigate("/signup");
         } else {
+          setIsFirst(false);
           navigate("/");
         }
       } else {

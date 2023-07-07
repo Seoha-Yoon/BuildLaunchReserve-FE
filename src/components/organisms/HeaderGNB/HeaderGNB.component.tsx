@@ -23,13 +23,25 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const useMenuResponse = useMenu(isLoggedIn);
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
 
+  const setLoginRequireModal = () => {
+    setHeaderTitle("로그인이 필요한 기능입니다.");
+    setMainContent(["로그인 해주시길 바랍니다."]);
+    setModalType("cancel");
+
+    window.location.assign("#error");
+  };
+
+  const setAdditionalInfoRequireModal = () => {
+    setHeaderTitle("추가정보를 기입해주세요.");
+    setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
+    setModalType("cancel");
+
+    window.location.assign("#error");
+  };
+
   const handleMenuItemButtonClick = (menu: MenuType) => {
     if (isFirst) {
-      setHeaderTitle("추가정보를 기입해주세요.");
-      setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
-      setModalType("cancel");
-
-      window.location.assign("#error");
+      setAdditionalInfoRequireModal();
     } else {
       navigate(`/reservation?thingId=${menu.thingId}`);
     }
@@ -37,21 +49,13 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const handleWebReserveMenuButtonClick = () => {
     if (!isLoggedIn) {
-      setHeaderTitle("로그인이 필요한 기능입니다.");
-      setMainContent(["로그인 해주시길 바랍니다."]);
-      setModalType("cancel");
-
-      window.location.assign("#error");
+      setLoginRequireModal();
     }
   };
 
   const handleMobileReserveMenuButtonClick = () => {
     if (isFirst) {
-      setHeaderTitle("추가정보를 기입해주세요.");
-      setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
-      setModalType("cancel");
-
-      window.location.assign("#error");
+      setAdditionalInfoRequireModal();
     } else {
       navigate("/");
     }
@@ -61,11 +65,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
     if (isLoggedIn) {
       navigate("/");
     } else {
-      setHeaderTitle("로그인이 필요한 기능입니다.");
-      setMainContent(["로그인 해주시길 바랍니다."]);
-      setModalType("cancel");
-
-      window.location.assign("#error");
+      setLoginRequireModal();
     }
   };
 
@@ -83,20 +83,12 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const myPageOnClickHandler = () => {
     if (isLoggedIn) {
       if (isFirst) {
-        setHeaderTitle("추가정보를 기입해주세요.");
-        setMainContent(["소속 팀 정보 기입 후 이용이 가능한 메뉴입니다."]);
-        setModalType("cancel");
-
-        window.location.assign("#error");
+        setAdditionalInfoRequireModal();
       } else {
         navigate("/mypage");
       }
     } else {
-      setHeaderTitle("로그인이 필요한 기능입니다.");
-      setMainContent(["로그인 해주시길 바랍니다."]);
-      setModalType("cancel");
-
-      window.location.assign("#error");
+      setLoginRequireModal();
     }
   };
 
