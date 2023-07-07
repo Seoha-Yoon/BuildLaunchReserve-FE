@@ -5,6 +5,7 @@ import {
   ReservationCardTypographyProps,
 } from "./ReservationCard.type";
 import { ChipButton, Image } from "../../atoms";
+import { useModalStore, useReserveCancelStore } from "../../../zustand";
 
 const FONT_S = "10px";
 const FONT_M = "14px";
@@ -77,21 +78,51 @@ export const ReservationCard: FC<ReservationCardProps> = ({
   reservationDate,
   reservationStartTime,
   reservationEndTime,
-}) => (
-  <ReservationCardWrapper container direction="row">
-    <ImageWrapper>
-      <Image src={`/assets/img/img_${thingId}.svg`} />
-    </ImageWrapper>
-    <ReservationDateWrapper container direction="column">
-      <StyledTypography noWrap type="date">
-        {reservationDate.split("-")[0]}년 {reservationDate.split("-")[1]}월{" "}
-        {reservationDate.split("-")[2]}일
-      </StyledTypography>
-      <StyledTypography noWrap type="time">
-        {reservationStartTime.slice(0, reservationStartTime.length - 3)} - {" "}
-        {reservationEndTime.slice(0, reservationEndTime.length - 3)}
-      </StyledTypography>
-    </ReservationDateWrapper>
-    <StyledChipButton label="취소하기" className="cancel" />
-  </ReservationCardWrapper>
-);
+}) => {
+  const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
+  const { setReservedThingId, setReservedInfo } = useReserveCancelStore();
+
+  const handleClickCancel = () => {
+    // 예약 취소 데이터 세팅
+    setReservedThingId(Number(thingId));
+    setReservedInfo({
+      reserveDate: reservationDate,
+      startTime: reservationStartTime,
+      endTime: reservationEndTime,
+    });
+    setHeaderTitle("예약취소 하시겠습니까?");
+    setMainContent([
+      `일자 : ${reservationDate}`,
+      `시간 : ${reservationStartTime.slice(0, 5)} - ${reservationEndTime.slice(
+        0,
+        5
+      )}`,
+    ]);
+    setModalType("cancel");
+
+    window.location.assign("#confirm");
+  };
+
+  return (
+    <ReservationCardWrapper container direction="row">
+      <ImageWrapper>
+        <Image src={`/assets/img/img_${thingId}.svg`} />
+      </ImageWrapper>
+      <ReservationDateWrapper container direction="column">
+        <StyledTypography noWrap type="date">
+          {reservationDate.split("-")[0]}년 {reservationDate.split("-")[1]}월{" "}
+          {reservationDate.split("-")[2]}일
+        </StyledTypography>
+        <StyledTypography noWrap type="time">
+          {reservationStartTime.slice(0, reservationStartTime.length - 3)} -{" "}
+          {reservationEndTime.slice(0, reservationEndTime.length - 3)}
+        </StyledTypography>
+      </ReservationDateWrapper>
+      <StyledChipButton
+        label="취소하기"
+        className="cancel"
+        onClick={handleClickCancel}
+      />
+    </ReservationCardWrapper>
+  );
+};

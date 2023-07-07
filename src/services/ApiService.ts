@@ -74,8 +74,15 @@ class Api {
     return response.data;
   };
 
-  public static delete = async <T>(url: string): Promise<CommonResponse<T>> => {
-    const response = await axiosInstance.delete<CommonResponse<T>>(url);
+  public static delete = async <T>(
+    url: string,
+    data: any,
+    atk?: string | null
+  ): Promise<CommonResponse<T>> => {
+    const response = await axiosInstance.delete<CommonResponse<T>>(url, {
+      data,
+      headers: { Authorization: `Bearer ${atk}` },
+    });
     // return handleResponse(response);
     return response.data;
   };

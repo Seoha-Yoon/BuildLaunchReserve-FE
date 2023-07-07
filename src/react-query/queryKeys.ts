@@ -5,7 +5,7 @@ export const queryKeys = {
   logout: "logout",
   reissueATK: "reissueATK",
   menu: "menu",
-  myPageInfo: "myPageInfo",
+  userInfo: "userInfo",
   myPage: "myPage",
   teams: "teams",
   updateMemberTeam: "updateMemberTeam",

@@ -66,7 +66,7 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
   }, [selectedTime]);
 
   const handleReservationBtnClick = () => {
-    setHeaderTitle("예약하시겠습니까?");
+    setHeaderTitle("예약 하시겠습니까?");
     setMainContent([
       `일자 : ${selectedDate ? Format.dateToKoreanDate(selectedDate) : "-"}`,
       `시간 : ${selectedTime.startTime} - ${selectedTime.endTime}`,

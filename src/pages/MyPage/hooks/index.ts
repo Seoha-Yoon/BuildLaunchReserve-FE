@@ -1,2 +1,2 @@
 export * from "./useMyPageReservationInfo";
-export * from "./useMyPage.type";
+export * from "../../../model/MyPage.type";

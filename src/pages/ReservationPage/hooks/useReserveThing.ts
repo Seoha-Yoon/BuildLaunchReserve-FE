@@ -21,7 +21,7 @@ async function reserveThing(
   return null;
 }
 
-interface ReserveMutationProps {
+export interface ReserveMutationProps {
   thingId: number | undefined;
   reserveForm: ReserveFormType;
 }

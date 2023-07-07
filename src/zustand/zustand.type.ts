@@ -64,3 +64,13 @@ export interface AuthAction {
   setIsLoggedIn: (isLoggedIn: boolean) => void;
   setAtk: (atk: string) => void;
 }
+
+export interface ReserveCancelState {
+  reservedThingId: number | null;
+  reservedInfo: ReserveFormType | null;
+}
+
+export interface ReserveCancelAction {
+  setReservedThingId: (thingId: number) => void;
+  setReservedInfo: (info: ReserveFormType | null) => void;
+}

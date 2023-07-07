@@ -32,7 +32,7 @@ export const useMyPageInfo = () => {
     isSuccess,
     isError,
   } = useQuery({
-    queryKey: [queryKeys.myPageInfo],
+    queryKey: [queryKeys.userInfo],
     queryFn: () => getMyPageInfo(atk),
     staleTime: 1 * MINUTE,
     cacheTime: 5 * MINUTE,

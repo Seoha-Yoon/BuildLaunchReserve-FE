@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
-import { UseMyPageResponseType } from "./useMyPage.type";
+import { UseMyPageResponseType } from "../../../model/MyPage.type";
 import { queryKeys } from "../../../react-query/queryKeys";
 import { useAuthStore } from "../../../zustand";
 

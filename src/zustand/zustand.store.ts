@@ -11,6 +11,8 @@ import {
   ThingSelectState,
   AuthState,
   AuthAction,
+  ReserveCancelState,
+  ReserveCancelAction,
 } from "./zustand.type";
 import {
   ReservationInfo,
@@ -106,6 +108,21 @@ export const useModalStore = create<ModalState & ModalAction>()(
     },
     reset: () => {
       set(initModalState);
+    },
+  }))
+);
+
+export const useReserveCancelStore = create<
+  ReserveCancelState & ReserveCancelAction
+>()(
+  devtools((set) => ({
+    reservedThingId: null,
+    reservedInfo: null,
+    setReservedThingId(thingId: number) {
+      set(() => ({ reservedThingId: thingId }));
+    },
+    setReservedInfo(info: ReserveFormType | null) {
+      set(() => ({ reservedInfo: info }));
     },
   }))
 );

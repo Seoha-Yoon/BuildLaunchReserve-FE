@@ -4,10 +4,12 @@ import { ConfirmModal, ErrorModal } from "../../organisms";
 import {
   useModalStore,
   useReservationStore,
+  useReserveCancelStore,
   useThingStore,
 } from "../../../zustand";
 import { useReserveThing } from "../../../pages/ReservationPage/hooks/useReserveThing";
 import Format from "../../../services/FormatService";
+import { useCancelReservation } from "../../../pages/ReservationPage/hooks/useCancelReservation";
 
 export const HashModal = () => {
   const location = useLocation();
@@ -19,6 +21,9 @@ export const HashModal = () => {
   const reserveThing = useReserveThing();
   const { selectedDate, selectedTime } = useReservationStore();
   const { selectedThing } = useThingStore();
+  const { reservedThingId, reservedInfo } = useReserveCancelStore();
+
+  const cancelReservation = useCancelReservation();
 
   const handleModalConfirm = () => {
     if (modalType === "reserve") {
@@ -35,6 +40,13 @@ export const HashModal = () => {
       }
     } else if (modalType === "cancel") {
       // 예약 취소
+      if (reservedThingId && reservedInfo) {
+        cancelReservation({
+          thingId: reservedThingId,
+          reserveForm: reservedInfo,
+        });
+        navigate(-1);
+      }
     }
   };
   return (
