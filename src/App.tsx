@@ -5,6 +5,7 @@ import {
   ReservationCompleteMain,
   AlwaysHeaderRequiredTemplate,
   ConditionalHeaderRequiredTemplate,
+  HashModal,
 } from "./components";
 import {
   MainPage,
@@ -19,19 +20,21 @@ const App = () => (
   <div className="App">
     <ThemeProvider theme={customTheme}>
       <Routes>
-        <Route element={<ConditionalHeaderRequiredTemplate />}>
-          <Route path="/login" element={<SlackLoginPage />} />
-        </Route>
-        <Route element={<AlwaysHeaderRequiredTemplate />}>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/auth/slack" element={<SlackLoginHandlerPage />} />
-          <Route path="/add-info" element={<AdditionalInfoMainPage />} />
-          <Route path="/mypage" element={<MyPage />} />
-          <Route path="/reservation" element={<ReservationPage />} />
-          <Route
-            path="/reservation/complete"
-            element={<ReservationCompleteMain />}
-          />
+        <Route element={<HashModal />}>
+          <Route element={<ConditionalHeaderRequiredTemplate />}>
+            <Route path="/login" element={<SlackLoginPage />} />
+          </Route>
+          <Route element={<AlwaysHeaderRequiredTemplate />}>
+            <Route path="/" element={<MainPage />} />
+            <Route path="/auth/slack" element={<SlackLoginHandlerPage />} />
+            <Route path="/signup" element={<AdditionalInfoMainPage />} />
+            <Route path="/mypage" element={<MyPage />} />
+            <Route path="/reservation" element={<ReservationPage />} />
+            <Route
+              path="/reservation/complete"
+              element={<ReservationCompleteMain />}
+            />
+          </Route>
         </Route>
       </Routes>
     </ThemeProvider>

@@ -23,7 +23,7 @@ async function getReservationStatus(
   return data;
 }
 
-export function useReservationStatus(): {
+export function useReservationStatus(thingId: number): {
   reservations: ReservationStatus | undefined;
   updateDate: (newDate: dayjs.Dayjs) => void;
 } {
@@ -40,7 +40,7 @@ export function useReservationStatus(): {
 
   const { data: reservations = fallback } = useQuery<ReservationStatus>(
     [queryKeys.reservation, date.year, date.month, date.day],
-    () => getReservationStatus(1, date.year, date.month, date.day, atk)
+    () => getReservationStatus(thingId, date.year, date.month, date.day, atk)
   );
 
   return { reservations, updateDate };

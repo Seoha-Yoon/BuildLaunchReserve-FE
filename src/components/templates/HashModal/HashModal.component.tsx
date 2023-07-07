@@ -1,0 +1,62 @@
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
+import { createPortal } from "react-dom";
+import { ConfirmModal, ErrorModal } from "../../organisms";
+import {
+  useModalStore,
+  useReservationStore,
+  useThingStore,
+} from "../../../zustand";
+import { useReserveThing } from "../../../pages/ReservationPage/hooks/useReserveThing";
+import Format from "../../../services/FormatService";
+
+export const HashModal = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  const { headerTitle, mainContent, modalType } = useModalStore();
+
+  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+  const reserveThing = useReserveThing();
+  const { selectedDate, selectedTime } = useReservationStore();
+  const { selectedThing } = useThingStore();
+
+  const handleModalConfirm = () => {
+    if (modalType === "reserve") {
+      // 예약하기
+      if (selectedThing && selectedDate && selectedTime) {
+        reserveThing({
+          thingId: selectedThing?.thingId,
+          reserveForm: {
+            reserveDate: Format.dateISOFormat(selectedDate),
+            startTime: selectedTime.startTime,
+            endTime: selectedTime.endTime,
+          },
+        });
+      }
+    } else if (modalType === "cancel") {
+      // 예약 취소
+    }
+  };
+  return (
+    <div>
+      {createPortal(
+        location.hash === "#error" ? (
+          <ErrorModal
+            headerTitle={headerTitle}
+            mainContent={mainContent}
+            handleModalClose={() => navigate(-1)}
+          />
+        ) : location.hash === "#confirm" ? (
+          <ConfirmModal
+            headerTitle={headerTitle}
+            mainContent={mainContent}
+            handleModalClose={() => navigate(-1)}
+            handleModalConfirm={handleModalConfirm}
+          />
+        ) : null,
+        document.body
+      )}
+      <Outlet />
+    </div>
+  );
+};

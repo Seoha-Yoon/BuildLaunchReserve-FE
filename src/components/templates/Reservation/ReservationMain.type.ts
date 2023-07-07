@@ -1,5 +1,6 @@
-import { ReservationRule } from "../../../model/ReservationType";
+import { Thing } from "../../../model/ReservationType";
 
 export interface ReservationMainProps {
-  reservationRule: ReservationRule;
+  selectedThing: Thing;
+  thingId: number;
 }

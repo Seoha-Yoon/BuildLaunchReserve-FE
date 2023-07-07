@@ -5,6 +5,7 @@ import { styled, Box, Tabs, Tab, Grid } from "@mui/material";
 import { TimeTableType } from "./TimeTable.type";
 import { ChipButton } from "../../atoms";
 import { useReservationStore } from "../../../zustand";
+import { TimeTableDetail } from "../../../model/ReservationType";
 
 const ReservationContentWrapper = styled(Box)(() => ({
   height: "270px",
@@ -93,10 +94,10 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
     setValue(newValue);
     setIsReserved(false);
-    setSelectedTime("");
+    setSelectedTime({ startTime: "", endTime: "" });
   };
 
-  const handleChipBtnClick = (time: string) => {
+  const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
     setIsReserved(false);
   };
@@ -116,8 +117,10 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
           <TimeTableWrapper container columnGap={1} rowGap={1}>
             {timeTable.morning.map((time) => (
               <ChipButton
-                className={selectedTime === time.startTime ? "check" : ""}
-                onClick={() => handleChipBtnClick(time.startTime)}
+                className={
+                  selectedTime.startTime === time.startTime ? "check" : ""
+                }
+                onClick={() => handleChipBtnClick(time)}
                 label={`${time.startTime} - ${time.endTime}`}
                 key={time.startTime}
               />
@@ -128,8 +131,10 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
           <TimeTableWrapper container columnGap={1} rowGap={1}>
             {timeTable.afternoon.map((time) => (
               <ChipButton
-                className={selectedTime === time.startTime ? "check" : ""}
-                onClick={() => handleChipBtnClick(time.startTime)}
+                className={
+                  selectedTime.startTime === time.startTime ? "check" : ""
+                }
+                onClick={() => handleChipBtnClick(time)}
                 label={`${time.startTime} - ${time.endTime}`}
                 key={time.startTime}
               />

@@ -19,6 +19,7 @@ import {
 import { TimeTable, TimeTableDetail } from "../../../model/ReservationType";
 import { useReservationStatus } from "../../../pages/ReservationPage/hooks/useReservationStatus";
 import { useReservationStore } from "../../../zustand";
+import { useReservationMenu } from "../../../pages/ReservationPage/hooks/useReservationThing";
 
 const ReservationWrapper = styled(Grid)(({ theme }) => ({
   justifyContent: "center",
@@ -36,7 +37,12 @@ const DatePickerWrapper = styled(Box)(({ theme }) => ({
     marginRight: "50px",
     display: "flex",
     flexDirection: "column",
-    height: "516px",
+  },
+  [theme.breakpoints.down("laptop")]: {
+    overflowY: "scroll",
+    position: "absolute",
+    top: "70px",
+    height: "calc(100vh - 40%)",
   },
 }));
 
@@ -61,7 +67,7 @@ const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
     minHeight: 45 * 7,
   },
   "& .MuiDateCalendar-root": {
-    minHeight: 45 * 8,
+    minHeight: 45 * 9,
   },
   "& .MuiPickersDay-root": {
     [theme.breakpoints.up("laptop")]: {
@@ -85,7 +91,8 @@ const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
 }));
 
 export const ReservationMain: FC<ReservationMainProps> = ({
-  reservationRule,
+  selectedThing,
+  thingId,
 }) => {
   // zustand
   const {
@@ -96,13 +103,14 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     setSelectedTime,
   } = useReservationStore();
   // react-query
-  const { reservations, updateDate } = useReservationStatus();
+  const { reservations, updateDate } = useReservationStatus(thingId);
+  const menu = useReservationMenu(thingId);
   // for DatePicker
   const formats = {
     monthAndYear: "YYYY.MM",
   };
 
-  const maxDate = dayjs().add(reservationRule.availReserveDayBefore, "day");
+  const maxDate = dayjs().add(selectedThing.availReserveDayBefore, "day");
 
   const [timeTable, setTimeTable] = useState<TimeTable>();
   const handleDateChange = (newDate: Date | null) => {
@@ -110,7 +118,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     updateDate(dayjs(newDate));
     setIsReserved(false);
     setSelectedInfo(undefined);
-    setSelectedTime("");
+    setSelectedTime({ startTime: "", endTime: "" });
   };
 
   const mobileScreen = useMediaQuery((theme: Theme) =>
@@ -122,12 +130,12 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     const afternoon: TimeTableDetail[] = [];
 
     dayjs.extend(customParseFormat);
-    let startTime = dayjs(reservationRule.availStartTime, "HH:mm:ss");
-    const lastTime = dayjs(reservationRule.availEndTime, "HH:mm:ss");
+    let startTime = dayjs(selectedThing.availStartTime, "HH:mm:ss");
+    const lastTime = dayjs(selectedThing.availEndTime, "HH:mm:ss");
 
     // set morning time table
     while (startTime < dayjs("12:00:00", "HH:mm:ss")) {
-      const endTime = startTime.add(reservationRule.intervalMin, "minute");
+      const endTime = startTime.add(selectedThing.intervalMin, "minute");
       morning.push({
         startTime: startTime.format("HH:mm").toString(),
         endTime: endTime.format("HH:mm").toString(),
@@ -137,7 +145,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     }
 
     while (startTime <= lastTime) {
-      const endTime = startTime.add(reservationRule.intervalMin, "minute");
+      const endTime = startTime.add(selectedThing.intervalMin, "minute");
       afternoon.push({
         startTime: startTime.format("HH:mm").toString(),
         endTime: endTime.format("HH:mm").toString(),
@@ -158,7 +166,9 @@ export const ReservationMain: FC<ReservationMainProps> = ({
       <LocalizationProvider dateAdapter={AdapterDayjs} dateFormats={formats}>
         <DatePickerWrapper>
           {!mobileScreen && (
-            <Typography fontSize={25}>{"예약 서비스 > 안마의자"} </Typography>
+            <Typography fontSize={22}>{`예약 서비스 > ${
+              menu ? menu.name : ""
+            }`}</Typography>
           )}
           <CustomDatePicker
             slots={{

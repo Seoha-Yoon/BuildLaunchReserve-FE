@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import { ImageCard } from "../../molecules";
 import { ImageCardListProps } from "./ImageCardList.type";
 import { MenuType } from "../../../model/MenuType";
-import { useMenuStore } from "../../../zustand";
 
 const MainPageWrapper = styled(Grid)({
   justifyContent: "center",
@@ -18,11 +17,8 @@ export const ImageCardList: FC<ImageCardListProps> = ({ menuList }) => {
     theme.breakpoints.down("laptop")
   );
 
-  const { setSelectedMenu } = useMenuStore();
-
   const handleImageBtnClick = (menu: MenuType) => {
-    navigate(`/reservation?thing=${menu.thingId}`);
-    setSelectedMenu(menu);
+    navigate(`/reservation?thingId=${menu.thingId}`);
   };
 
   return (
@@ -31,7 +27,7 @@ export const ImageCardList: FC<ImageCardListProps> = ({ menuList }) => {
         <ImageCard
           src={menu.imageUrl}
           title={menu.name}
-          key={menu.thingId}
+          key={menu.name}
           onClick={() => handleImageBtnClick(menu)}
         />
       ))}

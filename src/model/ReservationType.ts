@@ -5,7 +5,7 @@ export interface ReservationInfo {
   endTime: string;
 }
 
-export interface ReservationRule {
+export interface Thing {
   thingId: number;
   availStartTime: string;
   availEndTime: string;
@@ -28,4 +28,11 @@ export interface TimeTableDetail {
 export interface TimeTable {
   morning: TimeTableDetail[];
   afternoon: TimeTableDetail[];
+}
+
+export interface ReserveFormType {
+  nickName?: string;
+  reserveDate: string;
+  startTime: string;
+  endTime: string;
 }

@@ -5,7 +5,7 @@ import { MobileHeaderGNB } from "./MobileHeaderGNB.component";
 import { WebHeaderGNB } from "./WebHeaderGNB.component";
 import { HeaderGNBType } from "./HeaderGNB.type";
 import { useLogout } from "./hooks/useLogout.hook";
-import { useAuthStore, useMenuStore } from "../../../zustand";
+import { useAuthStore } from "../../../zustand";
 import { useMyPageInfo } from "../../../pages";
 import { useMenu } from "../../../pages/MainPage/hooks/useMenu";
 import { MenuType } from "../../../model/MenuType";
@@ -21,10 +21,8 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const { refetch } = useLogout();
   const { response: myPageInfoResponse } = useMyPageInfo();
   const useMenuResponse = useMenu();
-  const { setSelectedMenu } = useMenuStore();
 
   const handleMenuItemButtonClick = (menu: MenuType) => {
-    setSelectedMenu(menu);
     navigate(`/reservation?thing=${menu.thingId}`);
   };
 

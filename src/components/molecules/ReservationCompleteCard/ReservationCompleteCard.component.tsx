@@ -21,20 +21,26 @@ const StyledTableCell = styled(TableCell)(({ theme }) => ({
   borderRadius: "8px",
 }));
 
-export const ReservationCompleteCard: FC<ReservationCompleteCardType> = () => (
+export const ReservationCompleteCard: FC<ReservationCompleteCardType> = ({
+  reserveDate,
+  startTime,
+  endTime,
+}) => (
   <StyledTable>
     <tbody>
       <TableRow>
         <StyledTableCell align="center" variant="head">
           예약 일자
         </StyledTableCell>
-        <StyledTableCell align="center">2023.04.02</StyledTableCell>
+        <StyledTableCell align="center">{reserveDate}</StyledTableCell>
       </TableRow>
       <TableRow>
         <StyledTableCell align="center" variant="head">
           시간
         </StyledTableCell>
-        <StyledTableCell align="center">9:00 - 9:30</StyledTableCell>
+        <StyledTableCell align="center">
+          {startTime.slice(0, 5)} - {endTime.slice(0, 5)}
+        </StyledTableCell>
       </TableRow>
     </tbody>
   </StyledTable>

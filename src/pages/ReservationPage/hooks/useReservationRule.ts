@@ -1,14 +1,14 @@
 import { useQuery } from "@tanstack/react-query";
-import { ReservationRule } from "../../../model/ReservationType";
+import { Thing } from "../../../model/ReservationType";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query";
-import { useAuthStore } from "../../../zustand";
+import { useAuthStore, useThingStore } from "../../../zustand";
 
 async function getReservationRule(
   thingId: number,
   atk: string | null
-): Promise<ReservationRule> {
-  const { data } = await Api.get<ReservationRule>(
+): Promise<Thing> {
+  const { data } = await Api.get<Thing>(
     `/thing/policy/${thingId}`,
     {},
     {},
@@ -17,12 +17,14 @@ async function getReservationRule(
   return data;
 }
 
-export function useReservationRule(
-  thingId: number
-): ReservationRule | undefined {
+export function useReservationRule(thingId: number): Thing | undefined {
+  const { selectedThing } = useThingStore();
   const atk = useAuthStore((state) => state.atk);
-  const { data } = useQuery<ReservationRule>([queryKeys.reservation], () =>
-    getReservationRule(thingId, atk)
+  const { data } = useQuery<Thing>([queryKeys.reservation], () =>
+    getReservationRule(
+      selectedThing?.thingId ? selectedThing.thingId : thingId,
+      atk
+    )
   );
   return data;
 }

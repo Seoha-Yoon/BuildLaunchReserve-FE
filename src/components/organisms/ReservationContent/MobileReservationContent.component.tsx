@@ -8,21 +8,23 @@ import {
   Box,
   Typography,
 } from "@mui/material";
-
+// import { useNavigate } from "react-router-dom";
 import { ReservationContentProps } from "./ReservationContent.type";
 import { MobileTimeTable } from "../../molecules";
 import { Button } from "../../atoms";
-import { useReservationStore } from "../../../zustand";
+import { useModalStore, useReservationStore } from "../../../zustand";
 import { ReservationInfo } from "../../../model/ReservationType";
 import { ReservationProfile } from "../../molecules/ReservationProfile";
+import Format from "../../../services/FormatService";
 
 const ReservationContentWrapper = styled(List)(({ theme }) => ({
   position: "absolute",
   bottom: "0px",
-  height: "300px",
+  height: "40%",
   width: "100%",
   borderRadius: "50px",
   boxShadow: `0px -4px 4px ${theme.palette.grey[200]}`,
+  background: "#ffffff",
 }));
 
 const ButtonWrapper = styled(Box)({
@@ -37,7 +39,10 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
   timeTable,
   reservations,
 }) => {
+  // const navigate = useNavigate();
+
   const {
+    selectedDate,
     selectedTime,
     isReserved,
     setIsReserved,
@@ -45,9 +50,11 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
     selectedInfo,
   } = useReservationStore();
 
+  const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
+
   const checkIsReserved = (): void => {
     reservations?.reservedDtoList.forEach((reserve: ReservationInfo) => {
-      if (reserve.startTime.slice(0, 5) === selectedTime) {
+      if (reserve.startTime.slice(0, 5) === selectedTime.startTime) {
         setIsReserved(true);
         setSelectedInfo(reserve);
       }
@@ -57,6 +64,16 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
   useEffect(() => {
     checkIsReserved();
   }, [selectedTime]);
+
+  const handleReservationBtnClick = () => {
+    setHeaderTitle("예약하시겠습니까?");
+    setMainContent([
+      `일자 : ${selectedDate ? Format.dateToKoreanDate(selectedDate) : "-"}`,
+      `시간 : ${selectedTime.startTime} - ${selectedTime.endTime}`,
+    ]);
+    setModalType("reserve");
+    window.location.assign("#confirm");
+  };
 
   return (
     <ReservationContentWrapper>
@@ -68,7 +85,9 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
       </Divider>
       <ListItem>
         <ButtonWrapper>
-          {!selectedTime && <Typography>예약 시간을 선택해주세요.</Typography>}
+          {selectedTime.startTime === "" && (
+            <Typography>예약 시간을 선택해주세요.</Typography>
+          )}
           {isReserved && selectedInfo && (
             <ReservationProfile
               name={selectedInfo.nickname}
@@ -76,8 +95,13 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
               size="s"
             />
           )}
-          {selectedTime && !isReserved && (
-            <Button variant="contained" btnsize={54} color="secondaryBlue">
+          {selectedTime.startTime !== "" && !isReserved && (
+            <Button
+              variant="contained"
+              btnsize={54}
+              color="secondaryBlue"
+              onClick={handleReservationBtnClick}
+            >
               예약하기
             </Button>
           )}
