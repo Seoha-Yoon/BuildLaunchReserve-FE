@@ -12,7 +12,7 @@ export const ReservationPage: FC<ReservationPageProps> = () => {
   const { setSelectedThing, selectedThing } = useThingStore();
   const { reset } = useReservationStore();
 
-  const { thing: thingId } = qs;
+  const { thingId } = qs;
   const thing = useReservationRule(Number(thingId));
 
   useEffect(() => {

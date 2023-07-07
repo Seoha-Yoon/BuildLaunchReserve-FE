@@ -23,7 +23,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const useMenuResponse = useMenu(isLoggedIn);
 
   const handleMenuItemButtonClick = (menu: MenuType) => {
-    navigate(`/reservation?thing=${menu.thingId}`);
+    navigate(`/reservation?thingId=${menu.thingId}`);
   };
 
   // url에 따른 제목 render
