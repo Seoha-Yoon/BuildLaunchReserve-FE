@@ -42,7 +42,7 @@ const DatePickerWrapper = styled(Box)(({ theme }) => ({
     overflowY: "scroll",
     position: "absolute",
     top: "70px",
-    height: "calc(100vh - 40%)",
+    height: "calc(100vh - 50%)",
   },
 }));
 
