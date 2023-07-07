@@ -4,7 +4,7 @@ import { Box, useMediaQuery, Theme } from "@mui/material";
 import { MobileHeaderGNB } from "./MobileHeaderGNB.component";
 import { WebHeaderGNB } from "./WebHeaderGNB.component";
 import { HeaderGNBType } from "./HeaderGNB.type";
-import { useLogout } from "./hooks/useLogout.hook";
+import { useLogout } from "../../../pages/MainPage/hooks/useLogout.hook";
 import { useAuthStore } from "../../../zustand";
 import { useMyPageInfo } from "../../../pages";
 import { useMenu } from "../../../pages/MainPage/hooks/useMenu";

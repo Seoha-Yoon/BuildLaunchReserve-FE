@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import Api from "../../../../services/ApiService";
-import { queryKeys } from "../../../../react-query/queryKeys";
+import Api from "../../../services/ApiService";
+import { queryKeys } from "../../../react-query/queryKeys";
 import { UseLogoutRequestBody } from "./useLogout.type";
-import { CLIENT_DEVICE_ID_KEY } from "../../../../common/commonContants";
-import { useAuthStore } from "../../../../zustand";
-import { FE_URL, LOGIN_PAGE } from "../../../../react-query/constants";
+import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
+import { useAuthStore } from "../../../zustand";
+import { FE_URL, LOGIN_PAGE } from "../../../react-query/constants";
 
 const logout = async (atk: string | null) => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
