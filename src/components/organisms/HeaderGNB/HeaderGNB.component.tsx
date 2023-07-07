@@ -19,8 +19,8 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const navigate = useNavigate();
   const { isLoggedIn } = useAuthStore();
   const { refetch } = useLogout();
-  const { response: myPageInfoResponse } = useMyPageInfo();
-  const useMenuResponse = useMenu();
+  const { response: myPageInfoResponse } = useMyPageInfo(isLoggedIn);
+  const useMenuResponse = useMenu(isLoggedIn);
 
   const handleMenuItemButtonClick = (menu: MenuType) => {
     navigate(`/reservation?thing=${menu.thingId}`);

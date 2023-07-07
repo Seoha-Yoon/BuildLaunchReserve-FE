@@ -24,9 +24,8 @@ const getMyPageInfo = async (atk: string | null) => {
   return response;
 };
 
-export const useMyPageInfo = () => {
+export const useMyPageInfo = (enabled: boolean) => {
   const atk = useAuthStore((state) => state.atk);
-  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const {
     data: response,
     isSuccess,
@@ -36,7 +35,7 @@ export const useMyPageInfo = () => {
     queryFn: () => getMyPageInfo(atk),
     staleTime: 1 * MINUTE,
     cacheTime: 5 * MINUTE,
-    enabled: isLoggedIn,
+    enabled,
   });
 
   return { response, isSuccess, isError };

@@ -9,13 +9,13 @@ async function getMenu(atk: string | null): Promise<MenuType[]> {
   return data;
 }
 
-export function useMenu(): MenuType[] {
-  const { atk, isLoggedIn } = useAuthStore();
+export function useMenu(enabled: boolean): MenuType[] {
+  const atk = useAuthStore((state) => state.atk);
   const fallback: MenuType[] = [];
   const { data = fallback } = useQuery<MenuType[]>(
     [queryKeys.menu],
     () => getMenu(atk),
-    { enabled: isLoggedIn }
+    { enabled }
   );
   return data;
 }
