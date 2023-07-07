@@ -41,7 +41,7 @@ export const useSlackLogin = (authCode: string | null) => {
         );
         setIsLoggedIn(true);
         if (response?.data.isFirst) {
-          navigate("/add-info");
+          navigate("/signup");
         } else {
           navigate("/");
         }
