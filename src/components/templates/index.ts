@@ -7,4 +7,3 @@ export * from "./MyPage";
 export * from "./MainPage";
 export * from "./HashModal";
 export * from "./AdditionalInfo";
-

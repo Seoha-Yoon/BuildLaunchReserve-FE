@@ -21,7 +21,7 @@ export const HashModal = () => {
   const reserveThing = useReserveThing();
   const { selectedDate, selectedTime } = useReservationStore();
   const { selectedThing } = useThingStore();
-  const { reservedThingId, reservedInfo } = useReserveCancelStore();
+  const { reservedInfo, reservedThingId } = useReserveCancelStore();
 
   const cancelReservation = useCancelReservation();
 

@@ -23,10 +23,6 @@ interface ReissueAtkRequestType {
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
   withCredentials: true,
-  headers: {
-    Authorization:
-      "Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzUxMiJ9.eyJpc3MiOiJCdWlsZExhdW5jaFJlc2VydmUiLCJpYXQiOjE2ODg0NDMzMzAsImV4cCI6MTY4ODQ1NDEzMCwic3ViIjoiQVRLIiwiaWQiOjIsImFkbWluIjpmYWxzZX0.xfWztrvdYM-_Jqc1ieSMRWeBefNcJ3tJi2rCULUiXtFUTjQuty0fjvFhczyA5dP3736aXunNK2AERLWkF-RrWg",
-  }, // 임시 헤더
 });
 
 class Api {
@@ -98,7 +94,10 @@ axiosInstance.interceptors.response.use(
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
         false
     ) {
-      throw new Error(response.data.message || "일시적인 오류가 발생했습니다.");
+      throw new Error(
+        (response as AxiosResponse<CommonResponse<any>>).data.message ||
+          "일시적인 오류가 발생했습니다."
+      );
     }
     return response;
   },
