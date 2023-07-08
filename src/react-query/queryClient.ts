@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { AxiosError, isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import { FE_URL, LOGIN_PAGE } from "./constants";
+import { LOGIN_PAGE } from "./constants";
 import {
   LoginError,
   LoginErrorCode,
@@ -26,8 +26,7 @@ function queryErrorHandler(error: unknown) {
     if (error.code === "ERR_NETWORK") {
       showErrorModal("서버가 응답하지 않습니다.");
     }
-  }
-  else if (isLoginError(error)) {
+  } else if (isLoginError(error)) {
     if (
       (error as LoginError).errorCode === LoginErrorCode.NO_CLIENT_DEVICE_ID
     ) {
@@ -42,7 +41,8 @@ function queryErrorHandler(error: unknown) {
       );
     }
     localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-    window.location.href = FE_URL + LOGIN_PAGE;
+    window.location.href =
+      (process.env.REACT_APP_FE_URL as string) + LOGIN_PAGE;
   } else {
     showErrorModal(
       error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."
