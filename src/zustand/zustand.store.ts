@@ -3,8 +3,6 @@ import { devtools } from "zustand/middleware";
 import {
   ModalAction,
   ModalState,
-  ReserveCompleteAction,
-  ReserveCompleteState,
   ReserveSelectAction,
   ReserveSelectState,
   ThingSelectAction,
@@ -73,17 +71,6 @@ export const useThingStore = create<ThingSelectState & ThingSelectAction>()(
     },
     reset: () => {
       set(initThingState);
-    },
-  }))
-);
-
-export const useReserveCompleteStore = create<
-  ReserveCompleteState & ReserveCompleteAction
->()(
-  devtools((set) => ({
-    reserveCompleteInfo: null,
-    setReserveCompleteInfo(info: ReserveFormType | null) {
-      set(() => ({ reserveCompleteInfo: info }));
     },
   }))
 );

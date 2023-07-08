@@ -33,15 +33,6 @@ export interface ThingSelectAction {
   reset: () => void;
 }
 
-// 예약페이지 -> 예약 완료 페이지
-export interface ReserveCompleteState {
-  reserveCompleteInfo: ReserveFormType | null;
-}
-
-export interface ReserveCompleteAction {
-  setReserveCompleteInfo: (info: ReserveFormType | null) => void;
-}
-
 export interface ModalState {
   headerTitle: string;
   mainContent: string[];

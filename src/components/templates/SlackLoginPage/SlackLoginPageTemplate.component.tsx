@@ -3,13 +3,14 @@ import { Box, Theme, Typography, styled, useMediaQuery } from "@mui/material";
 import { SlackLogin } from "../../molecules";
 import { BUILD_CENTER, LAUNCH_CETNER } from "../../../react-query/constants";
 import { SlackLoginPageTemplateProps } from "./SlackLoginPageTemplate.type";
+import { Image } from "../../atoms";
 
 const MobileSlackLoginPageContainer = styled(Box)(() => ({
   display: "flex",
   flexDirection: "column",
   justifyContent: "center",
   alignItems: "center",
-  paddingTop: "50px",
+  height: "100vh",
 }));
 
 const DesktopSlackLoginPageContainer = styled(Box)(() => ({
@@ -28,7 +29,7 @@ export const SlackLoginPageTemplate: FC<SlackLoginPageTemplateProps> = () => {
     return (
       <MobileSlackLoginPageContainer>
         <Box width="fit-content" textAlign="center">
-          <img src="./assets/img/img_calender.svg" />
+          <Image src="./assets/img/img_calender.svg" />
           <Typography fontSize="32px" marginTop="30px">
             Build X Launch
           </Typography>
@@ -63,16 +64,7 @@ export const SlackLoginPageTemplate: FC<SlackLoginPageTemplateProps> = () => {
         borderRight="1px solid #DDDDDD"
         maxWidth="500px"
       >
-        <Box
-          width="300px"
-          height="200px"
-          display="flex"
-          justifyContent="center"
-          alignItems="center"
-          border="2px solid #DDDDDD"
-        >
-          <div>빌드/론치센터 로고</div>
-        </Box>
+        <Image src="./assets/img/img_calender.svg" />
         <Typography fontSize="35px" marginTop="30px">
           Build X Launch
         </Typography>

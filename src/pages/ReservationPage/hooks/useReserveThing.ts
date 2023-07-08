@@ -2,7 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { UseMutateFunction, useMutation } from "@tanstack/react-query";
 
 import Api from "../../../services/ApiService";
-import { useAuthStore, useReserveCompleteStore } from "../../../zustand";
+import { useAuthStore } from "../../../zustand";
 import { ReserveFormType } from "../../../model/ReservationType";
 
 async function reserveThing(
@@ -34,14 +34,14 @@ export function useReserveThing(): UseMutateFunction<
 > {
   const { atk } = useAuthStore();
   const navigate = useNavigate();
-  const { setReserveCompleteInfo } = useReserveCompleteStore();
   const { mutate } = useMutation(
     ({ thingId, reserveForm }: ReserveMutationProps) =>
       reserveThing(thingId, reserveForm, atk),
     {
-      onSuccess: (data) => {
-        setReserveCompleteInfo(data);
-        navigate("/reservation/complete");
+      onSuccess: (data: ReserveFormType | null) => {
+        navigate(
+          `/reservation/complete?nickName=${data?.nickName}&reserveDate=${data?.reserveDate}&startTime=${data?.startTime}&endTime=${data?.endTime}`
+        );
       },
     }
   );

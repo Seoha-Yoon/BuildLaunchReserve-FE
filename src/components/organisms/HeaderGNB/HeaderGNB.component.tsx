@@ -64,7 +64,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const titleWrapperClickHanlder = () => {
     if (isLoggedIn) {
-      if (userInfoResponse?.data.team === null) {
+      if (userInfoResponse?.team === null) {
         setAdditionalInfoRequireModal();
       } else {
         navigate("/");
@@ -92,11 +92,8 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (userInfoResponse?.data) {
-      if (
-        userInfoResponse?.data.team === null &&
-        location.pathname !== "/signup"
-      ) {
+    if (userInfoResponse) {
+      if (userInfoResponse.team === null && location.pathname !== "/signup") {
         navigate("/signup", { replace: true });
       }
     }
@@ -123,9 +120,9 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
           logoutHandler={() => refetch()}
           isLoggedIn={isLoggedIn}
           myPageOnClickHandler={myPageOnClickHandler}
-          nickName={userInfoResponse?.data.nickName}
-          teamName={userInfoResponse?.data.team}
-          profileImgUrl={userInfoResponse?.data.profileImgUrl}
+          nickName={userInfoResponse?.nickName}
+          teamName={userInfoResponse?.team}
+          profileImgUrl={userInfoResponse?.profileImgUrl}
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}
         />

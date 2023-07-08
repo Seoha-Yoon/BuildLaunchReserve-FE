@@ -28,12 +28,12 @@ export const AdditionalInfoMainPage = () => {
     teamsIsSuccess &&
     teamsResponse?.data !== undefined &&
     userInfoIsSuccess &&
-    userInfoResponse?.data
+    userInfoResponse
   ) {
     return (
       <AdditionalInfoMain
-        center={userInfoResponse.data.center}
-        nickName={userInfoResponse.data.nickName}
+        center={userInfoResponse.center}
+        nickName={userInfoResponse.nickName}
         teams={teamsResponse.data}
         selectedTeam={selectedTeam}
         setSelectedTeam={setSelectedTeam}
