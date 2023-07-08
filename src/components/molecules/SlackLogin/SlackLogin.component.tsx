@@ -1,8 +1,6 @@
 import { ButtonBase, Typography, styled } from "@mui/material";
 import { Image } from "../../atoms";
-import {
-  REDIRECT_SLACK_PATH,
-} from "../../../react-query/constants";
+import { REDIRECT_SLACK_PATH } from "../../../react-query/constants";
 import { SlackLoginProps } from "./SlackLogin.type";
 
 const SlackLoginWrapper = styled(ButtonBase)(({ theme }) => ({
@@ -34,11 +32,13 @@ const StyledImage = styled(Image)(({ theme }) => ({
   },
   marginRight: "12px",
 }));
-export const SlackLogin = ({ center }: SlackLoginProps) => (
+// TODO 베타테스트 끝나면 원복
+// eslint-disable-next-line no-empty-pattern
+export const SlackLogin = ({}: /* center */ SlackLoginProps) => (
   <a
     href={`${
       (process.env.REACT_APP_API_HOST as string) + REDIRECT_SLACK_PATH
-    }?center=${center}`}
+    }?center=BuildLaunch%20Reserve`}
     style={{ textDecoration: "none", color: "black" }}
   >
     <SlackLoginWrapper>
