@@ -78,6 +78,7 @@ export const ReservationCard: FC<ReservationCardProps> = ({
   reservationDate,
   reservationStartTime,
   reservationEndTime,
+  thingImageUrl,
 }) => {
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
   const { setReservedThingId, setReservedInfo } = useReserveCancelStore();
@@ -106,7 +107,7 @@ export const ReservationCard: FC<ReservationCardProps> = ({
   return (
     <ReservationCardWrapper container direction="row">
       <ImageWrapper>
-        <Image src={`/assets/img/img_${thingId}.svg`} />
+        <Image src={thingImageUrl} />
       </ImageWrapper>
       <ReservationDateWrapper container direction="column">
         <StyledTypography noWrap type="date">
