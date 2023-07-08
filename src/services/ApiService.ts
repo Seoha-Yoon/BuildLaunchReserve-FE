@@ -89,6 +89,7 @@ export default Api;
 // axios interceptor
 axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => {
+    // 로그인 시 발생하는 에러들에 대해서는 여기서 처리되면 안됨
     if (
       response.status === 200 &&
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
@@ -106,8 +107,14 @@ axiosInstance.interceptors.response.use(
     if (error.code === "ERR_NETWORK") {
       throw error;
     }
-    // reissue 도중에 에러가 나도 두번째 if문으로 처리 되므로 여기서 reissue도중 에러가 난 상황은 걸러야함
-    // 안그러면 무한루프...
+
+    // 응답에 아무 데이터도 없는 경우
+    if (!(error.response?.data as CommonResponse<any>)) {
+      throw error;
+    }
+
+    // reissue 도중에 에러가 발생했는데 여기서 걸러주지 않으면 다음 if문에서 처리함
+    // 그렇게 되면 또 reissue 요청을 보내므로 무한루프에 빠짐
     if (error.config?.url === "/auth/reissue") {
       throw new LoginError(
         "error while reissuing rtk",
@@ -115,6 +122,21 @@ axiosInstance.interceptors.response.use(
       );
     }
 
+    // SLACK 로그인 과정 중에 발생한 에러
+    // 이 경우 모달을 띄우고 아예 로그인 페이지로 가도록 해야함.
+    if (
+      (error.response?.data as CommonResponse<any>).statusCode ===
+        SERVER_STATUS.SLACK_AUTH_ERROR ||
+      (error.response?.data as CommonResponse<any>).statusCode ===
+        SERVER_STATUS.SLACK_CONNECTION_ERROR
+    ) {
+      throw new LoginError(
+        "error while slack login",
+        LoginErrorCode.SLACK_LOGIN_ERROR
+      );
+    }
+
+    // silent login이 필요한 경우
     if (
       (error.response?.data as CommonResponse<any>).statusCode ===
         SERVER_STATUS.INVALID_TOKEN_ERROR ||
@@ -126,7 +148,6 @@ axiosInstance.interceptors.response.use(
       // RTK 를 이용한 로그인 시도
       const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
       if (clientDeviceId === null) {
-        // alert("no client device id");
         throw new LoginError(
           "reissueRTK error: no clientDeviceId found in localStorage",
           LoginErrorCode.NO_CLIENT_DEVICE_ID
@@ -143,20 +164,25 @@ axiosInstance.interceptors.response.use(
           isLoggedIn: true,
         });
 
-        // atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
-        const resendConfig = { ...error.config };
-        (resendConfig as AxiosRequestConfig).headers = {
-          ...resendConfig.headers,
-          Authorization: `Bearer ${reissueResponse.data.accessToken}`,
-        };
+        // login check인 경우에는 silent login 처럼 요청을 다시 보낼 필요가 없으므로
+        // 아래와 같은 에러를 던저 react query의 global error handler에서
+        // login check 상황이었다는것을 구분 할 수 있게 해준다.
+        if (error.config?.url?.includes("loginCheck=true")) {
+          throw new LoginError("login check", LoginErrorCode.LOGIN_CHECK);
+        } else {
+          // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
+          const resendConfig = { ...error.config };
+          (resendConfig as AxiosRequestConfig).headers = {
+            ...resendConfig.headers,
+            Authorization: `Bearer ${reissueResponse.data.accessToken}`,
+          };
 
-        const recallResponse = await axios(resendConfig as AxiosRequestConfig);
-        return recallResponse;
+          const recallResponse = await axios(
+            resendConfig as AxiosRequestConfig
+          );
+          return recallResponse;
+        }
       } catch (err) {
-        // TODO 여기서 error가 /auth/reissue로 요청을 보내다가 난 오류 랴면,
-        // 분기 처리해서 LoginErrorCode 상세하게 나눌수 있을듯
-        // 굳이?
-        console.log(err);
         throw new LoginError(
           "error while reissuing rtk",
           LoginErrorCode.REISSUE_ERROR

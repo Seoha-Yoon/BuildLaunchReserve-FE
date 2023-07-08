@@ -1,6 +1,8 @@
 export enum LoginErrorCode {
   NO_CLIENT_DEVICE_ID = "NO_CLIENT_DEVICE_ID",
   REISSUE_ERROR = "REISSUE_ERROR",
+  LOGIN_CHECK = "LOGIN_CHECK",
+  SLACK_LOGIN_ERROR = "SLACK_LOGIN_ERROR",
 }
 export class LoginError extends Error {
   errorCode: LoginErrorCode;
