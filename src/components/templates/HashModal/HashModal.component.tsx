@@ -59,6 +59,13 @@ export const HashModal = () => {
     }
   };
 
+  const handleModalClose = () => {
+    if (modalType === "loginFail") {
+      navigate("/login");
+    } else {
+      navigate("-1");
+    }
+  };
   return (
     <div>
       {createPortal(
@@ -66,7 +73,7 @@ export const HashModal = () => {
           <ErrorModal
             headerTitle={headerTitle}
             mainContent={mainContent}
-            handleModalClose={() => navigate(-1)}
+            handleModalClose={handleModalClose}
           />
         ) : location.hash === "#confirm" ? (
           <ConfirmModal
