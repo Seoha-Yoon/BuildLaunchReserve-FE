@@ -1,5 +1,6 @@
 import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import { createPortal } from "react-dom";
+import { useEffect } from "react";
 import { ConfirmModal, ErrorModal } from "../../organisms";
 import {
   useModalStore,
@@ -16,6 +17,14 @@ export const HashModal = () => {
   const navigate = useNavigate();
 
   const { headerTitle, mainContent, modalType } = useModalStore();
+
+  useEffect(() => {
+    if (location.hash) {
+      if (!headerTitle || !mainContent) {
+        navigate(-1);
+      }
+    }
+  }, [headerTitle, mainContent, modalType]);
 
   // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
   const reserveThing = useReserveThing();

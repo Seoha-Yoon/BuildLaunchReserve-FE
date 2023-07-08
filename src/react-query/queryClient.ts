@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { AxiosError, isAxiosError } from "axios";
+import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
 import { LOGIN_PAGE } from "./constants";
 import {
@@ -50,21 +50,21 @@ function queryErrorHandler(error: unknown) {
   }
 }
 
-function shouldRetry(failureCount: number, error: unknown): boolean {
-  if (isAxiosError(error)) {
-    // network error 와 internal server error 시에만 retry 함
-    // 아래 에러들이 해당 상황들을 catch
-    // 필요하면 다른 에러들도 가져올것
-    if (
-      error.code === AxiosError.ERR_NETWORK ||
-      error.code === AxiosError.ECONNABORTED ||
-      error.code === AxiosError.ERR_CANCELED
-    ) {
-      return failureCount < 3;
-    }
-  }
-  return false;
-}
+// function shouldRetry(failureCount: number, error: unknown): boolean {
+//   if (isAxiosError(error)) {
+//     // network error 와 internal server error 시에만 retry 함
+//     // 아래 에러들이 해당 상황들을 catch
+//     // 필요하면 다른 에러들도 가져올것
+//     if (
+//       error.code === AxiosError.ERR_NETWORK ||
+//       error.code === AxiosError.ECONNABORTED ||
+//       error.code === AxiosError.ERR_CANCELED
+//     ) {
+//       return failureCount < 3;
+//     }
+//   }
+//   return false;
+// }
 
 export function generateQueryClient(): QueryClient {
   return new QueryClient({
@@ -74,7 +74,8 @@ export function generateQueryClient(): QueryClient {
         onError: queryErrorHandler, // R시 에러처리 (useQuery)
         staleTime: 0,
         cacheTime: 900000,
-        retry: shouldRetry,
+        retry: 0,
+        useErrorBoundary: true,
       },
       mutations: {
         onError: queryErrorHandler, // CUD시 에러처리 (useMutation)
