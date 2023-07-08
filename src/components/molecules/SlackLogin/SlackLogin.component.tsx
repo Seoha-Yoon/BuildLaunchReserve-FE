@@ -1,8 +1,6 @@
 import { ButtonBase, Typography, styled } from "@mui/material";
 import { Image } from "../../atoms";
-import {
-  REDIRECT_SLACK_PATH,
-} from "../../../react-query/constants";
+import { REDIRECT_SLACK_PATH } from "../../../react-query/constants";
 import { SlackLoginProps } from "./SlackLogin.type";
 
 const SlackLoginWrapper = styled(ButtonBase)(({ theme }) => ({
@@ -38,7 +36,7 @@ export const SlackLogin = ({ center }: SlackLoginProps) => (
   <a
     href={`${
       (process.env.REACT_APP_API_HOST as string) + REDIRECT_SLACK_PATH
-    }?center=${center}`}
+    }?center=${center as string}`}
     style={{ textDecoration: "none", color: "black" }}
   >
     <SlackLoginWrapper>
