@@ -20,11 +20,12 @@ const ReservationCardWrapper = styled(Grid)(({ theme }) => ({
 }));
 
 const StyledChipButton = styled(ChipButton)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    margin: theme.spacing(2, 2),
-  },
   [theme.breakpoints.down("laptop")]: {
     margin: theme.spacing(3, 3),
+    [theme.breakpoints.down("tablet")]: {
+      margin: theme.spacing(2, 2),
+      width: "95px",
+    },
   },
   [theme.breakpoints.up("laptop")]: {
     margin: theme.spacing(2, 2),
@@ -37,18 +38,18 @@ const StyledChipButton = styled(ChipButton)(({ theme }) => ({
 }));
 
 const ImageWrapper = styled(Grid)(({ theme }) => ({
-  [theme.breakpoints.down("tablet")]: {
-    margin: theme.spacing(3, 2, 3, 2),
-    height: "30px",
-    width: "30px",
-  },
   [theme.breakpoints.down("laptop")]: {
     margin: theme.spacing(4, 3, 4, 3),
     height: "40px",
     width: "40px",
+    [theme.breakpoints.down("tablet")]: {
+      margin: theme.spacing(3, 2, 3, 2),
+      height: "30px",
+      width: "30px",
+    },
   },
   [theme.breakpoints.up("laptop")]: {
-    margin: theme.spacing(3, 2, 3, 2),
+    margin: theme.spacing(4, 3, 4, 3),
     height: "30px",
     width: "30px",
   },
@@ -60,15 +61,15 @@ const ReservationDateWrapper = styled(Grid)({
 
 const StyledTypography = styled(Typography)<ReservationCardTypographyProps>(
   ({ theme, type }) => ({
-    [theme.breakpoints.down("tablet")]: {
-      fontSize: type === "date" ? FONT_M : FONT_S,
-    },
     [theme.breakpoints.down("laptop")]: {
       marginBottom: theme.spacing(0.5),
       fontSize: type === "date" ? FONT_L : FONT_M,
+      [theme.breakpoints.down("tablet")]: {
+        fontSize: type === "date" ? FONT_M : FONT_S,
+      },
     },
     [theme.breakpoints.up("laptop")]: {
-      fontSize: type === "date" ? FONT_M : FONT_S,
+      fontSize: type === "date" ? FONT_L : FONT_M,
     },
   })
 );
