@@ -6,9 +6,9 @@ import { WebHeaderGNB } from "./WebHeaderGNB.component";
 import { HeaderGNBType } from "./HeaderGNB.type";
 import { useLogout } from "../../../pages/MainPage/hooks/useLogout.hook";
 import { useAuthStore, useModalStore } from "../../../zustand";
-import { useMyPageInfo } from "../../../pages";
 import { useMenu } from "../../../pages/MainPage/hooks/useMenu";
 import { MenuType } from "../../../model/MenuType";
+import { useUserInfo } from "../../../pages";
 
 export const HeaderGNB: FC<HeaderGNBType> = () => {
   const mobileScreen = useMediaQuery((theme: Theme) =>
@@ -19,7 +19,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const navigate = useNavigate();
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const { refetch } = useLogout();
-  const { response: myPageInfoResponse } = useMyPageInfo(isLoggedIn);
+  const { response: userInfoResponse } = useUserInfo(isLoggedIn);
   const useMenuResponse = useMenu(isLoggedIn);
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
   const [inSignUpPage, setInSignUpPage] = useState(false);
@@ -64,7 +64,11 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const titleWrapperClickHanlder = () => {
     if (isLoggedIn) {
-      navigate("/");
+      if (userInfoResponse?.data.team === null) {
+        setAdditionalInfoRequireModal();
+      } else {
+        navigate("/");
+      }
     } else {
       setLoginRequireModal();
     }
@@ -87,6 +91,17 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
     }
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (userInfoResponse?.data) {
+      if (
+        userInfoResponse?.data.team === null &&
+        location.pathname !== "/signup"
+      ) {
+        navigate("/signup", { replace: true });
+      }
+    }
+  }, [userInfoResponse]);
+
   const myPageOnClickHandler = () => {
     if (isLoggedIn) {
       if (inSignUpPage) {
@@ -108,9 +123,9 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
           logoutHandler={() => refetch()}
           isLoggedIn={isLoggedIn}
           myPageOnClickHandler={myPageOnClickHandler}
-          nickName={myPageInfoResponse?.data.nickName}
-          teamName={myPageInfoResponse?.data.team}
-          profileImgUrl={myPageInfoResponse?.data.profileImgUrl}
+          nickName={userInfoResponse?.data.nickName}
+          teamName={userInfoResponse?.data.team}
+          profileImgUrl={userInfoResponse?.data.profileImgUrl}
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}
         />

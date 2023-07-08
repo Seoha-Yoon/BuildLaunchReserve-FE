@@ -3,6 +3,7 @@ export interface Reservation {
   reservationDate: string;
   reservationStartTime: string;
   reservationEndTime: string;
+  thingImageUrl: string;
 }
 
 export interface UseMyPageResponseType {

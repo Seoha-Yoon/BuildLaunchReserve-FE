@@ -14,6 +14,7 @@ import {
   SlackLoginPage,
   AdditionalInfoMainPage,
   ReservationPage,
+  NotFound,
 } from "./pages";
 
 const App = () => (
@@ -35,6 +36,7 @@ const App = () => (
               element={<ReservationCompleteMain />}
             />
           </Route>
+          <Route path="/*" element={<NotFound />} />
         </Route>
       </Routes>
     </ThemeProvider>

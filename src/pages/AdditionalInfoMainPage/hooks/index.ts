@@ -1,4 +1,4 @@
-export * from "./useMyPageInfo";
+export * from "./useUserInfo";
 export * from "./useTeams";
 export * from "./useTeams.type";
 export * from "./useUpdateMemberTeamAtSignIn";

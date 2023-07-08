@@ -14,6 +14,12 @@ const StyledTypography = styled(Typography)(({ theme }) => ({
 
 const CardArea = styled(Box)(() => ({}));
 
+const ProfileCardWrapper = styled(Box)(({ theme }) => ({
+  [theme.breakpoints.up("laptop")]: {
+    padding: "1rem 0",
+  },
+}));
+
 // Notes
 // 각 컴포넌트의 크기는 테블릿을 기준으로 커지고
 // 레이아웃은 랩탑을 기준으로 바뀌게 구성
@@ -50,14 +56,16 @@ export const MyPageTemplate: FC<MyPageTemplateProps> = ({
         >
           <CardArea
             width="100%"
-            maxWidth={isMobile ? "400px" : isTablet ? "600px" : "400px"}
+            maxWidth={isMobile ? "300px" : isTablet ? "600px" : "400px"}
           >
             {isLaptop && <StyledTypography>내 프로필</StyledTypography>}
-            <ProfileCard
-              nickName={nickName}
-              teamName={teamName}
-              profileImgUrl={profileImgUrl}
-            />
+            <ProfileCardWrapper>
+              <ProfileCard
+                nickName={nickName}
+                teamName={teamName}
+                profileImgUrl={profileImgUrl}
+              />
+            </ProfileCardWrapper>
           </CardArea>
         </Grid2>
       </Grid2>
