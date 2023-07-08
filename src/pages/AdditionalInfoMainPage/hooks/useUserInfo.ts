@@ -12,7 +12,7 @@ interface UserInfoResponse {
   team: string;
 }
 
-const getUserInfo = async (atk: string | null) => {
+const getUserInfo = async (atk: string | null): Promise<UserInfoResponse> => {
   const response = await Api.get<UserInfoResponse>(
     "/member/info",
     {},
@@ -21,7 +21,7 @@ const getUserInfo = async (atk: string | null) => {
     }
   );
 
-  return response;
+  return response.data;
 };
 
 // 이 훅은 웹화면에 GNB에서 사용되기도 하고, 다른 컴포넌트들에서도 사용됨.
@@ -34,7 +34,7 @@ export const useUserInfo = (enabled: boolean) => {
     data: response,
     isSuccess,
     isError,
-  } = useQuery({
+  } = useQuery<UserInfoResponse>({
     queryKey: [queryKeys.userInfo],
     queryFn: () => getUserInfo(atk),
     staleTime: 1 * MINUTE,

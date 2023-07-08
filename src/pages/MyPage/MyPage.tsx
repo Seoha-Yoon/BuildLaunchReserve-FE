@@ -13,14 +13,14 @@ export const MyPage = () => {
   if (
     userInfoIsSuccess &&
     myPageReservationInfoIsSuccess &&
-    userInfoResponse?.data.nickName &&
-    userInfoResponse?.data.team
+    userInfoResponse?.nickName &&
+    userInfoResponse?.team
   ) {
     return (
       <MyPageTemplate
-        nickName={userInfoResponse.data.nickName}
-        teamName={userInfoResponse.data.team}
-        profileImgUrl={userInfoResponse.data.profileImgUrl}
+        nickName={userInfoResponse.nickName}
+        teamName={userInfoResponse.team}
+        profileImgUrl={userInfoResponse.profileImgUrl}
         scheduledReservation={
           myPageReservationInfoResponse?.data.scheduledReservation
         }
