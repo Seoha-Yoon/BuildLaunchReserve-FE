@@ -45,7 +45,6 @@ export const useLogout = () => {
 
     if (isSuccess) {
       localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-      console.log(process.env.REACT_APP_FE_URL);
       window.location.href =
         (process.env.REACT_APP_FE_URL as string) + LOGIN_PAGE; // useNavigate가 동작하지 않는 현상을 보임.
     }
