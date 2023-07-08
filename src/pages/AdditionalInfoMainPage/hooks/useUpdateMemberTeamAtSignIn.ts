@@ -24,7 +24,7 @@ const updateMemberTeamAtSignIn = async ({
 export const useUpdateMemberTeamAtSignIn = ({
   name,
 }: Omit<UpdateMemberTeamAtSignInReqType, "atk">) => {
-  const { atk, setIsFirst } = useAuthStore();
+  const atk = useAuthStore((state) => state.atk);
   const navigate = useNavigate();
   const {
     data: response,
@@ -40,7 +40,6 @@ export const useUpdateMemberTeamAtSignIn = ({
 
   useEffect(() => {
     if (isSuccess) {
-      setIsFirst(false);
       navigate("/");
     }
     if (isError) {

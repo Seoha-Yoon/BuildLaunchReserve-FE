@@ -1,4 +1,4 @@
-import { FC, useCallback } from "react";
+import { FC, useCallback, useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { Box, useMediaQuery, Theme } from "@mui/material";
 import { MobileHeaderGNB } from "./MobileHeaderGNB.component";
@@ -17,11 +17,12 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const { isLoggedIn, isFirst } = useAuthStore();
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const { refetch } = useLogout();
   const { response: myPageInfoResponse } = useMyPageInfo(isLoggedIn);
   const useMenuResponse = useMenu(isLoggedIn);
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
+  const [inSignUpPage, setInSignUpPage] = useState(false);
 
   const setLoginRequireModal = () => {
     setHeaderTitle("로그인이 필요한 기능입니다.");
@@ -40,7 +41,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   };
 
   const handleMenuItemButtonClick = (menu: MenuType) => {
-    if (isFirst) {
+    if (inSignUpPage) {
       setAdditionalInfoRequireModal();
     } else {
       navigate(`/reservation?thingId=${menu.thingId}`);
@@ -54,7 +55,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   };
 
   const handleMobileReserveMenuButtonClick = () => {
-    if (isFirst) {
+    if (inSignUpPage) {
       setAdditionalInfoRequireModal();
     } else {
       navigate("/");
@@ -80,9 +81,15 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
     return "Build X Launch Reserve";
   }, [location.pathname]);
 
+  useEffect(() => {
+    if (location.pathname === "/signup") {
+      setInSignUpPage(true);
+    }
+  }, [location.pathname]);
+
   const myPageOnClickHandler = () => {
     if (isLoggedIn) {
-      if (isFirst) {
+      if (inSignUpPage) {
         setAdditionalInfoRequireModal();
       } else {
         navigate("/mypage");

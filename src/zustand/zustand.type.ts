@@ -58,13 +58,11 @@ export interface ModalAction {
 export interface AuthState {
   isLoggedIn: boolean;
   atk: string | null;
-  isFirst: boolean;
 }
 
 export interface AuthAction {
   setIsLoggedIn: (isLoggedIn: boolean) => void;
   setAtk: (atk: string) => void;
-  setIsFirst: (isFirst: boolean) => void;
 }
 
 export interface ReserveCancelState {
