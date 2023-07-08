@@ -36,7 +36,7 @@ export const useUpdateMemberTeamAtSignIn = ({
   } = useQuery(
     [queryKeys.updateMemberTeam, name],
     () => updateMemberTeamAtSignIn({ name, atk }),
-    { cacheTime: 0, staleTime: 0, enabled: false }
+    { enabled: false }
   );
 
   useEffect(() => {

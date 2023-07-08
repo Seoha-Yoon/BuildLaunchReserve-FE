@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
-import { MINUTE } from "../../../react-query/constants";
 import { useAuthStore } from "../../../zustand";
 import { GetTeamsResponse } from "./useTeams.type";
 
@@ -26,8 +25,6 @@ export const useTeams = () => {
   } = useQuery({
     queryKey: [queryKeys.teams],
     queryFn: () => getTeams(atk),
-    staleTime: 1 * MINUTE,
-    cacheTime: 5 * MINUTE,
     useErrorBoundary: false,
   });
 

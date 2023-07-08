@@ -30,8 +30,6 @@ export const useLogout = () => {
     queryKey: [queryKeys.logout, atk],
     queryFn: () => logout(atk),
     enabled: false,
-    staleTime: 0,
-    cacheTime: 0,
   });
 
   useEffect(() => {

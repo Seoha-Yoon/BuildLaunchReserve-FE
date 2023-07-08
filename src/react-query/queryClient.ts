@@ -44,7 +44,7 @@ export function generateQueryClient(): QueryClient {
       queries: {
         onError: queryErrorHandler, // R시 에러처리 (useQuery)
         staleTime: 0,
-        cacheTime: 900000,
+        cacheTime: 0,
         retry: 0,
         useErrorBoundary: true,
       },
