@@ -3,7 +3,7 @@ import { useLocation } from "react-router-dom";
 import { AuthRequiredAppProps } from "./AuthRequiredApp.type";
 import { useLoginCheck } from "./hooks";
 import { LoginError, LoginErrorCode } from "../../services/LoginError";
-import { useAuthStore } from "../../zustand";
+import { useAuthStore, useModalStore } from "../../zustand";
 
 export const AuthRequiredApp = ({
   children,
@@ -14,6 +14,7 @@ export const AuthRequiredApp = ({
   const location = useLocation();
   const { isLoggedIn, setIsLoggedIn } = useAuthStore();
   const { error, isError, isSuccess } = useLoginCheck();
+  const { setHeaderTitle, setModalType } = useModalStore();
 
   useEffect(() => {
     if (!error) return;
@@ -22,8 +23,9 @@ export const AuthRequiredApp = ({
     } else if (
       (error as LoginError).errorCode === LoginErrorCode.SLACK_LOGIN_ERROR
     ) {
-      // TODO 모달띄우기
-      alert("로그인 과정 중에 에러가 발생했습니다.");
+      setHeaderTitle("로그인 과정 중에 오류가 발생했습니다.");
+      setModalType("cancel");
+      window.location.assign("#error");
       setIsLoggedIn(false);
     } else {
       setIsLoggedIn(false);
@@ -46,6 +48,8 @@ export const AuthRequiredApp = ({
     //
     // ㄴㄴ 이렇게 햇더니 로그인 안된 상태에서 /mypage등으로 가면 isError, isSuccess 전부다 false라서
     // 이 if문 안타고 다음 줄로 넘어가서 그냥 children return 해버림
+    //
+    // 위의 if 문으로 해결
     return loginPageComponent;
   }
 

@@ -40,6 +40,7 @@ export const useUserInfo = (enabled: boolean) => {
     staleTime: 1 * MINUTE,
     cacheTime: 5 * MINUTE,
     enabled,
+    useErrorBoundary: false,  
   });
 
   return { response, isSuccess, isError };

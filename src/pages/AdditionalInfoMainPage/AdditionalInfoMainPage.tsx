@@ -1,7 +1,7 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
 import { AdditionalInfoMain } from "../../components";
 import { useUserInfo, useTeams, useUpdateMemberTeamAtSignIn } from "./hooks";
+import { useModalStore } from "../../zustand";
 
 export const AdditionalInfoMainPage = () => {
   const [selectedTeam, setSelectedTeam] = useState<string>("");
@@ -11,21 +11,18 @@ export const AdditionalInfoMainPage = () => {
   const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn({
     name: selectedTeam,
   });
-  const navigate = useNavigate();
+  const { setHeaderTitle, setModalType } = useModalStore();
 
   const completeRegister = () => {
     if (selectedTeam === "") {
-      alert("팀을 선택해주세요.");
+      setHeaderTitle("팀명을 선택해주세요.");
+      setModalType("cancel");
+
+      window.location.assign("#error");
     } else {
       updateTeamRefetch();
     }
   };
-
-  useEffect(() => {
-    if (userInfoResponse?.data.team !== null) {
-      navigate(-1);
-    }
-  }, [userInfoResponse]);
 
   if (
     teamsIsSuccess &&

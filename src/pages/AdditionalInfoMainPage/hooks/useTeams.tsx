@@ -28,6 +28,7 @@ export const useTeams = () => {
     queryFn: () => getTeams(atk),
     staleTime: 1 * MINUTE,
     cacheTime: 5 * MINUTE,
+    useErrorBoundary: false,
   });
 
   return { response, isSuccess, isError };
