@@ -1,5 +1,3 @@
-export const SERVER_URL = "https://localhost:8080"; // TODO 나중에 진짜 url로 바꾸기 env로 빼는 것 고려?
-export const FE_URL = "https://localhost:3000"; // TODO 나중에 진짜 url로 바꾸기, env로 빼는것 고려?
 
 // server api
 export const REDIRECT_SLACK_PATH = "/auth/redirect-slack";
