@@ -5,11 +5,13 @@ import { useMyPageInfo, useTeams, useUpdateMemberTeamAtSignIn } from "./hooks";
 export const AdditionalInfoMainPage = () => {
   const [selectedTeam, setSelectedTeam] = useState<string>("");
   const { response: myPageInfoResponse, isSuccess: myPageInfoIsSuccess } =
-    useMyPageInfo();
+    useMyPageInfo(true);
   const { response: teamsResponse, isSuccess: teamsIsSuccess } = useTeams();
-  const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn({
-    name: selectedTeam,
-  });
+  const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn(
+    {
+      name: selectedTeam,
+    }
+  );
 
   const completeRegister = () => {
     if (selectedTeam === "") {

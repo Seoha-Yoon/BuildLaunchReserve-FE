@@ -24,17 +24,14 @@ function queryErrorHandler(error: unknown) {
   // 공통 로그인 처리 에러핸들러
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
-      // TODO toast 띄워주기
-      showErrorModal("network error");
-      // alert("network error");
+      showErrorModal("서버가 응답하지 않습니다.");
     }
   }
-  if (isLoginError(error)) {
+  else if (isLoginError(error)) {
     if (
       (error as LoginError).errorCode === LoginErrorCode.NO_CLIENT_DEVICE_ID
     ) {
       showErrorModal("로그인이 필요한 기능입니다.");
-      // alert("로그인이 필요한 기능입니다.");
     } else if (
       (error as LoginError).errorCode === LoginErrorCode.REISSUE_ERROR
     ) {
@@ -43,11 +40,6 @@ function queryErrorHandler(error: unknown) {
           (error as LoginError).message
         }`
       );
-      // alert(
-      //   `로그인 도중 에러가 발생했습니다. 다시 로그인 해주세요.${
-      //     (error as LoginError).message
-      //   }`
-      // );
     }
     localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
     window.location.href = FE_URL + LOGIN_PAGE;

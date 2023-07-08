@@ -4,7 +4,6 @@ import { MainPageTemplate } from "../../components";
 import { useMenu } from "./hooks/useMenu";
 
 export const MainPage: FC<MainPageProps> = () => {
-  const menuList = useMenu();
-
+  const menuList = useMenu(true);
   return <MainPageTemplate menuList={menuList} />;
 };

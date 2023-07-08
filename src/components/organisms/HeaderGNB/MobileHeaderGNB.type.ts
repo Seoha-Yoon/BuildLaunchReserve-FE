@@ -10,4 +10,5 @@ export interface MobileHeaderGNBType {
   profileImgUrl: string | undefined;
   menuList: MenuType[];
   menuItemClickHandler: (menu: MenuType) => void;
+  reserveButtonClickHandler: () => void;
 }
