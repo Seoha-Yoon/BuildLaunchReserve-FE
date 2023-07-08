@@ -47,8 +47,14 @@ export const HashModal = () => {
         });
         navigate(-1);
       }
-    } else if (modalType === "loginFail") {
-      navigate("login");
+    }
+  };
+
+  const handleModalClose = () => {
+    if (modalType === "loginFail") {
+      navigate("/login");
+    } else {
+      navigate("-1");
     }
   };
   return (
@@ -58,7 +64,7 @@ export const HashModal = () => {
           <ErrorModal
             headerTitle={headerTitle}
             mainContent={mainContent}
-            handleModalClose={() => navigate(-1)}
+            handleModalClose={handleModalClose}
           />
         ) : location.hash === "#confirm" ? (
           <ConfirmModal
