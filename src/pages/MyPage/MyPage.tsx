@@ -1,26 +1,26 @@
-import { useMyPageInfo } from "..";
+import { useUserInfo } from "../AdditionalInfoMainPage/hooks";
 import { MyPageTemplate } from "../../components";
 import { useMyPageReservationInfo } from "./hooks";
 
 export const MyPage = () => {
-  const { response: myPageInfoResponse, isSuccess: myPageInfoIsSuccess } =
-    useMyPageInfo(true);
+  const { response: userInfoResponse, isSuccess: userInfoIsSuccess } =
+    useUserInfo(true);
   const {
     response: myPageReservationInfoResponse,
     isSuccess: myPageReservationInfoIsSuccess,
   } = useMyPageReservationInfo();
 
   if (
-    myPageInfoIsSuccess &&
+    userInfoIsSuccess &&
     myPageReservationInfoIsSuccess &&
-    myPageInfoResponse?.data.nickName &&
-    myPageInfoResponse?.data.team
+    userInfoResponse?.data.nickName &&
+    userInfoResponse?.data.team
   ) {
     return (
       <MyPageTemplate
-        nickName={myPageInfoResponse.data.nickName}
-        teamName={myPageInfoResponse.data.team}
-        profileImgUrl={myPageInfoResponse.data.profileImgUrl}
+        nickName={userInfoResponse.data.nickName}
+        teamName={userInfoResponse.data.team}
+        profileImgUrl={userInfoResponse.data.profileImgUrl}
         scheduledReservation={
           myPageReservationInfoResponse?.data.scheduledReservation
         }
