@@ -7,7 +7,6 @@ import {
   Typography,
   styled,
 } from "@mui/material";
-import { useNavigate } from "react-router-dom";
 import { ReservationContentProps } from "./ReservationContent.type";
 import { ReservationProfile, WebTimeTable } from "../../molecules";
 import { Button } from "../../atoms";
@@ -32,8 +31,6 @@ export const WebReservationContent: FC<ReservationContentProps> = ({
   timeTable,
   reservations,
 }) => {
-  const navigate = useNavigate();
-
   const {
     selectedDate,
     selectedTime,
@@ -65,7 +62,7 @@ export const WebReservationContent: FC<ReservationContentProps> = ({
       `시간 : ${selectedTime.startTime} - ${selectedTime.endTime}`,
     ]);
     setModalType("reserve");
-    navigate(`#confirm`);
+    window.location.assign("#confirm");
   };
 
   return (
