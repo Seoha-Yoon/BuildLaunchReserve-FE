@@ -23,8 +23,6 @@ export const useMyPageReservationInfo = () => {
   } = useQuery({
     queryKey: [queryKeys.myPage, atk],
     queryFn: () => retrieveMyPage(atk),
-    staleTime: 300000,
-    cacheTime: 900000,
   });
 
   return { response, isError, error, isSuccess };
