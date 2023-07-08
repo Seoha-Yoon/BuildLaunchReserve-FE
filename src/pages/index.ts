@@ -4,4 +4,4 @@ export * from "./MainPage";
 export * from "./MyPage";
 export * from "./AdditionalInfoMainPage";
 export * from "./ReservationPage";
-export * from "./NotFoundPage";
+export * from "./ErrorPage";
