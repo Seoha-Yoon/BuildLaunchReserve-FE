@@ -92,11 +92,13 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (
-      userInfoResponse?.data.team === null &&
-      location.pathname !== "/signup"
-    ) {
-      navigate("/signup", { replace: true });
+    if (userInfoResponse?.data) {
+      if (
+        userInfoResponse?.data.team === null &&
+        location.pathname !== "/signup"
+      ) {
+        navigate("/signup", { replace: true });
+      }
     }
   }, [userInfoResponse]);
 
