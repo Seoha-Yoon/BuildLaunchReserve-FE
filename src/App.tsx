@@ -36,9 +36,6 @@ const App = () => (
         <ErrorBoundary fallback={<ErrorPage type="error" />}>
           <Routes>
             <Route element={<HashModal />}>
-              {/* <Route element={<ConditionalHeaderRequiredTemplate />}>
-                <Route path="/login" element={<SlackLoginPage />} />
-              </Route> */}
               <Route element={<AlwaysHeaderRequiredTemplate />}>
                 <Route path="/" element={<MainPage />} />
                 {/* <Route path="/auth/slack" element={<SlackLoginHandlerPage />} /> */}

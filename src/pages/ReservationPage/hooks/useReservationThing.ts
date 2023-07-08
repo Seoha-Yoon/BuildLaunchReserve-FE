@@ -21,11 +21,14 @@ async function getReservationMenu(
 export function useReservationMenu(thingId: number): MenuType | undefined {
   const { selectedThing } = useThingStore();
   const atk = useAuthStore((state) => state.atk);
-  const { data } = useQuery<MenuType>([queryKeys.menu, thingId], () =>
-    getReservationMenu(
-      selectedThing?.thingId ? selectedThing.thingId : thingId,
-      atk
-    )
+  const { data } = useQuery<MenuType>(
+    [queryKeys.menu, thingId],
+    () =>
+      getReservationMenu(
+        selectedThing?.thingId ? selectedThing.thingId : thingId,
+        atk
+      ),
+    { useErrorBoundary: false }
   );
   return data;
 }

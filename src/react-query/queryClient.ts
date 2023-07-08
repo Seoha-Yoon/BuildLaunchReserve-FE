@@ -46,7 +46,7 @@ export function generateQueryClient(): QueryClient {
         staleTime: 0,
         cacheTime: 0,
         retry: 0,
-        useErrorBoundary: true,
+        // useErrorBoundary: true,
       },
       mutations: {
         onError: queryErrorHandler, // CUD시 에러처리 (useMutation)
