@@ -86,9 +86,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   }, [location.pathname]);
 
   useEffect(() => {
-    if (location.pathname === "/signup") {
-      setInSignUpPage(true);
-    }
+    setInSignUpPage(location.pathname === "/signup");
   }, [location.pathname]);
 
   useEffect(() => {
