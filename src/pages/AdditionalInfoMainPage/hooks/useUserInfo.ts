@@ -1,7 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
-import { MINUTE } from "../../../react-query/constants";
 import { useAuthStore } from "../../../zustand";
 
 interface UserInfoResponse {
@@ -37,9 +36,8 @@ export const useUserInfo = (enabled: boolean) => {
   } = useQuery<UserInfoResponse>({
     queryKey: [queryKeys.userInfo],
     queryFn: () => getUserInfo(atk),
-    staleTime: 1 * MINUTE,
-    cacheTime: 5 * MINUTE,
     enabled,
+    useErrorBoundary: false,
   });
 
   return { response, isSuccess, isError };

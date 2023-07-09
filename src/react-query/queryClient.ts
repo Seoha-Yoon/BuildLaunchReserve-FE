@@ -1,7 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import { LOGIN_PAGE } from "./constants";
 import {
   LoginError,
   LoginErrorCode,
@@ -27,44 +26,16 @@ function queryErrorHandler(error: unknown) {
       showErrorModal("서버가 응답하지 않습니다.");
     }
   } else if (isLoginError(error)) {
-    if (
-      (error as LoginError).errorCode === LoginErrorCode.NO_CLIENT_DEVICE_ID
-    ) {
-      showErrorModal("로그인이 필요한 기능입니다.");
-    } else if (
-      (error as LoginError).errorCode === LoginErrorCode.REISSUE_ERROR
-    ) {
-      showErrorModal(
-        `로그인 도중 에러가 발생했습니다. 다시 로그인 해주세요.${
-          (error as LoginError).message
-        }`
-      );
+    // 로그인 관련 에러 처리는 AuthRequiredApp 컴포넌트로 이동
+    if ((error as LoginError).errorCode !== LoginErrorCode.LOGIN_CHECK) {
+      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
     }
-    localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-    window.location.href =
-      (process.env.REACT_APP_FE_URL as string) + LOGIN_PAGE;
   } else {
     showErrorModal(
       error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."
     );
   }
 }
-
-// function shouldRetry(failureCount: number, error: unknown): boolean {
-//   if (isAxiosError(error)) {
-//     // network error 와 internal server error 시에만 retry 함
-//     // 아래 에러들이 해당 상황들을 catch
-//     // 필요하면 다른 에러들도 가져올것
-//     if (
-//       error.code === AxiosError.ERR_NETWORK ||
-//       error.code === AxiosError.ECONNABORTED ||
-//       error.code === AxiosError.ERR_CANCELED
-//     ) {
-//       return failureCount < 3;
-//     }
-//   }
-//   return false;
-// }
 
 export function generateQueryClient(): QueryClient {
   return new QueryClient({
@@ -73,9 +44,9 @@ export function generateQueryClient(): QueryClient {
       queries: {
         onError: queryErrorHandler, // R시 에러처리 (useQuery)
         staleTime: 0,
-        cacheTime: 900000,
+        cacheTime: 0,
         retry: 0,
-        useErrorBoundary: true,
+        // useErrorBoundary: true,
       },
       mutations: {
         onError: queryErrorHandler, // CUD시 에러처리 (useMutation)
