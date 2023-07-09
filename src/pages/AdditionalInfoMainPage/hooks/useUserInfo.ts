@@ -9,6 +9,7 @@ interface UserInfoResponse {
   profileImgUrl: string;
   center: string;
   team: string;
+  first: boolean;
 }
 
 const getUserInfo = async (atk: string | null): Promise<UserInfoResponse> => {
