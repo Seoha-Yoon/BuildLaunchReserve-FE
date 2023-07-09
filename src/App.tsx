@@ -33,7 +33,10 @@ const App = () => (
         oidcLoginHandlerPath="/auth/slack"
         oidcLoginHandlerComponent={<SlackLoginHandlerPage />}
       >
-        <ErrorBoundary fallback={<ErrorPage type="error" />}>
+        <ErrorBoundary
+          fallback={<ErrorPage type="error" />}
+          onError={(error: Error) => console.log(error)}
+        >
           <Routes>
             <Route element={<HashModal />}>
               <Route element={<AlwaysHeaderRequiredTemplate />}>
