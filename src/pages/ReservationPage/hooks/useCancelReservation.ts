@@ -6,19 +6,16 @@ import {
 import { ReserveFormType } from "../../../model/ReservationType";
 import Api from "../../../services/ApiService";
 import { ReserveMutationProps } from "./useReserveThing";
-import { useAuthStore } from "../../../zustand";
 import { queryKeys } from "../../../react-query";
 
 async function cancelReservation(
   thingId: number | undefined,
-  reserveForm: ReserveFormType,
-  atk: string | null
+  reserveForm: ReserveFormType
 ): Promise<ReserveFormType | null> {
   if (thingId) {
     const { data } = await Api.delete<ReserveFormType>(
       `/reserve/${thingId}/cancel`,
-      reserveForm,
-      atk
+      reserveForm
     );
     return data;
   }
@@ -31,11 +28,10 @@ export function useCancelReservation(): UseMutateFunction<
   ReserveMutationProps,
   unknown
 > {
-  const { atk } = useAuthStore();
   const queryClient = useQueryClient();
   const { mutate } = useMutation(
     ({ thingId, reserveForm }: ReserveMutationProps) =>
-      cancelReservation(thingId, reserveForm, atk),
+      cancelReservation(thingId, reserveForm),
     {
       onSuccess: () => {
         queryClient.invalidateQueries([queryKeys.myPage]);

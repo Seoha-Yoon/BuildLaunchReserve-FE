@@ -5,20 +5,15 @@ import { ReservationStatus } from "../../../model/ReservationType";
 import Api from "../../../services/ApiService";
 import { getDateDetail } from "./dateDetail";
 import { queryKeys } from "../../../react-query";
-import { useAuthStore } from "../../../zustand";
 
 async function getReservationStatus(
   thingId: number,
   year: string,
   month: string,
-  day: string,
-  atk: string | null
+  day: string
 ): Promise<ReservationStatus> {
   const { data } = await Api.get<ReservationStatus>(
-    `/reserve/${thingId}?year=${year}&month=${month}&day=${day}`,
-    {},
-    {},
-    atk
+    `/reserve/${thingId}?year=${year}&month=${month}&day=${day}`
   );
   return data;
 }
@@ -27,7 +22,6 @@ export function useReservationStatus(thingId: number): {
   reservations: ReservationStatus | undefined;
   updateDate: (newDate: dayjs.Dayjs) => void;
 } {
-  const atk = useAuthStore((state) => state.atk);
   const currentDate = getDateDetail(dayjs());
 
   const [date, setDate] = useState(currentDate);
@@ -40,7 +34,7 @@ export function useReservationStatus(thingId: number): {
 
   const { data: reservations = fallback } = useQuery<ReservationStatus>(
     [queryKeys.reservation, date.year, date.month, date.day],
-    () => getReservationStatus(thingId, date.year, date.month, date.day, atk)
+    () => getReservationStatus(thingId, date.year, date.month, date.day)
   );
 
   return { reservations, updateDate };

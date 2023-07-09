@@ -34,15 +34,11 @@ class Api {
   public static get = async <TResponse>(
     url: string,
     params?: object,
-    headers?: object,
-    atk?: string | null
+    headers?: object
   ): Promise<CommonResponse<TResponse>> => {
     const response = await axiosInstance.get<CommonResponse<TResponse>>(url, {
       params,
-      headers: {
-        ...headers,
-        Authorization: `Bearer ${atk}`,
-      },
+      headers,
     });
 
     // return handleResponse(response);
@@ -51,38 +47,26 @@ class Api {
 
   public static post = async <T, TReqBody>(
     url: string,
-    data: TReqBody,
-    atk?: string | null
+    data: TReqBody
   ): Promise<CommonResponse<T>> => {
-    const response = await axiosInstance.post<CommonResponse<T>>(url, data, {
-      headers: { Authorization: `Bearer ${atk}` },
-    });
-    // return handleResponse(response);
+    const response = await axiosInstance.post<CommonResponse<T>>(url, data, {});
     return response.data;
   };
 
   public static put = async <T>(
     url: string,
-    data: any,
-    atk?: string | null
+    data: any
   ): Promise<CommonResponse<T>> => {
-    const response = await axiosInstance.put<CommonResponse<T>>(url, data, {
-      headers: {
-        Authorization: `Bearer ${atk || ""}`,
-      },
-    });
-    // return handleResponse(response);
+    const response = await axiosInstance.put<CommonResponse<T>>(url, data, {});
     return response.data;
   };
 
   public static delete = async <T>(
     url: string,
-    data: any,
-    atk?: string | null
+    data: any
   ): Promise<CommonResponse<T>> => {
     const response = await axiosInstance.delete<CommonResponse<T>>(url, {
       data,
-      headers: { Authorization: `Bearer ${atk}` },
     });
     // return handleResponse(response);
     return response.data;
@@ -93,10 +77,14 @@ export default Api;
 
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
-    console.log(request.url);
-    console.log(useAuthStore.getState().atk);
+    console.log(
+      request.url,
+      useAuthStore.getState().atk ? "token exists" : "no token"
+    );
     const { atk } = useAuthStore.getState();
-    request.headers.Authorization = `Bearer ${atk}`;
+    if (atk) {
+      request.headers.Authorization = `Bearer ${atk}`;
+    }
     return request;
   }
 );

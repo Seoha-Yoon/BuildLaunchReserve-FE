@@ -4,31 +4,25 @@ import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
 import { UseLogoutRequestBody } from "./useLogout.type";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { useAuthStore } from "../../../zustand";
 import { LOGIN_PAGE } from "../../../react-query/constants";
 
-const logout = async (atk: string | null) => {
+const logout = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
   if (!clientDeviceId) {
     throw new Error("no refresh token or clientDeviceId found in localStorage");
   }
 
-  const response = await Api.post<null, UseLogoutRequestBody>(
-    "/auth/logout",
-    {
-      clientDeviceId,
-    },
-    atk
-  );
+  const response = await Api.post<null, UseLogoutRequestBody>("/auth/logout", {
+    clientDeviceId,
+  });
 
   return response;
 };
 
 export const useLogout = () => {
-  const { atk } = useAuthStore();
   const { isError, isSuccess, refetch } = useQuery({
-    queryKey: [queryKeys.logout, atk],
-    queryFn: () => logout(atk),
+    queryKey: [queryKeys.logout],
+    queryFn: () => logout(),
     enabled: false,
   });
 

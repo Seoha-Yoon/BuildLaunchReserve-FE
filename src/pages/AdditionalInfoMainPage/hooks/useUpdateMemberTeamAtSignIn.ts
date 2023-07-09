@@ -4,27 +4,21 @@ import { useNavigate } from "react-router-dom";
 import Api from "../../../services/ApiService";
 import { UpdateMemberTeamAtSignInReqType } from "./useUpdateMemberTeamAtSignIn.type";
 import { queryKeys } from "../../../react-query/queryKeys";
-import { useAuthStore, useModalStore } from "../../../zustand";
+import { useModalStore } from "../../../zustand";
 
 const updateMemberTeamAtSignIn = async ({
   name,
-  atk,
 }: UpdateMemberTeamAtSignInReqType) => {
-  const response = await Api.put<null>(
-    "/auth/enroll/team",
-    {
-      name,
-    },
-    atk
-  );
+  const response = await Api.put<null>("/auth/enroll/team", {
+    name,
+  });
 
   return response;
 };
 
 export const useUpdateMemberTeamAtSignIn = ({
   name,
-}: Omit<UpdateMemberTeamAtSignInReqType, "atk">) => {
-  const atk = useAuthStore((state) => state.atk);
+}: UpdateMemberTeamAtSignInReqType) => {
   const { setHeaderTitle, setModalType } = useModalStore();
   const navigate = useNavigate();
   const {
@@ -35,7 +29,7 @@ export const useUpdateMemberTeamAtSignIn = ({
     refetch,
   } = useQuery(
     [queryKeys.updateMemberTeam, name],
-    () => updateMemberTeamAtSignIn({ name, atk }),
+    () => updateMemberTeamAtSignIn({ name }),
     { enabled: false }
   );
 
