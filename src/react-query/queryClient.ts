@@ -5,7 +5,7 @@ import {
   LoginError,
   LoginErrorCode,
   isLoginError,
-} from "../services/LoginError";
+} from "../services/services.types";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 
 function showErrorModal(errorMessage: string): void {

@@ -6,24 +6,16 @@ import axios, {
   InternalAxiosRequestConfig,
 } from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
-import { LoginErrorCode, LoginError, isLoginError } from "./LoginError";
+import {
+  LoginErrorCode,
+  LoginError,
+  isLoginError,
+  CommonResponse,
+  ReissueAtkRequestType,
+  ReissueAtkResponseType,
+} from "./services.types";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 import { useAuthStore } from "../zustand";
-
-interface CommonResponse<T> {
-  successOrNot: boolean;
-  data: T;
-  statusCode: string;
-  message: string;
-}
-
-interface ReissueAtkResponseType {
-  accessToken: string;
-}
-
-interface ReissueAtkRequestType {
-  clientDeviceId: string | null;
-}
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
