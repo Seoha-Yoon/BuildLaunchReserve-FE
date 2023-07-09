@@ -12,7 +12,9 @@ export const AuthRequiredApp = ({
 }: PropsWithChildren<AuthRequiredAppProps>): JSX.Element => {
   const location = useLocation();
   const { isLoggedIn, setIsLoggedIn } = useAuthStore();
-  const { isError, isSuccess, response } = useLoginCheck();
+  const { isError, isSuccess, response } = useLoginCheck(
+    location.pathname !== oidcLoginHandlerPath
+  );
 
   useEffect(() => {
     if (isSuccess) {

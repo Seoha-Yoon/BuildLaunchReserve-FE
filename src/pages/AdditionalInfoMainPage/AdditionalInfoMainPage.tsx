@@ -28,7 +28,7 @@ export const AdditionalInfoMainPage = () => {
 
   useEffect(() => {
     if (!userInfoResponse?.first) {
-      navigate(-1);
+      navigate("/");
     }
   }, [userInfoResponse?.first]);
 

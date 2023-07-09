@@ -9,16 +9,14 @@ const getLoginStatus = async (atk: string | null) => {
   const response = await Api.get<UseMyPageResponseType>(
     // 로그인 상태를 체크하기 위해 인증이 필요한 임의의 api 호출
     // axios interceptor에서 ?logiCheck=true 쿼리스트링으로 구분
-    "/organization/teams?loginCheck=true",
-    {
-      center: "buildcenter",
-    },
+    "/member/info?loginCheck=true",
+    {},
     {},
     atk
   );
   return response;
 };
-export const useLoginCheck = () => {
+export const useLoginCheck = (enabled: boolean) => {
   const atk = useAuthStore((state) => state.atk);
 
   const {
@@ -30,6 +28,7 @@ export const useLoginCheck = () => {
     queryKey: [queryKeys.myPage, atk],
     queryFn: () => getLoginStatus(atk),
     useErrorBoundary: false,
+    enabled,
   });
 
   return { response, isError, error, isSuccess };
