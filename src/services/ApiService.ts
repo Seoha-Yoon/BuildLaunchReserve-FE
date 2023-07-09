@@ -3,6 +3,7 @@ import axios, {
   AxiosError,
   AxiosRequestConfig,
   AxiosResponse,
+  InternalAxiosRequestConfig,
 } from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
 import { LoginErrorCode, LoginError, isLoginError } from "./LoginError";
@@ -90,6 +91,15 @@ class Api {
 
 export default Api;
 
+axiosInstance.interceptors.request.use(
+  (request: InternalAxiosRequestConfig) => {
+    console.log(request.url);
+    console.log(useAuthStore.getState().atk);
+    const { atk } = useAuthStore.getState();
+    request.headers.Authorization = `Bearer ${atk}`;
+    return request;
+  }
+);
 // axios interceptor
 axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => {
@@ -193,7 +203,7 @@ axiosInstance.interceptors.response.use(
 
         // login check인 경우에는 silent login 처럼 요청을 다시 보낼 필요가 없으므로
         // 그냥 에러를 던지지 않고 끝낸다.
-        if (error.config?.url?.includes("loginCheck=true")) {
+        if (error.config?.url?.includes("/auth/session")) {
           return reissueResponse;
         }
 
