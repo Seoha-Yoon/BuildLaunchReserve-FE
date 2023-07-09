@@ -25,7 +25,7 @@ export const useTeams = () => {
   } = useQuery({
     queryKey: [queryKeys.teams],
     queryFn: () => getTeams(atk),
-    useErrorBoundary: false,
+    // useErrorBoundary: false,
   });
 
   return { response, isSuccess, isError };

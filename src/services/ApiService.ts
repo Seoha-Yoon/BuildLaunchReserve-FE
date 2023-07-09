@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
-import { LoginErrorCode, LoginError } from "./LoginError";
+import { LoginErrorCode, LoginError, isLoginError } from "./LoginError";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 import { useAuthStore } from "../zustand";
 
@@ -17,7 +17,7 @@ interface ReissueAtkResponseType {
 }
 
 interface ReissueAtkRequestType {
-  clientDeviceId: string;
+  clientDeviceId: string | null;
 }
 
 const axiosInstance = axios.create({
@@ -113,6 +113,7 @@ axiosInstance.interceptors.response.use(
       throw error;
     }
 
+    console.log(error);
     // reissue 도중에 에러가 발생했는데 여기서 걸러주지 않으면 다음 if문에서 처리함
     // 그렇게 되면 또 reissue 요청을 보내므로 무한루프에 빠짐
     if (error.config?.url === "/auth/reissue") {
@@ -121,6 +122,13 @@ axiosInstance.interceptors.response.use(
         LoginErrorCode.REISSUE_ERROR
       );
     }
+
+    // if (
+    //   isLoginError(error) &&
+    //   (error as LoginError).errorCode === LoginErrorCode.LOGIN_CHECK
+    // ) {
+
+    // }
 
     // SLACK 로그인 과정 중에 발생한 에러
     // 이 경우 모달을 띄우고 아예 로그인 페이지로 가도록 해야함.
@@ -147,12 +155,12 @@ axiosInstance.interceptors.response.use(
     ) {
       // RTK 를 이용한 로그인 시도
       const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
-      if (clientDeviceId === null) {
-        throw new LoginError(
-          "reissueRTK error: no clientDeviceId found in localStorage",
-          LoginErrorCode.NO_CLIENT_DEVICE_ID
-        );
-      }
+      // if (clientDeviceId === null) {
+      //   throw new LoginError(
+      //     "reissueRTK error: no clientDeviceId found in localStorage",
+      //     LoginErrorCode.NO_CLIENT_DEVICE_ID
+      //   );
+      // }
       try {
         const reissueResponse = await Api.post<
           ReissueAtkResponseType,
@@ -183,6 +191,12 @@ axiosInstance.interceptors.response.use(
           return recallResponse;
         }
       } catch (err) {
+        if (
+          isLoginError(err) &&
+          (err as LoginError).errorCode === LoginErrorCode.LOGIN_CHECK
+        ) {
+          throw err;
+        }
         throw new LoginError(
           "error while reissuing rtk",
           LoginErrorCode.REISSUE_ERROR
