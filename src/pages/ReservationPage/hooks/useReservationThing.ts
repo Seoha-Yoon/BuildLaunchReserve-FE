@@ -17,7 +17,6 @@ export function useReservationMenu(thingId: number): MenuType | undefined {
       getReservationMenu(
         selectedThing?.thingId ? selectedThing.thingId : thingId
       )
-    // { useErrorBoundary: false }
   );
   return data;
 }

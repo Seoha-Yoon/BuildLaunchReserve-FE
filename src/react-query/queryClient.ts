@@ -1,11 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import {
-  LoginError,
-  LoginErrorCode,
-  isLoginError,
-} from "../services/services.types";
+import { LoginError, LoginErrorCode, isLoginError } from "../services";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 
 function showErrorModal(errorMessage: string): void {

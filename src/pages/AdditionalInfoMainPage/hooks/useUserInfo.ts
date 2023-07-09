@@ -26,7 +26,6 @@ export const useUserInfo = (enabled: boolean) => {
     queryKey: [queryKeys.userInfo],
     queryFn: () => getUserInfo(),
     enabled,
-    // useErrorBoundary: false,
   });
 
   return { response, isSuccess, isError };
