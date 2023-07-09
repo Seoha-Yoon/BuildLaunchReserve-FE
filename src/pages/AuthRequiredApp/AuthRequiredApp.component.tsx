@@ -33,11 +33,11 @@ export const AuthRequiredApp = ({
   }
 
   if (!isLoggedIn) {
-    window.history.pushState(
-      null,
-      "Login",
-      `${process.env.REACT_APP_FE_URL}/login`
-    );
+    // window.history.pushState(
+    //   null,
+    //   "Login",
+    //   `${process.env.REACT_APP_FE_URL}/login`
+    // );
     return loginPageComponent;
   }
 
