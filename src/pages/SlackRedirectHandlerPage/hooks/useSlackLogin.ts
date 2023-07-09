@@ -35,7 +35,7 @@ export const useSlackLogin = (authCode: string | null) => {
           CLIENT_DEVICE_ID_KEY,
           response?.data.clientDeviceId
         );
-        setIsLoggedIn(true); // NOTE 유일하게 로그인 상태값을 바꿀 수 있는 곳으로 해야할듯
+        setIsLoggedIn(true); // NOTE AuthRequiredApp 컴포 제외 유일하게 로그인 상태값을 바꿀 수 있는 곳으로 해야할듯
         if (response?.data.isFirst) {
           navigate("/signup");
         } else {

@@ -169,27 +169,23 @@ axiosInstance.interceptors.response.use(
         // zustand를 훅없이 사용
         useAuthStore.setState({
           atk: reissueResponse.data.accessToken,
-          isLoggedIn: true,
         });
 
         // login check인 경우에는 silent login 처럼 요청을 다시 보낼 필요가 없으므로
-        // 아래와 같은 에러를 던저 react query의 global error handler에서
-        // login check 상황이었다는것을 구분 할 수 있게 해준다.
+        // 그냥 에러를 던지지 않고 끝낸다.
         if (error.config?.url?.includes("loginCheck=true")) {
-          throw new LoginError("login check", LoginErrorCode.LOGIN_CHECK);
-        } else {
-          // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
-          const resendConfig = { ...error.config };
-          (resendConfig as AxiosRequestConfig).headers = {
-            ...resendConfig.headers,
-            Authorization: `Bearer ${reissueResponse.data.accessToken}`,
-          };
-
-          const recallResponse = await axios(
-            resendConfig as AxiosRequestConfig
-          );
-          return recallResponse;
+          return reissueResponse;
         }
+
+        // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
+        const resendConfig = { ...error.config };
+        (resendConfig as AxiosRequestConfig).headers = {
+          ...resendConfig.headers,
+          Authorization: `Bearer ${reissueResponse.data.accessToken}`,
+        };
+
+        const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        return recallResponse;
       } catch (err) {
         if (
           isLoginError(err) &&
