@@ -3,6 +3,7 @@ export enum LoginErrorCode {
   REISSUE_ERROR = "REISSUE_ERROR",
   LOGIN_CHECK = "LOGIN_CHECK",
   SLACK_LOGIN_ERROR = "SLACK_LOGIN_ERROR",
+  INVALID_ACCESS_TOKEN = "INVALID_ACCESS_TOKEN",
 }
 export class LoginError extends Error {
   errorCode: LoginErrorCode;

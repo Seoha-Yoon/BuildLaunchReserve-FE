@@ -16,6 +16,7 @@ export const AuthRequiredApp = ({
 
   useEffect(() => {
     if (isSuccess) {
+      console.log(response);
       setIsLoggedIn(true);
     }
   }, [response, isSuccess]);
@@ -32,6 +33,11 @@ export const AuthRequiredApp = ({
   }
 
   if (!isLoggedIn) {
+    window.history.pushState(
+      null,
+      "Login",
+      `${process.env.REACT_APP_FE_URL}/login`
+    );
     return loginPageComponent;
   }
 

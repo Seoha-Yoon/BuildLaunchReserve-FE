@@ -113,7 +113,6 @@ axiosInstance.interceptors.response.use(
       throw error;
     }
 
-    console.log(error);
     // reissue 도중에 에러가 발생했는데 여기서 걸러주지 않으면 다음 if문에서 처리함
     // 그렇게 되면 또 reissue 요청을 보내므로 무한루프에 빠짐
     if (error.config?.url === "/auth/reissue") {
@@ -122,13 +121,6 @@ axiosInstance.interceptors.response.use(
         LoginErrorCode.REISSUE_ERROR
       );
     }
-
-    // if (
-    //   isLoginError(error) &&
-    //   (error as LoginError).errorCode === LoginErrorCode.LOGIN_CHECK
-    // ) {
-
-    // }
 
     // SLACK 로그인 과정 중에 발생한 에러
     // 이 경우 모달을 띄우고 아예 로그인 페이지로 가도록 해야함.
@@ -144,6 +136,36 @@ axiosInstance.interceptors.response.use(
       );
     }
 
+    // atk가 존재하면 일단 요청을 다시 보내본다.
+    // 특정 페이지 로딩시 해당 페이지에서 보내는 API 요청이 여러개일 경우
+    // 하나의 요청에서 axios interceptor의 reissue로직을 타고 ATK를 재발급 받아
+    // 리액트 전역 상태에 atk를 세팅해도, 다른 요청들에는 반영이 안돼 똑같이 
+    // reissue 로직을 진행하는 문제가 생김
+    // 따라서 일단 atk가 존재하는지 확인하고 존재한다면 이를 사용해서 요청을 보내본다.
+    //
+    // 특히 새로고침시, RTK가 살아있다면 useLoginCheck에 의해 정상적으로
+    // atk가 발급될것이고, 이제 이 if 문을 실행하게 되어 정상적으로 로그인 처리가 된다.
+    const { atk } = useAuthStore.getState();
+    if (atk) {
+      try {
+        const resendConfig = { ...error.config };
+        (resendConfig as AxiosRequestConfig).headers = {
+          ...resendConfig.headers,
+          Authorization: `Bearer ${atk}`,
+        };
+
+        const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        return recallResponse;
+      } catch (error) {
+        // 만료된 atk이므로 전역상태에서 삭제한다.
+        useAuthStore.setState({ atk: undefined });
+        throw new LoginError(
+          "invalid access token",
+          LoginErrorCode.INVALID_ACCESS_TOKEN
+        );
+      }
+    }
+
     // silent login이 필요한 경우
     if (
       (error.response?.data as CommonResponse<any>).statusCode ===
@@ -155,12 +177,6 @@ axiosInstance.interceptors.response.use(
     ) {
       // RTK 를 이용한 로그인 시도
       const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
-      // if (clientDeviceId === null) {
-      //   throw new LoginError(
-      //     "reissueRTK error: no clientDeviceId found in localStorage",
-      //     LoginErrorCode.NO_CLIENT_DEVICE_ID
-      //   );
-      // }
       try {
         const reissueResponse = await Api.post<
           ReissueAtkResponseType,

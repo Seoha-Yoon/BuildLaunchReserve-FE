@@ -27,7 +27,7 @@ export const useLoginCheck = () => {
   } = useQuery({
     queryKey: [queryKeys.myPage, atk],
     queryFn: () => getLoginStatus(atk),
-    // useErrorBoundary: false,
+    useErrorBoundary: false,
   });
 
   return { response, isError, error, isSuccess };

@@ -4,9 +4,9 @@ import { ErrorBoundary } from "react-error-boundary";
 import customTheme from "./theme";
 import {
   ReservationCompleteMain,
-  // alwaysheaderrequiredtemplate,
-  // conditionalheaderrequiredtemplate,
   HashModal,
+  ConditionalHeaderRequiredTemplate,
+  AlwaysHeaderRequiredTemplate,
 } from "./components";
 import {
   MainPage,
@@ -25,9 +25,9 @@ const App = () => (
       <AuthRequiredApp
         loginPageComponent={
           <Routes>
-            {/* <Route element={<ConditionalHeaderRequiredTemplate />}> */}
+            <Route element={<ConditionalHeaderRequiredTemplate />}>
               <Route path="/*" element={<SlackLoginPage />} />
-            {/* </Route> */}
+            </Route>
           </Routes>
         }
         oidcLoginHandlerPath="/auth/slack"
@@ -39,17 +39,17 @@ const App = () => (
         >
           <Routes>
             <Route element={<HashModal />}>
-              {/* <Route element={<AlwaysHeaderRequiredTemplate />}> */}
-              <Route path="/" element={<MainPage />} />
-              {/* <Route path="/auth/slack" element={<SlackLoginHandlerPage />} /> */}
-              <Route path="/signup" element={<AdditionalInfoMainPage />} />
-              <Route path="/mypage" element={<MyPage />} />
-              <Route path="/reservation" element={<ReservationPage />} />
-              <Route
-                path="/reservation/complete"
-                element={<ReservationCompleteMain />}
-              />
-              {/* </Route> */}
+              <Route element={<AlwaysHeaderRequiredTemplate />}>
+                <Route path="/" element={<MainPage />} />
+                {/* <Route path="/auth/slack" element={<SlackLoginHandlerPage />} /> */}
+                <Route path="/signup" element={<AdditionalInfoMainPage />} />
+                <Route path="/mypage" element={<MyPage />} />
+                <Route path="/reservation" element={<ReservationPage />} />
+                <Route
+                  path="/reservation/complete"
+                  element={<ReservationCompleteMain />}
+                />
+              </Route>
               <Route path="/*" element={<ErrorPage type="notFound" />} />
             </Route>
           </Routes>
