@@ -18,7 +18,6 @@ export const AuthRequiredApp = ({
 
   useEffect(() => {
     if (isSuccess) {
-      console.log(response);
       setIsLoggedIn(true);
     }
   }, [response, isSuccess]);
