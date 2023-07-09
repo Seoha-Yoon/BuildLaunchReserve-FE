@@ -1,5 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
+import axios, {
+  AxiosError,
+  AxiosRequestConfig,
+  AxiosResponse,
+} from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
 import { LoginErrorCode, LoginError, isLoginError } from "./LoginError";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
@@ -139,7 +143,7 @@ axiosInstance.interceptors.response.use(
     // atk가 존재하면 일단 요청을 다시 보내본다.
     // 특정 페이지 로딩시 해당 페이지에서 보내는 API 요청이 여러개일 경우
     // 하나의 요청에서 axios interceptor의 reissue로직을 타고 ATK를 재발급 받아
-    // 리액트 전역 상태에 atk를 세팅해도, 다른 요청들에는 반영이 안돼 똑같이 
+    // 리액트 전역 상태에 atk를 세팅해도, 다른 요청들에는 반영이 안돼 똑같이
     // reissue 로직을 진행하는 문제가 생김
     // 따라서 일단 atk가 존재하는지 확인하고 존재한다면 이를 사용해서 요청을 보내본다.
     //
