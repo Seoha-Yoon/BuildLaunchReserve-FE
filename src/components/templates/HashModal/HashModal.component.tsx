@@ -60,7 +60,11 @@ export const HashModal = () => {
   };
 
   const handleModalClose = () => {
-    navigate(-1);
+    if (window.history.state) {
+      navigate(-1);
+    } else {
+      navigate("/");
+    }
   };
   return (
     <div>
@@ -75,7 +79,7 @@ export const HashModal = () => {
           <ConfirmModal
             headerTitle={headerTitle}
             mainContent={mainContent}
-            handleModalClose={() => navigate(-1)}
+            handleModalClose={handleModalClose}
             handleModalConfirm={handleModalConfirm}
           />
         ) : null,

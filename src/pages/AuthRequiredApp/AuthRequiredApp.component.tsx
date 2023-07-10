@@ -16,7 +16,7 @@ export const AuthRequiredApp = ({
     location.pathname !== oidcLoginHandlerPath
   );
 
-  console.log("test");
+  console.log("history", window.history.state);
 
   useEffect(() => {
     if (isSuccess) {

@@ -31,7 +31,7 @@ export const ErrorPage: FC<ErrorPageType> = ({ type }) => {
               marginTop: "20px",
             }}
           >
-            <ChipButton label="돌아가기" onClick={() => navigate(-1)} />
+            <ChipButton label="돌아가기" onClick={() => navigate("/")} />
           </div>
         </Box>
       ) : (
