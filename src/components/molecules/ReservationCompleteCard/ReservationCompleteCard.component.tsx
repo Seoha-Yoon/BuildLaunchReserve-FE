@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-unsafe-member-access */
 import { styled, Table, TableCell, TableRow } from "@mui/material";
 import { FC } from "react";
 import { ReservationCompleteCardType } from "./ReservationCompleteCard.type";

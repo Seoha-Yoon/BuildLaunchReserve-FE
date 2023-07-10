@@ -60,11 +60,11 @@ export const HashModal = () => {
   };
 
   const handleModalClose = () => {
-    if (window.history.state) {
-      navigate(-1);
-    } else {
+    // if (window.history.state) {
+    //   navigate(-1);
+    // } else {
       navigate("/");
-    }
+    // }
   };
   return (
     <div>
