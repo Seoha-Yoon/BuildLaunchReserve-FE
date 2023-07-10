@@ -60,11 +60,7 @@ export const HashModal = () => {
   };
 
   const handleModalClose = () => {
-    if (modalType === "loginFail") {
-      navigate("/login");
-    } else {
-      navigate(-1);
-    }
+    navigate(-1);
   };
   return (
     <div>

@@ -27,7 +27,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const setLoginRequireModal = () => {
     setHeaderTitle("로그인이 필요한 기능입니다.");
     setMainContent(["로그인 해주시길 바랍니다."]);
-    setModalType("loginFail");
+    setModalType("cancel");
 
     window.location.assign("#error");
   };

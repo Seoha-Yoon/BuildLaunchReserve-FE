@@ -25,8 +25,10 @@ const App = () => (
       <AuthRequiredApp
         loginPageComponent={
           <Routes>
-            <Route element={<ConditionalHeaderRequiredTemplate />}>
-              <Route path="/*" element={<SlackLoginPage />} />
+            <Route element={<HashModal />}>
+              <Route element={<ConditionalHeaderRequiredTemplate />}>
+                <Route path="/*" element={<SlackLoginPage />} />
+              </Route>
             </Route>
           </Routes>
         }

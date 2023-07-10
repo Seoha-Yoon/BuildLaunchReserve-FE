@@ -37,7 +37,7 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "deploy": "react-scripts build && aws s3 sync ./build s3://app.build-launch-reserve.site --profile=BLReserve-FE-deploy-profile && aws cloudfront create-invalidation --distribution-id E2CYT58TYWR2JQ --paths /*"
+    "deploy": "react-scripts build && aws s3 sync ./build s3://app.build-launch-reserve.site --profile=BLReserve-FE-deploy-profile" 
   },
   "eslintConfig": {
     "extends": [

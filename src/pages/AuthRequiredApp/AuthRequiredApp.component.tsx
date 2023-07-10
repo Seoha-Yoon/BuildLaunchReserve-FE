@@ -16,6 +16,8 @@ export const AuthRequiredApp = ({
     location.pathname !== oidcLoginHandlerPath
   );
 
+  console.log("test");
+
   useEffect(() => {
     if (isSuccess) {
       setIsLoggedIn(true);
