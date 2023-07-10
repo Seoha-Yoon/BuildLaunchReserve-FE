@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 import { AdditionalInfoMain } from "../../components";
 import { useUserInfo, useTeams, useUpdateMemberTeamAtSignIn } from "./hooks";
 import { useModalStore } from "../../zustand";
@@ -12,6 +13,7 @@ export const AdditionalInfoMainPage = () => {
     name: selectedTeam,
   });
   const { setHeaderTitle, setModalType } = useModalStore();
+  const navigate = useNavigate();
 
   const completeRegister = () => {
     if (selectedTeam === "") {
@@ -24,11 +26,17 @@ export const AdditionalInfoMainPage = () => {
     }
   };
 
+  useEffect(() => {
+    if (!userInfoResponse?.first) {
+      navigate("/");
+    }
+  }, [userInfoResponse?.first]);
+
   if (
     teamsIsSuccess &&
     teamsResponse?.data !== undefined &&
     userInfoIsSuccess &&
-    userInfoResponse
+    userInfoResponse?.first
   ) {
     return (
       <AdditionalInfoMain

@@ -104,7 +104,10 @@ export const WebHeaderGNB: FC<WebHeaderGNBType> = ({
             >
               {menuList &&
                 menuList.map((menuItem) => (
-                  <SubMenuTitle onClick={() => menuItemClickHandler(menuItem)}>
+                  <SubMenuTitle
+                    key={menuItem.thingId}
+                    onClick={() => menuItemClickHandler(menuItem)}
+                  >
                     {menuItem.name}
                   </SubMenuTitle>
                 ))}

@@ -3,6 +3,7 @@ export const queryKeys = {
   redirectSlack: "redirectSlack",
   login: "login",
   logout: "logout",
+  loginCheck: "loginCheck",
   reissueATK: "reissueATK",
   menu: "menu",
   userInfo: "userInfo",

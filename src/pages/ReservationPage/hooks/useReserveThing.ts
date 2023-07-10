@@ -2,19 +2,16 @@ import { useNavigate } from "react-router-dom";
 import { UseMutateFunction, useMutation } from "@tanstack/react-query";
 
 import Api from "../../../services/ApiService";
-import { useAuthStore } from "../../../zustand";
 import { ReserveFormType } from "../../../model/ReservationType";
 
 async function reserveThing(
   thingId: number | undefined,
-  reserveForm: ReserveFormType,
-  atk: string | null
+  reserveForm: ReserveFormType
 ): Promise<ReserveFormType | null> {
   if (thingId) {
     const { data } = await Api.post<null, ReserveFormType>(
       `/reserve/${thingId}`,
-      reserveForm,
-      atk
+      reserveForm
     );
     return data;
   }
@@ -32,11 +29,10 @@ export function useReserveThing(): UseMutateFunction<
   ReserveMutationProps,
   unknown
 > {
-  const { atk } = useAuthStore();
   const navigate = useNavigate();
   const { mutate } = useMutation(
     ({ thingId, reserveForm }: ReserveMutationProps) =>
-      reserveThing(thingId, reserveForm, atk),
+      reserveThing(thingId, reserveForm),
     {
       onSuccess: (data: ReserveFormType | null) => {
         navigate(

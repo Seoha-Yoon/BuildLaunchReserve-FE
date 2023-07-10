@@ -1,6 +1,8 @@
 import { Typography, styled, Grid, Box } from "@mui/material";
 import { FC } from "react";
+import { useNavigate } from "react-router-dom";
 import { ErrorPageType } from "./ErrorPage.type";
+import { ChipButton } from "../../components";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -14,18 +16,30 @@ const NotFoundMessage = styled(Typography)({
   fontSize: "20px",
 });
 
-export const ErrorPage: FC<ErrorPageType> = ({ type }) => (
-  <NotFoundWrapper container direction="column">
-    {type === "notFound" ? (
-      <Box>
-        <NotFoundMessage>404</NotFoundMessage>
-        <NotFoundMessage>존재하지 않는 페이지 입니다.</NotFoundMessage>
-      </Box>
-    ) : (
-      <Box>
-        <NotFoundMessage>알 수 없는 에러가 발생했습니다.</NotFoundMessage>
-        <NotFoundMessage>잠시 후 다시 시도해주세요!</NotFoundMessage>
-      </Box>
-    )}
-  </NotFoundWrapper>
-);
+export const ErrorPage: FC<ErrorPageType> = ({ type }) => {
+  const navigate = useNavigate();
+  return (
+    <NotFoundWrapper container direction="column">
+      {type === "notFound" ? (
+        <Box>
+          <NotFoundMessage>404</NotFoundMessage>
+          <NotFoundMessage>존재하지 않는 페이지 입니다.</NotFoundMessage>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "20px",
+            }}
+          >
+            <ChipButton label="돌아가기" onClick={() => navigate(-1)} />
+          </div>
+        </Box>
+      ) : (
+        <Box>
+          <NotFoundMessage>알 수 없는 에러가 발생했습니다.</NotFoundMessage>
+          <NotFoundMessage>잠시 후 다시 시도해주세요!</NotFoundMessage>
+        </Box>
+      )}
+    </NotFoundWrapper>
+  );
+};

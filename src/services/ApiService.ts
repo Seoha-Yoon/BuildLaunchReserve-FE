@@ -1,24 +1,21 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import axios, { AxiosError, AxiosRequestConfig, AxiosResponse } from "axios";
+import axios, {
+  AxiosError,
+  AxiosRequestConfig,
+  AxiosResponse,
+  InternalAxiosRequestConfig,
+} from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
-import { LoginErrorCode, LoginError } from "./LoginError";
+import {
+  LoginErrorCode,
+  LoginError,
+  isLoginError,
+  CommonResponse,
+  ReissueAtkRequestType,
+  ReissueAtkResponseType,
+} from "./services.types";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 import { useAuthStore } from "../zustand";
-
-interface CommonResponse<T> {
-  successOrNot: boolean;
-  data: T;
-  statusCode: string;
-  message: string;
-}
-
-interface ReissueAtkResponseType {
-  accessToken: string;
-}
-
-interface ReissueAtkRequestType {
-  clientDeviceId: string;
-}
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
@@ -29,15 +26,11 @@ class Api {
   public static get = async <TResponse>(
     url: string,
     params?: object,
-    headers?: object,
-    atk?: string | null
+    headers?: object
   ): Promise<CommonResponse<TResponse>> => {
     const response = await axiosInstance.get<CommonResponse<TResponse>>(url, {
       params,
-      headers: {
-        ...headers,
-        Authorization: `Bearer ${atk}`,
-      },
+      headers,
     });
 
     // return handleResponse(response);
@@ -46,38 +39,26 @@ class Api {
 
   public static post = async <T, TReqBody>(
     url: string,
-    data: TReqBody,
-    atk?: string | null
+    data: TReqBody
   ): Promise<CommonResponse<T>> => {
-    const response = await axiosInstance.post<CommonResponse<T>>(url, data, {
-      headers: { Authorization: `Bearer ${atk}` },
-    });
-    // return handleResponse(response);
+    const response = await axiosInstance.post<CommonResponse<T>>(url, data, {});
     return response.data;
   };
 
   public static put = async <T>(
     url: string,
-    data: any,
-    atk?: string | null
+    data: any
   ): Promise<CommonResponse<T>> => {
-    const response = await axiosInstance.put<CommonResponse<T>>(url, data, {
-      headers: {
-        Authorization: `Bearer ${atk || ""}`,
-      },
-    });
-    // return handleResponse(response);
+    const response = await axiosInstance.put<CommonResponse<T>>(url, data, {});
     return response.data;
   };
 
   public static delete = async <T>(
     url: string,
-    data: any,
-    atk?: string | null
+    data: any
   ): Promise<CommonResponse<T>> => {
     const response = await axiosInstance.delete<CommonResponse<T>>(url, {
       data,
-      headers: { Authorization: `Bearer ${atk}` },
     });
     // return handleResponse(response);
     return response.data;
@@ -86,6 +67,19 @@ class Api {
 
 export default Api;
 
+axiosInstance.interceptors.request.use(
+  (request: InternalAxiosRequestConfig) => {
+    console.log(
+      request.url,
+      useAuthStore.getState().atk ? "token exists" : "no token"
+    );
+    const { atk } = useAuthStore.getState();
+    if (atk) {
+      request.headers.Authorization = `Bearer ${atk}`;
+    }
+    return request;
+  }
+);
 // axios interceptor
 axiosInstance.interceptors.response.use(
   (response: AxiosResponse) => {
@@ -136,6 +130,36 @@ axiosInstance.interceptors.response.use(
       );
     }
 
+    // atk가 존재하면 일단 요청을 다시 보내본다.
+    // 특정 페이지 로딩시 해당 페이지에서 보내는 API 요청이 여러개일 경우
+    // 하나의 요청에서 axios interceptor의 reissue로직을 타고 ATK를 재발급 받아
+    // 리액트 전역 상태에 atk를 세팅해도, 다른 요청들에는 반영이 안돼 똑같이
+    // reissue 로직을 진행하는 문제가 생김
+    // 따라서 일단 atk가 존재하는지 확인하고 존재한다면 이를 사용해서 요청을 보내본다.
+    //
+    // 특히 새로고침시, RTK가 살아있다면 useLoginCheck에 의해 정상적으로
+    // atk가 발급될것이고, 이제 이 if 문을 실행하게 되어 정상적으로 로그인 처리가 된다.
+    const { atk } = useAuthStore.getState();
+    if (atk) {
+      try {
+        const resendConfig = { ...error.config };
+        (resendConfig as AxiosRequestConfig).headers = {
+          ...resendConfig.headers,
+          Authorization: `Bearer ${atk}`,
+        };
+
+        const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        return recallResponse;
+      } catch (error) {
+        // 만료된 atk이므로 전역상태에서 삭제한다.
+        useAuthStore.setState({ atk: undefined });
+        throw new LoginError(
+          "invalid access token",
+          LoginErrorCode.INVALID_ACCESS_TOKEN
+        );
+      }
+    }
+
     // silent login이 필요한 경우
     if (
       (error.response?.data as CommonResponse<any>).statusCode ===
@@ -147,12 +171,6 @@ axiosInstance.interceptors.response.use(
     ) {
       // RTK 를 이용한 로그인 시도
       const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
-      if (clientDeviceId === null) {
-        throw new LoginError(
-          "reissueRTK error: no clientDeviceId found in localStorage",
-          LoginErrorCode.NO_CLIENT_DEVICE_ID
-        );
-      }
       try {
         const reissueResponse = await Api.post<
           ReissueAtkResponseType,
@@ -161,28 +179,30 @@ axiosInstance.interceptors.response.use(
         // zustand를 훅없이 사용
         useAuthStore.setState({
           atk: reissueResponse.data.accessToken,
-          isLoggedIn: true,
         });
 
         // login check인 경우에는 silent login 처럼 요청을 다시 보낼 필요가 없으므로
-        // 아래와 같은 에러를 던저 react query의 global error handler에서
-        // login check 상황이었다는것을 구분 할 수 있게 해준다.
-        if (error.config?.url?.includes("loginCheck=true")) {
-          throw new LoginError("login check", LoginErrorCode.LOGIN_CHECK);
-        } else {
-          // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
-          const resendConfig = { ...error.config };
-          (resendConfig as AxiosRequestConfig).headers = {
-            ...resendConfig.headers,
-            Authorization: `Bearer ${reissueResponse.data.accessToken}`,
-          };
-
-          const recallResponse = await axios(
-            resendConfig as AxiosRequestConfig
-          );
-          return recallResponse;
+        // 그냥 에러를 던지지 않고 끝낸다.
+        if (error.config?.url?.includes("/auth/session")) {
+          return reissueResponse;
         }
+
+        // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
+        const resendConfig = { ...error.config };
+        (resendConfig as AxiosRequestConfig).headers = {
+          ...resendConfig.headers,
+          Authorization: `Bearer ${reissueResponse.data.accessToken}`,
+        };
+
+        const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        return recallResponse;
       } catch (err) {
+        if (
+          isLoginError(err) &&
+          (err as LoginError).errorCode === LoginErrorCode.LOGIN_CHECK
+        ) {
+          throw err;
+        }
         throw new LoginError(
           "error while reissuing rtk",
           LoginErrorCode.REISSUE_ERROR

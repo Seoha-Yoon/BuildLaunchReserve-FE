@@ -1,11 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import {
-  LoginError,
-  LoginErrorCode,
-  isLoginError,
-} from "../services/LoginError";
+import { LoginError, LoginErrorCode, isLoginError } from "../services";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 
 function showErrorModal(errorMessage: string): void {
@@ -46,7 +42,7 @@ export function generateQueryClient(): QueryClient {
         staleTime: 0,
         cacheTime: 0,
         retry: 0,
-        // useErrorBoundary: true,
+        useErrorBoundary: true,
       },
       mutations: {
         onError: queryErrorHandler, // CUD시 에러처리 (useMutation)

@@ -4,9 +4,9 @@ import { ErrorBoundary } from "react-error-boundary";
 import customTheme from "./theme";
 import {
   ReservationCompleteMain,
-  AlwaysHeaderRequiredTemplate,
-  ConditionalHeaderRequiredTemplate,
   HashModal,
+  ConditionalHeaderRequiredTemplate,
+  AlwaysHeaderRequiredTemplate,
 } from "./components";
 import {
   MainPage,
@@ -25,8 +25,10 @@ const App = () => (
       <AuthRequiredApp
         loginPageComponent={
           <Routes>
-            <Route element={<ConditionalHeaderRequiredTemplate />}>
-              <Route path="/*" element={<SlackLoginPage />} />
+            <Route element={<HashModal />}>
+              <Route element={<ConditionalHeaderRequiredTemplate />}>
+                <Route path="/*" element={<SlackLoginPage />} />
+              </Route>
             </Route>
           </Routes>
         }

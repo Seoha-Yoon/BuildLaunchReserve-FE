@@ -14,7 +14,8 @@ export const MyPage = () => {
     userInfoIsSuccess &&
     myPageReservationInfoIsSuccess &&
     userInfoResponse?.nickName &&
-    userInfoResponse?.team
+    userInfoResponse?.team &&
+    myPageReservationInfoResponse?.data
   ) {
     return (
       <MyPageTemplate

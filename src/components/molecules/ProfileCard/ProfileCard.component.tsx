@@ -12,55 +12,55 @@ const FONT_S = "14px";
 const FONT_M = "16px";
 const FONT_L = "20px";
 
-const StyledAvatar = styled(Avatar)<StyledAvatarProps>(
-  ({ theme, inSidebar }) => ({
-    [theme.breakpoints.down("tablet")]: {
-      margin: theme.spacing(2, 2, 2, 2),
-    },
-    [theme.breakpoints.up("tablet")]: {
-      margin: inSidebar ? theme.spacing(2, 2, 2, 2) : theme.spacing(3, 3, 3, 3),
-    },
-  })
-);
+const StyledAvatar = styled(Avatar, {
+  shouldForwardProp: (prop) => prop !== "inSidebar",
+})<StyledAvatarProps>(({ theme, inSidebar }) => ({
+  [theme.breakpoints.down("tablet")]: {
+    margin: theme.spacing(2, 2, 2, 2),
+  },
+  [theme.breakpoints.up("tablet")]: {
+    margin: inSidebar ? theme.spacing(2, 2, 2, 2) : theme.spacing(3, 3, 3, 3),
+  },
+}));
 
-const ProfileInfoWrapper = styled(Grid)<ProfileInfoWrapperProps>(
-  ({ theme, inSidebar }) => ({
-    [theme.breakpoints.down("tablet")]: {
-      margin: theme.spacing(1, 2, 1, 1),
-    },
-    [theme.breakpoints.up("tablet")]: {
-      margin: inSidebar ? theme.spacing(1, 2, 1, 1) : theme.spacing(2, 3, 2, 2),
-    },
-  })
-);
+const ProfileInfoWrapper = styled(Grid, {
+  shouldForwardProp: (prop) => prop !== "inSidebar",
+})<ProfileInfoWrapperProps>(({ theme, inSidebar }) => ({
+  [theme.breakpoints.down("tablet")]: {
+    margin: theme.spacing(1, 2, 1, 1),
+  },
+  [theme.breakpoints.up("tablet")]: {
+    margin: inSidebar ? theme.spacing(1, 2, 1, 1) : theme.spacing(2, 3, 2, 2),
+  },
+}));
 
-const ProfilCardTextBox = styled(Box)<ProfilCardTextBoxProps>(
-  ({ theme, type, inSidebar }) => ({
-    [theme.breakpoints.down("tablet")]: {
-      marginTop: theme.spacing(0.5),
-      marginBottom: theme.spacing(0.5),
-      fontSize: inSidebar
-        ? type === "nickname"
-          ? FONT_M
-          : FONT_S
-        : type === "nickname"
+const ProfilCardTextBox = styled(Box, {
+  shouldForwardProp: (prop) => prop !== "inSidebar",
+})<ProfilCardTextBoxProps>(({ theme, type, inSidebar }) => ({
+  [theme.breakpoints.down("tablet")]: {
+    marginTop: theme.spacing(0.5),
+    marginBottom: theme.spacing(0.5),
+    fontSize: inSidebar
+      ? type === "nickname"
         ? FONT_M
-        : FONT_S,
-    },
-    [theme.breakpoints.up("tablet")]: {
-      marginTop: inSidebar ? theme.spacing(0.5) : theme.spacing(1),
-      marginBottom: inSidebar ? theme.spacing(0.5) : theme.spacing(1),
-      fontSize: inSidebar
-        ? type === "nickname"
-          ? FONT_M
-          : FONT_S
-        : type === "nickname"
-        ? FONT_L
-        : FONT_M,
-    },
-    wordBreak: "keep-all",
-  })
-);
+        : FONT_S
+      : type === "nickname"
+      ? FONT_M
+      : FONT_S,
+  },
+  [theme.breakpoints.up("tablet")]: {
+    marginTop: inSidebar ? theme.spacing(0.5) : theme.spacing(1),
+    marginBottom: inSidebar ? theme.spacing(0.5) : theme.spacing(1),
+    fontSize: inSidebar
+      ? type === "nickname"
+        ? FONT_M
+        : FONT_S
+      : type === "nickname"
+      ? FONT_L
+      : FONT_M,
+  },
+  wordBreak: "keep-all",
+}));
 
 export const ProfileCard: FC<ProfilCardProps> = ({
   inSidebar,

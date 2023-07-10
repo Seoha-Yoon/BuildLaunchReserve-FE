@@ -111,6 +111,7 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
                   setOpen(false);
                   menuItemClickHandler(menuItem);
                 }}
+                key={menuItem.thingId}
               >
                 <SubMenuTitle>{menuItem.name}</SubMenuTitle>
               </ListItemButton>

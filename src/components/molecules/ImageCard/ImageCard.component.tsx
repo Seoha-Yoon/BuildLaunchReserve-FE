@@ -68,7 +68,7 @@ export const ImageCard: FC<ImageCardProps> = ({ title, src, onClick }) => {
 
       <ImageCardTitleWrapper>
         {titleArr.map((t) => (
-          <StyledTypograpy>{t}</StyledTypograpy>
+          <StyledTypograpy key={t}>{t}</StyledTypograpy>
         ))}
       </ImageCardTitleWrapper>
     </ImageCardWrapper>
