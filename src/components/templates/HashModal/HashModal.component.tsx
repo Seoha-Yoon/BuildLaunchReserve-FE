@@ -61,9 +61,9 @@ export const HashModal = () => {
 
   const handleModalClose = () => {
     // if (window.history.state) {
-    //   navigate(-1);
+      navigate(-1);
     // } else {
-      navigate("/");
+    //   navigate("/");
     // }
   };
   return (
