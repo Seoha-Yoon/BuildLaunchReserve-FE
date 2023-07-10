@@ -20,7 +20,7 @@ import Format from "../../../services/FormatService";
 const ReservationContentWrapper = styled(List)(({ theme }) => ({
   position: "absolute",
   bottom: "0px",
-  height: "40%",
+  height: "30%",
   width: "100%",
   borderRadius: "50px",
   boxShadow: `0px -4px 4px ${theme.palette.grey[200]}`,
@@ -32,7 +32,7 @@ const ButtonWrapper = styled(Box)({
   justifyContent: "center",
   alignItems: "center",
   width: "100%",
-  marginTop: "50px",
+  marginTop: "10px",
 });
 
 export const MobileReservationContent: FC<ReservationContentProps> = ({

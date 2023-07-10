@@ -24,7 +24,7 @@ import { useReservationMenu } from "../../../pages/ReservationPage/hooks/useRese
 const ReservationWrapper = styled(Grid)(({ theme }) => ({
   justifyContent: "center",
   alignItems: "center",
-  minHeight: "calc(100vh - 290px)",
+  minHeight: "calc(100vh - 300px)",
   width: "100%",
 
   [theme.breakpoints.up("laptop")]: {
@@ -39,10 +39,11 @@ const DatePickerWrapper = styled(Box)(({ theme }) => ({
     flexDirection: "column",
   },
   [theme.breakpoints.down("laptop")]: {
-    overflowY: "scroll",
-    position: "absolute",
-    top: "70px",
-    height: "calc(100vh - 50%)",
+    marginTop: "60px",
+    // overflowY: "scroll",
+    // position: "absolute",
+    // top: "70px",
+    // height: "calc(100vh - 50%)",
   },
 }));
 
@@ -52,7 +53,11 @@ const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
   },
 
   "& .MuiTypography-caption": {
-    width: 50,
+    [theme.breakpoints.up("laptop")]: {
+      width: 50,
+      margin: 0,
+    },
+    width: 40,
     margin: 0,
   },
   "& .MuiTypography-root": {
@@ -60,8 +65,8 @@ const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
       fontSize: 18,
       margin: 2,
     },
-    fontSize: 16,
-    margin: 1,
+    fontSize: 14,
+    margin: 0.3,
   },
   "& .MuiPickersSlideTransition-root": {
     minHeight: 45 * 7,
@@ -74,10 +79,10 @@ const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
       fontSize: 18,
       margin: 2,
     },
-    width: 50,
-    height: 45,
-    fontSize: 16,
-    margin: 1,
+    width: 40,
+    height: 40,
+    fontSize: 14,
+    margin: 0.3,
   },
   "& .MuiPickersCalendarHeader-root": {
     paddingLeft: 12,
@@ -86,7 +91,7 @@ const CustomDatePicker = styled(StaticDatePicker<any>)(({ theme }) => ({
     [theme.breakpoints.up("laptop")]: {
       fontSize: 20,
     },
-    fontSize: 18,
+    fontSize: 16,
   },
 }));
 
@@ -162,7 +167,11 @@ export const ReservationMain: FC<ReservationMainProps> = ({
   }, []);
 
   return (
-    <ReservationWrapper container direction={mobileScreen ? "column" : "row"}>
+    <ReservationWrapper
+      container
+      direction={mobileScreen ? "column" : "row"}
+      columnGap={mobileScreen ? 2 : 0}
+    >
       <LocalizationProvider dateAdapter={AdapterDayjs} dateFormats={formats}>
         <DatePickerWrapper>
           {!mobileScreen && (
