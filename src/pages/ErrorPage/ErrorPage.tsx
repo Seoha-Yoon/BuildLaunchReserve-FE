@@ -45,7 +45,13 @@ export const ErrorPage: FC<ErrorPageType> = ({ type }) => {
               marginTop: "20px",
             }}
           >
-            <ChipButton label="이전페이지로" onClick={() => navigate("/")} />
+            <ChipButton
+              label="메인페이지로"
+              // eslint-disable-next-line no-return-assign
+              onClick={() =>
+                (window.location.href = process.env.REACT_API_FE_URL as string)
+              }
+            />
           </div>
         </Box>
       )}
