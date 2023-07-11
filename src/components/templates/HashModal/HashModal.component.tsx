@@ -63,7 +63,7 @@ export const HashModal = () => {
     // if (window.history.state) {
     //   navigate(-1);
     // } else {
-      navigate("/");
+    navigate(-1);
     // }
   };
   return (
