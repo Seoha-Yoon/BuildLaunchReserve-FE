@@ -31,13 +31,28 @@ export const ErrorPage: FC<ErrorPageType> = ({ type }) => {
               marginTop: "20px",
             }}
           >
-            <ChipButton label="메인화면으로 가기" onClick={() => navigate("/")} />
+            <ChipButton label="메인으로" onClick={() => navigate("/")} />
           </div>
         </Box>
       ) : (
         <Box>
           <NotFoundMessage>알 수 없는 에러가 발생했습니다.</NotFoundMessage>
           <NotFoundMessage>잠시 후 다시 시도해주세요!</NotFoundMessage>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "20px",
+            }}
+          >
+            <ChipButton
+              label="메인페이지로"
+              // eslint-disable-next-line no-return-assign
+              onClick={() =>
+                (window.location.href = process.env.REACT_API_FE_URL as string)
+              }
+            />
+          </div>
         </Box>
       )}
     </NotFoundWrapper>
