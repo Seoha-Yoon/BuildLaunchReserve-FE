@@ -19,41 +19,46 @@ import {
   AuthRequiredApp,
 } from "./pages";
 
+const NotLoggedInApp = () => (
+  <Routes>
+    <Route element={<HashModal />}>
+      <Route element={<ConditionalHeaderRequiredTemplate />}>
+        <Route path="/*" element={<SlackLoginPage />} />
+      </Route>
+    </Route>
+  </Routes>
+);
+
+const LoggedInApp = () => (
+  <ErrorBoundary fallback={<ErrorPage type="error" />}>
+    <Routes>
+      <Route element={<HashModal />}>
+        <Route element={<AlwaysHeaderRequiredTemplate />}>
+          <Route path="/" element={<MainPage />} />
+          {/* <Route path="/auth/slack" element={<SlackLoginHandlerPage />} /> */}
+          <Route path="/signup" element={<AdditionalInfoMainPage />} />
+          <Route path="/mypage" element={<MyPage />} />
+          <Route path="/reservation" element={<ReservationPage />} />
+          <Route
+            path="/reservation/complete"
+            element={<ReservationCompleteMain />}
+          />
+        </Route>
+        <Route path="/*" element={<ErrorPage type="notFound" />} />
+      </Route>
+    </Routes>
+  </ErrorBoundary>
+);
+
 const App = () => (
   <div className="App">
     <ThemeProvider theme={customTheme}>
       <AuthRequiredApp
-        loginPageComponent={
-          <Routes>
-            <Route element={<HashModal />}>
-              <Route element={<ConditionalHeaderRequiredTemplate />}>
-                <Route path="/*" element={<SlackLoginPage />} />
-              </Route>
-            </Route>
-          </Routes>
-        }
+        notLoggedInApp={<NotLoggedInApp />}
+        loggedInApp={<LoggedInApp />}
         oidcLoginHandlerPath="/auth/slack"
         oidcLoginHandlerComponent={<SlackLoginHandlerPage />}
-      >
-        <ErrorBoundary fallback={<ErrorPage type="error" />}>
-          <Routes>
-            <Route element={<HashModal />}>
-              <Route element={<AlwaysHeaderRequiredTemplate />}>
-                <Route path="/" element={<MainPage />} />
-                {/* <Route path="/auth/slack" element={<SlackLoginHandlerPage />} /> */}
-                <Route path="/signup" element={<AdditionalInfoMainPage />} />
-                <Route path="/mypage" element={<MyPage />} />
-                <Route path="/reservation" element={<ReservationPage />} />
-                <Route
-                  path="/reservation/complete"
-                  element={<ReservationCompleteMain />}
-                />
-              </Route>
-              <Route path="/*" element={<ErrorPage type="notFound" />} />
-            </Route>
-          </Routes>
-        </ErrorBoundary>
-      </AuthRequiredApp>
+      />
     </ThemeProvider>
   </div>
 );

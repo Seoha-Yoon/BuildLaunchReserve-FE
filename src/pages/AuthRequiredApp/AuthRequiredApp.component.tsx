@@ -5,8 +5,8 @@ import { useLoginCheck } from "./hooks";
 import { useAuthStore } from "../../zustand";
 
 export const AuthRequiredApp = ({
-  children,
-  loginPageComponent,
+  notLoggedInApp,
+  loggedInApp,
   oidcLoginHandlerPath,
   oidcLoginHandlerComponent,
 }: PropsWithChildren<AuthRequiredAppProps>): JSX.Element => {
@@ -15,7 +15,6 @@ export const AuthRequiredApp = ({
   const { isError, isSuccess, response } = useLoginCheck(
     location.pathname !== oidcLoginHandlerPath
   );
-
 
   useEffect(() => {
     if (isSuccess) {
@@ -40,8 +39,8 @@ export const AuthRequiredApp = ({
     //   "Login",
     //   `${process.env.REACT_APP_FE_URL}/login`
     // );
-    return loginPageComponent;
+    return notLoggedInApp;
   }
 
-  return <div>{children}</div>;
+  return loggedInApp;
 };
