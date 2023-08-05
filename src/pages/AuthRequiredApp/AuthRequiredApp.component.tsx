@@ -1,8 +1,7 @@
-import { PropsWithChildren, useEffect } from "react";
+import { PropsWithChildren } from "react";
 import { useLocation } from "react-router-dom";
 import { AuthRequiredAppProps } from "./AuthRequiredApp.type";
 import { useLoginCheck } from "./hooks";
-import { useAuthStore } from "../../zustand";
 
 export const AuthRequiredApp = ({
   notLoggedInApp,
@@ -11,16 +10,9 @@ export const AuthRequiredApp = ({
   oidcLoginHandlerComponent,
 }: PropsWithChildren<AuthRequiredAppProps>): JSX.Element => {
   const location = useLocation();
-  const { isLoggedIn, setIsLoggedIn } = useAuthStore();
   const { isError, isSuccess } = useLoginCheck(
     location.pathname !== oidcLoginHandlerPath
   );
-
-  useEffect(() => {
-    if (isSuccess) {
-      setIsLoggedIn(true);
-    }
-  }, [isSuccess]);
 
   if (location.pathname === oidcLoginHandlerPath) {
     return oidcLoginHandlerComponent;
@@ -32,8 +24,7 @@ export const AuthRequiredApp = ({
   if (!isError && !isSuccess) {
     return <div />;
   }
-
-  if (!isLoggedIn) {
+  if (isError) {
     // window.history.pushState(
     //   null,
     //   "Login",

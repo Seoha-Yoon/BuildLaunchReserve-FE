@@ -74,7 +74,7 @@ axiosInstance.interceptors.request.use(
       request.url,
       useAuthStore.getState().atk ? "ATK exists" : "no ATK"
     );
-    
+
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
     if (atk) {
