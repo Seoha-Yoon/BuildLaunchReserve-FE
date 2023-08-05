@@ -1,4 +1,4 @@
-import { Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
 import customTheme from "./theme";
@@ -23,7 +23,8 @@ const NotLoggedInApp = () => (
   <Routes>
     <Route element={<HashModal />}>
       <Route element={<ConditionalHeaderRequiredTemplate />}>
-        <Route path="/*" element={<SlackLoginPage />} />
+        <Route path="/" element={<SlackLoginPage />} />
+        <Route path="/*" element={<Navigate to="/" />} />
       </Route>
     </Route>
   </Routes>
@@ -35,7 +36,6 @@ const LoggedInApp = () => (
       <Route element={<HashModal />}>
         <Route element={<AlwaysHeaderRequiredTemplate />}>
           <Route path="/" element={<MainPage />} />
-          {/* <Route path="/auth/slack" element={<SlackLoginHandlerPage />} /> */}
           <Route path="/signup" element={<AdditionalInfoMainPage />} />
           <Route path="/mypage" element={<MyPage />} />
           <Route path="/reservation" element={<ReservationPage />} />
