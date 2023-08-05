@@ -1,7 +1,7 @@
 import { PropsWithChildren } from "react";
 import { useLocation } from "react-router-dom";
 import { AuthRequiredAppProps } from "./AuthRequiredApp.type";
-import { useLoginCheck } from "./hooks";
+import { useReissueToken } from "./hooks";
 
 export const AuthRequiredApp = ({
   notLoggedInApp,
@@ -10,7 +10,7 @@ export const AuthRequiredApp = ({
   oidcLoginHandlerComponent,
 }: PropsWithChildren<AuthRequiredAppProps>): JSX.Element => {
   const location = useLocation();
-  const { isError, isSuccess } = useLoginCheck(
+  const { isError, isSuccess } = useReissueToken(
     location.pathname !== oidcLoginHandlerPath
   );
 
@@ -25,11 +25,6 @@ export const AuthRequiredApp = ({
     return <div />;
   }
   if (isError) {
-    // window.history.pushState(
-    //   null,
-    //   "Login",
-    //   `${process.env.REACT_APP_FE_URL}/login`
-    // );
     return notLoggedInApp;
   }
 

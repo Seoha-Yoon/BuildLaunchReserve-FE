@@ -188,12 +188,6 @@ axiosInstance.interceptors.response.use(
           atk: reissueResponse.data.accessToken,
         });
 
-        // login check인 경우에는 silent login 처럼 요청을 다시 보낼 필요가 없으므로
-        // 그냥 에러를 던지지 않고 끝낸다.
-        if (error.config?.url?.includes("/auth/session")) {
-          return reissueResponse;
-        }
-
         // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
         const resendConfig = { ...error.config };
         (resendConfig as AxiosRequestConfig).headers = {

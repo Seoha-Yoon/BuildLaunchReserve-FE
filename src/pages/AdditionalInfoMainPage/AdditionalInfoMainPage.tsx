@@ -7,7 +7,7 @@ import { useModalStore } from "../../zustand";
 export const AdditionalInfoMainPage = () => {
   const [selectedTeam, setSelectedTeam] = useState<string>("");
   const { response: userInfoResponse, isSuccess: userInfoIsSuccess } =
-    useUserInfo(true);
+    useUserInfo();
   const { response: teamsResponse, isSuccess: teamsIsSuccess } = useTeams();
   const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn({
     name: selectedTeam,

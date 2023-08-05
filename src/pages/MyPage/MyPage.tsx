@@ -4,7 +4,7 @@ import { useMyPageReservationInfo } from "./hooks";
 
 export const MyPage = () => {
   const { response: userInfoResponse, isSuccess: userInfoIsSuccess } =
-    useUserInfo(true);
+    useUserInfo();
   const {
     response: myPageReservationInfoResponse,
     isSuccess: myPageReservationInfoIsSuccess,

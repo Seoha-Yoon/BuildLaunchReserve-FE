@@ -19,8 +19,8 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   const navigate = useNavigate();
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const { refetch } = useLogout();
-  const { response: userInfoResponse } = useUserInfo(isLoggedIn);
-  const useMenuResponse = useMenu(isLoggedIn);
+  const { response: userInfoResponse } = useUserInfo();
+  const useMenuResponse = useMenu();
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
   const [inSignUpPage, setInSignUpPage] = useState(false);
 
