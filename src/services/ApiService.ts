@@ -67,12 +67,15 @@ class Api {
 
 export default Api;
 
+// axios request interceptor
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
     console.log(
       request.url,
-      useAuthStore.getState().atk ? "token exists" : "no token"
+      useAuthStore.getState().atk ? "ATK exists" : "no ATK"
     );
+    
+    // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
     if (atk) {
       request.headers.Authorization = `Bearer ${atk}`;
@@ -80,10 +83,11 @@ axiosInstance.interceptors.request.use(
     return request;
   }
 );
-// axios interceptor
+
+// axios response interceptor
 axiosInstance.interceptors.response.use(
+  // response가 정상적인 경우에 대한 interceptor
   (response: AxiosResponse) => {
-    // 로그인 시 발생하는 에러들에 대해서는 여기서 처리되면 안됨
     if (
       response.status === 200 &&
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
@@ -96,6 +100,7 @@ axiosInstance.interceptors.response.use(
     }
     return response;
   },
+  // reponse가 error인 경우에 대한 interceptor
   async (error: AxiosError) => {
     // network에러라면 silent 로그인 처리를 하지 않는다.
     if (error.code === "ERR_NETWORK") {
@@ -110,6 +115,8 @@ axiosInstance.interceptors.response.use(
     // reissue 도중에 에러가 발생했는데 여기서 걸러주지 않으면 다음 if문에서 처리함
     // 그렇게 되면 또 reissue 요청을 보내므로 무한루프에 빠짐
     if (error.config?.url === "/auth/reissue") {
+      // reissue중 에러가 발생 했으므로 전역상태로 저장되있을 수 있는 atk 삭제
+      useAuthStore.setState({ atk: undefined });
       throw new LoginError(
         "error while reissuing rtk",
         LoginErrorCode.REISSUE_ERROR
@@ -132,7 +139,7 @@ axiosInstance.interceptors.response.use(
 
     // atk가 존재하면 일단 요청을 다시 보내본다.
     // 특정 페이지 로딩시 해당 페이지에서 보내는 API 요청이 여러개일 경우
-    // 하나의 요청에서 axios interceptor의 reissue로직을 타고 ATK를 재발급 받아
+    // 그중 제일 먼저 실행되는 하나의 요청에서 axios interceptor의 reissue로직을 타고 ATK를 재발급 받아
     // 리액트 전역 상태에 atk를 세팅해도, 다른 요청들에는 반영이 안돼 똑같이
     // reissue 로직을 진행하는 문제가 생김
     // 따라서 일단 atk가 존재하는지 확인하고 존재한다면 이를 사용해서 요청을 보내본다.
@@ -148,8 +155,8 @@ axiosInstance.interceptors.response.use(
           Authorization: `Bearer ${atk}`,
         };
 
-        const recallResponse = await axios(resendConfig as AxiosRequestConfig);
-        return recallResponse;
+        const resendResponse = await axios(resendConfig as AxiosRequestConfig);
+        return resendResponse;
       } catch (error) {
         // 만료된 atk이므로 전역상태에서 삭제한다.
         useAuthStore.setState({ atk: undefined });
