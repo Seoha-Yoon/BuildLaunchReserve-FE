@@ -37,6 +37,12 @@ export const useSlackLogin = (authCode: string | null) => {
         navigate("/");
       }
     }
+
+    if (isError) {
+      setIsLoggedIn(false);
+      setAtk(null)
+      navigate("/");
+    }
   }, [response?.data.accessToken, isSuccess, isError]);
 
   return { response, isSuccess, isError };
