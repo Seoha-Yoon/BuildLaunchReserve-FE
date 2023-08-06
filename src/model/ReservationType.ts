@@ -23,6 +23,7 @@ export interface ReservationStatus {
 export interface TimeTableDetail {
   startTime: string;
   endTime: string;
+  disable?: boolean;
 }
 
 export interface TimeTable {

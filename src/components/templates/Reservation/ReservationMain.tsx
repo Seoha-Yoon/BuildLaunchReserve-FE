@@ -118,7 +118,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
   const maxDate = dayjs().add(selectedThing.availReserveDayBefore, "day");
 
   const [timeTable, setTimeTable] = useState<TimeTable>();
-  const handleDateChange = (newDate: Date | null) => {
+  const handleDateChange = (newDate: Date) => {
     setSelectedDate(newDate);
     updateDate(dayjs(newDate));
     setIsReserved(false);
@@ -180,6 +180,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
             }`}</Typography>
           )}
           <CustomDatePicker
+            views={["day"]}
             slots={{
               toolbar: undefined,
             }}
