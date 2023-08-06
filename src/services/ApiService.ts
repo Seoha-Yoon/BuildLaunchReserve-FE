@@ -9,7 +9,6 @@ import { SERVER_STATUS } from "../react-query/constants";
 import {
   LoginErrorCode,
   LoginError,
-  isLoginError,
   CommonResponse,
   ReissueAtkRequestType,
   ReissueAtkResponseType,
@@ -153,13 +152,13 @@ axiosInstance.interceptors.response.use(
           ReissueAtkResponseType,
           ReissueAtkRequestType
         >("/auth/reissue", { clientDeviceId });
-        // zustand를 훅없이 사용
+
         useAuthStore.setState({
           atk: reissueResponse.data.accessToken,
           isLoggedIn: true,
         });
 
-        // login check이 아닌 경우에는 atk를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
+        // ATK를 새로 발급 받았으므로 다시 똑같은 요청을 보낸다.
         const resendConfig = { ...error.config };
         (resendConfig as AxiosRequestConfig).headers = {
           ...resendConfig.headers,
@@ -169,12 +168,7 @@ axiosInstance.interceptors.response.use(
         const recallResponse = await axios(resendConfig as AxiosRequestConfig);
         return recallResponse;
       } catch (err) {
-        if (
-          isLoginError(err) &&
-          (err as LoginError).errorCode === LoginErrorCode.LOGIN_CHECK
-        ) {
-          throw err;
-        }
+        useAuthStore.setState({ atk: undefined, isLoggedIn: false });
         throw new LoginError(
           "error while reissuing rtk",
           LoginErrorCode.REISSUE_ERROR
