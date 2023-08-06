@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
+import { isLoginError } from "../../services";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -20,12 +21,16 @@ const NotFoundMessage = styled(Typography)({
 export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
   const navigate = useNavigate();
   const [message, setMessge] = useState<string[]>();
+  const [reload, setReload] = useState<boolean>();
 
   useEffect(() => {
     if (type === "notFound") {
       setMessge(["404", "존재하지 않는 페이지입니다."]);
     } else if (isAxiosError(error)) {
       setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
+    } else if (isLoginError(error)) {
+      setReload(true);
+      setMessge(["세션이 만료되었습니다", "다시 로그인하여 주시길 바랍니다."]);
     } else {
       setMessge([
         "알 수 없는 에러가 발생했습니다.",
@@ -46,7 +51,13 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
             marginTop: "20px",
           }}
         >
-          <ChipButton label="메인으로" onClick={() => navigate("/")} />
+          <ChipButton
+            label="메인으로"
+            onClick={() => {
+              // eslint-disable-next-line no-unused-expressions
+              reload ? (window.location.href = "/") : navigate("/");
+            }}
+          />
         </div>
       </Box>
     </NotFoundWrapper>

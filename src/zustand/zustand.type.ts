@@ -53,7 +53,7 @@ export interface AuthState {
 
 export interface AuthAction {
   setIsLoggedIn: (isLoggedIn: boolean) => void;
-  setAtk: (atk: string) => void;
+  setAtk: (atk: string | null) => void;
 }
 
 export interface ReserveCancelState {

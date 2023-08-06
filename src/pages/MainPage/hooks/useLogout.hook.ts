@@ -4,7 +4,7 @@ import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
 import { UseLogoutRequestBody } from "./useLogout.type";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { LOGIN_PAGE } from "../../../react-query/constants";
+import { useAuthStore } from "../../../zustand";
 
 const logout = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -20,6 +20,7 @@ const logout = async () => {
 };
 
 export const useLogout = () => {
+  const { setIsLoggedIn, setAtk } = useAuthStore();
   const { isError, isSuccess, refetch } = useQuery({
     queryKey: [queryKeys.logout],
     queryFn: () => logout(),
@@ -37,8 +38,9 @@ export const useLogout = () => {
 
     if (isSuccess) {
       localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-      window.location.href =
-        (process.env.REACT_APP_FE_URL as string) + LOGIN_PAGE; // useNavigate가 동작하지 않는 현상을 보임.
+      setIsLoggedIn(false);
+      setAtk(null);
+      window.location.href = "/login";
     }
   }, [isSuccess, isError]);
 

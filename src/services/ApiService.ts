@@ -66,6 +66,9 @@ class Api {
 
 export default Api;
 
+let ongoingReissueRequests = 0;
+const maxOngoingReissueRequests = 1;
+const requestInterval = 50;
 // axios request interceptor
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
@@ -73,6 +76,19 @@ axiosInstance.interceptors.request.use(
       request.url,
       useAuthStore.getState().atk ? "ATK exists" : "no ATK"
     );
+
+    if (request.url === "/auth/reissue") {
+      return new Promise((resolve) => {
+        const interval = setInterval(() => {
+          if (ongoingReissueRequests < maxOngoingReissueRequests) {
+            console.log(ongoingReissueRequests);
+            ongoingReissueRequests += 1;
+            clearInterval(interval);
+            resolve(request);
+          }
+        }, requestInterval);
+      });
+    }
 
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
@@ -87,6 +103,9 @@ axiosInstance.interceptors.request.use(
 axiosInstance.interceptors.response.use(
   // response가 정상적인 경우에 대한 interceptor
   (response: AxiosResponse) => {
+    if (response.config.url === "/auth/reissue") {
+      ongoingReissueRequests -= 1;
+    }
     if (
       response.status === 200 &&
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
@@ -114,8 +133,9 @@ axiosInstance.interceptors.response.use(
     // reissue 도중에 에러가 발생했는데 여기서 걸러주지 않으면 다음 if문에서 처리함
     // 그렇게 되면 또 reissue 요청을 보내므로 무한루프에 빠짐
     if (error.config?.url === "/auth/reissue") {
+      ongoingReissueRequests -= 1;
       // reissue중 에러가 발생 했으므로 전역상태로 저장되있을 수 있는 atk 삭제
-      useAuthStore.setState({ atk: undefined, isLoggedIn: false });
+      useAuthStore.setState({ atk: null, isLoggedIn: false });
       throw new LoginError(
         "error while reissuing rtk",
         LoginErrorCode.REISSUE_ERROR
@@ -168,7 +188,7 @@ axiosInstance.interceptors.response.use(
         const recallResponse = await axios(resendConfig as AxiosRequestConfig);
         return recallResponse;
       } catch (err) {
-        useAuthStore.setState({ atk: undefined, isLoggedIn: false });
+        useAuthStore.setState({ atk: null, isLoggedIn: false });
         throw new LoginError(
           "error while reissuing rtk",
           LoginErrorCode.REISSUE_ERROR
