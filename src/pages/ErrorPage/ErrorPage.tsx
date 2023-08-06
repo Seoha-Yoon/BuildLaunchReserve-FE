@@ -1,5 +1,5 @@
 import { Typography, styled, Grid, Box } from "@mui/material";
-import { FC } from "react";
+import { FC, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
@@ -19,58 +19,26 @@ const NotFoundMessage = styled(Typography)({
 
 export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
   const navigate = useNavigate();
+  const [message, setMessge] = useState<string[]>();
 
-  if (type === "notFound") {
-    return (
-      <NotFoundWrapper container direction="column">
-        <Box>
-          <NotFoundMessage>404</NotFoundMessage>
-          <NotFoundMessage>존재하지 않는 페이지 입니다.</NotFoundMessage>
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              marginTop: "20px",
-            }}
-          >
-            <ChipButton label="메인으로" onClick={() => navigate("/")} />
-          </div>
-        </Box>
-      </NotFoundWrapper>
-    );
-  }
-
-  if (isAxiosError(error)) {
-    if (error.code === "ERR_NETWORK") {
-      return (
-        <NotFoundWrapper container direction="column">
-          <Box>
-            <NotFoundMessage>서버가 응답하지 않습니다</NotFoundMessage>
-            <NotFoundMessage>잠시 후 다시 시도해주세요!</NotFoundMessage>
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "center",
-                marginTop: "20px",
-              }}
-            >
-              <ChipButton
-                label="메인페이지로"
-                // eslint-disable-next-line no-return-assign
-                onClick={() => window.location.assign("/")}
-              />
-            </div>
-          </Box>
-        </NotFoundWrapper>
-      );
+  useEffect(() => {
+    if (type === "notFound") {
+      setMessge(["404", "존재하지 않는 페이지입니다."]);
+    } else if (isAxiosError(error)) {
+      setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
+    } else {
+      setMessge([
+        "알 수 없는 에러가 발생했습니다.",
+        "잠시 후 다시 시도해주세요.",
+      ]);
     }
-  }
+  }, []);
 
   return (
     <NotFoundWrapper container direction="column">
       <Box>
-        <NotFoundMessage>알 수 없는 에러가 발생했습니다.</NotFoundMessage>
-        <NotFoundMessage>잠시 후 다시 시도해주세요!</NotFoundMessage>
+        {message &&
+          message.map((text) => <NotFoundMessage>{text}</NotFoundMessage>)}
         <div
           style={{
             display: "flex",
@@ -78,11 +46,7 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
             marginTop: "20px",
           }}
         >
-          <ChipButton
-            label="메인페이지로"
-            // eslint-disable-next-line no-return-assign
-            onClick={() => window.location.assign("/")}
-          />
+          <ChipButton label="메인으로" onClick={() => navigate("/")} />
         </div>
       </Box>
     </NotFoundWrapper>
