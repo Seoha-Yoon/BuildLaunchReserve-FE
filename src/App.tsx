@@ -31,34 +31,49 @@ const NotLoggedInApp = () => (
 );
 
 const LoggedInApp = () => (
-  <ErrorBoundary fallback={<ErrorPage type="error" />}>
-    <Routes>
-      <Route element={<HashModal />}>
-        <Route element={<AlwaysHeaderRequiredTemplate />}>
-          <Route path="/" element={<MainPage />} />
-          <Route path="/signup" element={<AdditionalInfoMainPage />} />
-          <Route path="/mypage" element={<MyPage />} />
-          <Route path="/reservation" element={<ReservationPage />} />
-          <Route
-            path="/reservation/complete"
-            element={<ReservationCompleteMain />}
-          />
-        </Route>
-        <Route path="/*" element={<ErrorPage type="notFound" />} />
+  <Routes>
+    <Route element={<HashModal />}>
+      <Route element={<AlwaysHeaderRequiredTemplate />}>
+        <Route path="/" element={<MainPage />} />
+        <Route path="/signup" element={<AdditionalInfoMainPage />} />
+        <Route path="/mypage" element={<MyPage />} />
+        <Route path="/reservation" element={<ReservationPage />} />
+        <Route
+          path="/reservation/complete"
+          element={<ReservationCompleteMain />}
+        />
       </Route>
-    </Routes>
-  </ErrorBoundary>
+      <Route path="/*" element={<ErrorPage type="notFound" error={null} />} />
+    </Route>
+  </Routes>
+);
+
+const FallbackComponent = ({
+  error,
+  resetErrorBoundary,
+}: {
+  error: any;
+  resetErrorBoundary: () => void;
+}) => (
+  <ErrorPage
+    type="error"
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    error={error}
+    resetErrorBoundary={resetErrorBoundary}
+  />
 );
 
 const App = () => (
   <div className="App">
     <ThemeProvider theme={customTheme}>
-      <AuthRequiredApp
-        notLoggedInApp={<NotLoggedInApp />}
-        loggedInApp={<LoggedInApp />}
-        oidcLoginHandlerPath="/auth/slack"
-        oidcLoginHandlerComponent={<SlackLoginHandlerPage />}
-      />
+      <ErrorBoundary FallbackComponent={FallbackComponent}>
+        <AuthRequiredApp
+          notLoggedInApp={<NotLoggedInApp />}
+          loggedInApp={<LoggedInApp />}
+          oidcLoginHandlerPath="/auth/slack"
+          oidcLoginHandlerComponent={<SlackLoginHandlerPage />}
+        />
+      </ErrorBoundary>
     </ThemeProvider>
   </div>
 );
