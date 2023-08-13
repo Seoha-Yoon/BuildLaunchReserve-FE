@@ -3,6 +3,7 @@ import { createPortal } from "react-dom";
 import { useEffect } from "react";
 import { ConfirmModal, ErrorModal } from "../../organisms";
 import {
+  useAuthStore,
   useModalStore,
   useReservationStore,
   useReserveCancelStore,
@@ -15,6 +16,7 @@ import { useCancelReservation } from "../../../pages/ReservationPage/hooks/useCa
 export const HashModal = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { isLoggedIn, atk } = useAuthStore();
 
   const { headerTitle, mainContent, modalType } = useModalStore();
 
@@ -61,7 +63,11 @@ export const HashModal = () => {
 
   const handleModalClose = () => {
     // if (window.history.state) {
-      navigate(-1);
+    if (!isLoggedIn && !atk) {
+      navigate("/");
+      return;
+    }
+    navigate(-1);
     // } else {
     //   navigate("/");
     // }

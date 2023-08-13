@@ -2,8 +2,6 @@
 // server api
 export const REDIRECT_SLACK_PATH = "/auth/redirect-slack";
 
-// FE routes
-export const LOGIN_PAGE = "/login";
 
 export const BUILD_CENTER = "build";
 export const LAUNCH_CETNER = "launch";

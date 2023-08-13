@@ -1,8 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import { LoginError, LoginErrorCode, isLoginError } from "../services";
-import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
+import { isLoginError } from "../services";
 
 function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
@@ -22,10 +21,7 @@ function queryErrorHandler(error: unknown) {
       showErrorModal("서버가 응답하지 않습니다.");
     }
   } else if (isLoginError(error)) {
-    // 로그인 관련 에러 처리는 AuthRequiredApp 컴포넌트로 이동
-    if ((error as LoginError).errorCode !== LoginErrorCode.LOGIN_CHECK) {
-      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-    }
+    console.error("reissue 도중 에러 발생");
   } else {
     showErrorModal(
       error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."

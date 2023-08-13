@@ -30,7 +30,7 @@ export const useAuthStore = create<AuthState & AuthAction>((set) => ({
   isLoggedIn: false,
   atk: null,
   setIsLoggedIn: (isLoggedIn: boolean) => set({ isLoggedIn }),
-  setAtk: (atk: string) => set({ atk }),
+  setAtk: (atk: string | null) => set({ atk }),
 }));
 
 export const useReservationStore = create<
