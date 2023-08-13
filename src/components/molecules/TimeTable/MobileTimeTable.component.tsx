@@ -36,7 +36,7 @@ export const MobileTimeTable: FC<TimeTableType> = ({ timeTable }) => {
   const disableButton = (): boolean => {
     if (selectedDate) {
       const newDate = new Date(selectedDate);
-      if (newDate.getDay() === curDate.getDay()) {
+      if (newDate.getDate() === curDate.getDate()) {
         return true;
       }
     }
