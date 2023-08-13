@@ -21,7 +21,7 @@ const NotFoundMessage = styled(Typography)({
 export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
   const navigate = useNavigate();
   const [message, setMessge] = useState<string[]>();
-  const [reload, setReload] = useState<boolean>();
+  const [reload, setReload] = useState<boolean>(true);
 
   useEffect(() => {
     if (type === "notFound") {
