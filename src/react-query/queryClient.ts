@@ -1,7 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import { LoginError, LoginErrorCode, isLoginError } from "../services";
+import { isLoginError } from "../services";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 
 function showErrorModal(errorMessage: string): void {
@@ -15,17 +15,21 @@ function showErrorModal(errorMessage: string): void {
   window.location.assign("#error");
 }
 
+// TODO : 다른 브랜치에서 수정하겠음
+// 현재 이 앱 내에서 useReissueToken 제외 모든 쿼리들은 useErrorBoundary가 true로 설정되있다.
+// 즉, 에러가 나면 바로 에러페이지가 띄워진다는 말
+// 근데 그 상태에서 해쉬모달까지 뜨면 이상해짐
+// 즉, 해쉬모달은 useReissueToken 쿼리에 대해서만 띄워져야 한다는 말
 function queryErrorHandler(error: unknown) {
+  console.log("in react query error handler");
   // 공통 로그인 처리 에러핸들러
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
-      showErrorModal("서버가 응답하지 않습니다.");
+      // 이거 오직 reissue Token 시에만 사용해야한다.
+      showErrorModal("서버가 응답하지 않습니다."); 
     }
   } else if (isLoginError(error)) {
-    // 로그인 관련 에러 처리는 AuthRequiredApp 컴포넌트로 이동
-    if ((error as LoginError).errorCode !== LoginErrorCode.LOGIN_CHECK) {
-      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-    }
+    localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
   } else {
     showErrorModal(
       error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."

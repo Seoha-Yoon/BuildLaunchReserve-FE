@@ -22,25 +22,24 @@ export const useSlackLogin = (authCode: string | null) => {
     data: response,
     isSuccess,
     isError,
-  } = useQuery([queryKeys.login], () => retrieveTokens(authCode), {
-    useErrorBoundary: false,
-  });
+  } = useQuery([queryKeys.login], () => retrieveTokens(authCode));
 
   useEffect(() => {
     if (isSuccess && response?.data.accessToken) {
-      if (response?.data.accessToken) {
-        setAtk(response?.data.accessToken);
-        localStorage.setItem(
-          CLIENT_DEVICE_ID_KEY,
-          response?.data.clientDeviceId
-        );
-        setIsLoggedIn(true); // NOTE AuthRequiredApp 컴포 제외 유일하게 로그인 상태값을 바꿀 수 있는 곳으로 해야할듯
-        if (response?.data.isFirst) {
-          navigate("/signup");
-        } else {
-          navigate("/");
-        }
+      localStorage.setItem(CLIENT_DEVICE_ID_KEY, response?.data.clientDeviceId);
+      setIsLoggedIn(true); // NOTE AuthRequiredApp 컴포 제외 유일하게 로그인 상태값을 바꿀 수 있는 곳으로 해야할듯
+      setAtk(response?.data.accessToken);
+      if (response?.data.isFirst) {
+        navigate("/signup");
+      } else {
+        navigate("/");
       }
+    }
+
+    if (isError) {
+      setIsLoggedIn(false);
+      setAtk(null);
+      navigate("/");
     }
   }, [response?.data.accessToken, isSuccess, isError]);
 
