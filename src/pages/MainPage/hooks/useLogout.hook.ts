@@ -28,15 +28,7 @@ export const useLogout = () => {
   });
 
   useEffect(() => {
-    // TODO BE의 status code에 따른 다양한 에러 상황 처리?
-    if (isError) {
-      // TODO 로그아웃 과정에서 문제가 생겼다는 토스트 띄워주고 메인페이지로 redirect
-      // client device id가 없는 것이 원인일 것임
-      // 메인페이지로 rediect 하는 것은 이미 queryClient 핸들러에서 공통으로 처리
-      // 그럼 여기서 처리할 필요 없겠네..
-    }
-
-    if (isSuccess) {
+    if (isSuccess || isError) {
       localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
       setIsLoggedIn(false);
       setAtk(null);
