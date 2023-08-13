@@ -4,7 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
-import { isLoginError } from "../../services";
+import { LoginError, LoginErrorCode, isLoginError } from "../../services";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -29,8 +29,20 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
     } else if (isAxiosError(error)) {
       setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
     } else if (isLoginError(error)) {
+      if (
+        (error as LoginError).errorCode === LoginErrorCode.SLACK_LOGIN_ERROR
+      ) {
+        setMessge([
+          "슬랙 로그인 중 에러가 발생했습니다.",
+          "다시 로그인하여 주시길 바랍니다.",
+        ]);
+      } else {
+        setMessge([
+          "세션이 만료되었습니다",
+          "다시 로그인하여 주시길 바랍니다.",
+        ]);
+      }
       setReload(true);
-      setMessge(["세션이 만료되었습니다", "다시 로그인하여 주시길 바랍니다."]);
     } else {
       setMessge([
         "알 수 없는 에러가 발생했습니다.",

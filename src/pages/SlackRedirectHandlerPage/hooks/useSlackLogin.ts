@@ -22,9 +22,7 @@ export const useSlackLogin = (authCode: string | null) => {
     data: response,
     isSuccess,
     isError,
-  } = useQuery([queryKeys.login], () => retrieveTokens(authCode), {
-    useErrorBoundary: false,
-  });
+  } = useQuery([queryKeys.login], () => retrieveTokens(authCode));
 
   useEffect(() => {
     if (isSuccess && response?.data.accessToken) {
@@ -40,7 +38,7 @@ export const useSlackLogin = (authCode: string | null) => {
 
     if (isError) {
       setIsLoggedIn(false);
-      setAtk(null)
+      setAtk(null);
       navigate("/");
     }
   }, [response?.data.accessToken, isSuccess, isError]);
