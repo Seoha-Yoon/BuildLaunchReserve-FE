@@ -143,7 +143,7 @@ axiosInstance.interceptors.response.use(
       (error.response?.data as CommonResponse<any>).statusCode ===
         SERVER_STATUS.JWT_TOKEN_EXPIRED ||
       (error.response?.data as CommonResponse<any>).statusCode ===
-        SERVER_STATUS.TOKEN_NOT_EXIST
+        SERVER_STATUS.ATK_NOT_EXIST
     ) {
       // RTK 를 이용한 로그인 시도
       const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
