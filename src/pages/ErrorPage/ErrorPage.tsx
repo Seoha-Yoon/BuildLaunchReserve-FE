@@ -59,7 +59,9 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
     <NotFoundWrapper container direction="column">
       <Box>
         {message &&
-          message.map((text) => <NotFoundMessage>{text}</NotFoundMessage>)}
+          message.map((text) => (
+            <NotFoundMessage key={text}>{text}</NotFoundMessage>
+          ))}
         <div
           style={{
             display: "flex",
