@@ -17,7 +17,7 @@ export const ConfirmModal: FC<ConfirmModalType> = ({
       children: (
         <Box>
           {mainContent.map((content) => (
-            <Typography>{content}</Typography>
+            <Typography key={content}>{content}</Typography>
           ))}
         </Box>
       ),

@@ -166,6 +166,10 @@ axiosInstance.interceptors.response.use(
         };
 
         const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        
+        // 서버에서는 정상적이지 않은 상황이지만 (예를 들어 예약실패) 응답코드를 200으로 내려주는 경우가 있음
+        // 이를 원래는 axios response interceptor에서 처리하였으나,
+        // 여기서 바로 윗줄의 axios 호출은 interceptor를 타지 않아서, 이런 상황에 에러를 던지 도록 구현함.
         if (
           (recallResponse.data as CommonResponse<any>).successOrNot === false
         ) {
