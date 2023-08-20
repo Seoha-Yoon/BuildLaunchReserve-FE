@@ -1,5 +1,5 @@
 import { FC, useState } from "react";
-
+import dayjs from "dayjs";
 import { styled, Box, Tabs, Tab, Grid } from "@mui/material";
 
 import { TimeTableType } from "./TimeTable.type";
@@ -87,8 +87,9 @@ function a11yProps(index: number) {
 const TimeTableWrapper = styled(Grid)({});
 
 export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
-  const [value, setValue] = useState(0);
-  const { selectedTime, setSelectedTime, setIsReserved } =
+  const currentDate = new Date();
+  const [value, setValue] = useState(currentDate.getHours() > 12 ? 1 : 0);
+  const { selectedTime, selectedDate, setSelectedTime, setIsReserved } =
     useReservationStore();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
@@ -100,6 +101,18 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
   const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
     setIsReserved(false);
+  };
+
+  const curDate = new Date();
+  const currentTime = dayjs(dayjs(), "HH:mm");
+  const disableButton = (): boolean => {
+    if (selectedDate) {
+      const newDate = new Date(selectedDate);
+      if (newDate.getDate() === curDate.getDate()) {
+        return true;
+      }
+    }
+    return false;
   };
 
   return (
@@ -123,6 +136,10 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
                 onClick={() => handleChipBtnClick(time)}
                 label={`${time.startTime} - ${time.endTime}`}
                 key={time.startTime}
+                disabled={
+                  disableButton() &&
+                  currentTime > dayjs(time.startTime, "HH:mm")
+                }
               />
             ))}
           </TimeTableWrapper>
@@ -137,6 +154,10 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
                 onClick={() => handleChipBtnClick(time)}
                 label={`${time.startTime} - ${time.endTime}`}
                 key={time.startTime}
+                disabled={
+                  disableButton() &&
+                  currentTime > dayjs(time.startTime, "HH:mm")
+                }
               />
             ))}
           </TimeTableWrapper>

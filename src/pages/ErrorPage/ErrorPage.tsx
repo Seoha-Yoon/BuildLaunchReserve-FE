@@ -1,9 +1,10 @@
 import { Typography, styled, Grid, Box } from "@mui/material";
 import { FC, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { isAxiosError } from "axios";
+import { AxiosError, isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
+import { useLogout } from "../MainPage/hooks/useLogout.hook";
 import { LoginError, LoginErrorCode, isLoginError } from "../../services";
 
 const NotFoundWrapper = styled(Grid)({
@@ -22,12 +23,19 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
   const navigate = useNavigate();
   const [message, setMessge] = useState<string[]>();
   const [reload, setReload] = useState<boolean>(true);
+  const [shouldLogout, setShouldLogout] = useState<boolean>(false);
+  const { refetch: logout } = useLogout();
 
   useEffect(() => {
     if (type === "notFound") {
       setMessge(["404", "존재하지 않는 페이지입니다."]);
     } else if (isAxiosError(error)) {
-      setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
+      if ((error as AxiosError).code === "ERR_BAD_REQUEST") {
+        setMessge(["올바르지 않은 동작입니다."]);
+        setShouldLogout(true);
+      } else {
+        setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
+      }
     } else if (isLoginError(error)) {
       if (
         (error as LoginError).errorCode === LoginErrorCode.SLACK_LOGIN_ERROR
@@ -55,7 +63,9 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
     <NotFoundWrapper container direction="column">
       <Box>
         {message &&
-          message.map((text) => <NotFoundMessage>{text}</NotFoundMessage>)}
+          message.map((text) => (
+            <NotFoundMessage key={text}>{text}</NotFoundMessage>
+          ))}
         <div
           style={{
             display: "flex",
@@ -66,6 +76,9 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
           <ChipButton
             label="메인으로"
             onClick={() => {
+              if (shouldLogout) {
+                logout();
+              }
               // eslint-disable-next-line no-unused-expressions
               reload ? (window.location.href = "/") : navigate("/");
             }}

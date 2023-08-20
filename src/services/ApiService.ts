@@ -7,14 +7,14 @@ import axios, {
 } from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
 import {
-  LoginErrorCode,
-  LoginError,
   CommonResponse,
   ReissueAtkRequestType,
   ReissueAtkResponseType,
 } from "./services.types";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 import { useAuthStore } from "../zustand";
+import { BLReserveError, isBLRserveError } from "./BLReserveError";
+import { LoginError, LoginErrorCode } from "./LoginError";
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
@@ -69,10 +69,10 @@ export default Api;
 // axios request interceptor
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
-    console.log(
-      request.url,
-      useAuthStore.getState().atk ? "ATK exists" : "no ATK"
-    );
+    // console.log(
+    //   request.url,
+    //   useAuthStore.getState().atk ? "ATK exists" : "no ATK"
+    // );
 
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
@@ -92,6 +92,7 @@ axiosInstance.interceptors.response.use(
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
         false
     ) {
+      // TODO ReserveError 정의하기
       throw new Error(
         (response as AxiosResponse<CommonResponse<any>>).data.message ||
           "일시적인 오류가 발생했습니다."
@@ -123,7 +124,6 @@ axiosInstance.interceptors.response.use(
     }
 
     // SLACK 로그인 과정 중에 발생한 에러
-    // 이 경우 모달을 띄우고 아예 로그인 페이지로 가도록 해야함.
     if (
       (error.response?.data as CommonResponse<any>).statusCode ===
         SERVER_STATUS.SLACK_AUTH_ERROR ||
@@ -143,7 +143,7 @@ axiosInstance.interceptors.response.use(
       (error.response?.data as CommonResponse<any>).statusCode ===
         SERVER_STATUS.JWT_TOKEN_EXPIRED ||
       (error.response?.data as CommonResponse<any>).statusCode ===
-        SERVER_STATUS.TOKEN_NOT_EXIST
+        SERVER_STATUS.ATK_NOT_EXIST
     ) {
       // RTK 를 이용한 로그인 시도
       const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -166,13 +166,29 @@ axiosInstance.interceptors.response.use(
         };
 
         const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        
+        // 서버에서는 정상적이지 않은 상황이지만 (예를 들어 예약실패) 응답코드를 200으로 내려주는 경우가 있음
+        // 이를 원래는 axios response interceptor에서 처리하였으나,
+        // 여기서 바로 윗줄의 axios 호출은 interceptor를 타지 않아서, 이런 상황에 에러를 던지 도록 구현함.
+        if (
+          (recallResponse.data as CommonResponse<any>).successOrNot === false
+        ) {
+          throw new BLReserveError(
+            (recallResponse.data as CommonResponse<any>).message ||
+              "일시적인 오류가 발생했습니다."
+          );
+        }
         return recallResponse;
       } catch (err) {
-        useAuthStore.setState({ atk: null, isLoggedIn: false });
-        throw new LoginError(
-          "error while reissuing rtk",
-          LoginErrorCode.REISSUE_ERROR
-        );
+        if (isBLRserveError(err)) {
+          throw err;
+        } else {
+          useAuthStore.setState({ atk: null, isLoggedIn: false });
+          throw new LoginError(
+            "error while reissuing rtk",
+            LoginErrorCode.REISSUE_ERROR
+          );
+        }
       }
     }
 
