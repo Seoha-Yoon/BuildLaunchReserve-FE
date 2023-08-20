@@ -7,14 +7,14 @@ import axios, {
 } from "axios";
 import { SERVER_STATUS } from "../react-query/constants";
 import {
-  LoginErrorCode,
-  LoginError,
   CommonResponse,
   ReissueAtkRequestType,
   ReissueAtkResponseType,
 } from "./services.types";
 import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
 import { useAuthStore } from "../zustand";
+import { BLReserveError, isBLRserveError } from "./BLReserveError";
+import { LoginError, LoginErrorCode } from "./LoginError";
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
@@ -69,10 +69,10 @@ export default Api;
 // axios request interceptor
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
-    console.log(
-      request.url,
-      useAuthStore.getState().atk ? "ATK exists" : "no ATK"
-    );
+    // console.log(
+    //   request.url,
+    //   useAuthStore.getState().atk ? "ATK exists" : "no ATK"
+    // );
 
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
@@ -92,6 +92,7 @@ axiosInstance.interceptors.response.use(
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
         false
     ) {
+      // TODO ReserveError 정의하기
       throw new Error(
         (response as AxiosResponse<CommonResponse<any>>).data.message ||
           "일시적인 오류가 발생했습니다."
@@ -165,13 +166,25 @@ axiosInstance.interceptors.response.use(
         };
 
         const recallResponse = await axios(resendConfig as AxiosRequestConfig);
+        if (
+          (recallResponse.data as CommonResponse<any>).successOrNot === false
+        ) {
+          throw new BLReserveError(
+            (recallResponse.data as CommonResponse<any>).message ||
+              "일시적인 오류가 발생했습니다."
+          );
+        }
         return recallResponse;
       } catch (err) {
-        useAuthStore.setState({ atk: null, isLoggedIn: false });
-        throw new LoginError(
-          "error while reissuing rtk",
-          LoginErrorCode.REISSUE_ERROR
-        );
+        if (isBLRserveError(err)) {
+          throw err;
+        } else {
+          useAuthStore.setState({ atk: null, isLoggedIn: false });
+          throw new LoginError(
+            "error while reissuing rtk",
+            LoginErrorCode.REISSUE_ERROR
+          );
+        }
       }
     }
 

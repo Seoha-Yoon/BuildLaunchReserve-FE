@@ -4,8 +4,8 @@ import { useNavigate } from "react-router-dom";
 import { AxiosError, isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
-import { LoginError, LoginErrorCode, isLoginError } from "../../services";
 import { useLogout } from "../MainPage/hooks/useLogout.hook";
+import { LoginError, LoginErrorCode, isLoginError } from "../../services";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
