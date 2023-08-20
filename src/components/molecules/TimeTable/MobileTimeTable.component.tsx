@@ -1,5 +1,5 @@
 import { FC } from "react";
-
+import dayjs from "dayjs";
 import { styled, Grid } from "@mui/material";
 
 import { TimeTableType } from "./TimeTable.type";
@@ -24,12 +24,23 @@ const TimeTable = styled(Grid)(() => ({
 }));
 
 export const MobileTimeTable: FC<TimeTableType> = ({ timeTable }) => {
-  const { selectedTime, setSelectedTime, setIsReserved } =
+  const { selectedDate, selectedTime, setSelectedTime, setIsReserved } =
     useReservationStore();
 
   const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
     setIsReserved(false);
+  };
+  const curDate = new Date();
+  const currentTime = dayjs(dayjs(), "HH:mm");
+  const disableButton = (): boolean => {
+    if (selectedDate) {
+      const newDate = new Date(selectedDate);
+      if (newDate.getDate() === curDate.getDate()) {
+        return true;
+      }
+    }
+    return false;
   };
 
   return (
@@ -41,6 +52,9 @@ export const MobileTimeTable: FC<TimeTableType> = ({ timeTable }) => {
             onClick={() => handleChipBtnClick(time)}
             label={`${time.startTime} - ${time.endTime}`}
             key={time.startTime}
+            disabled={
+              disableButton() && currentTime > dayjs(time.startTime, "HH:mm")
+            }
           />
         ))}
         {timeTable.afternoon.map((time) => (
@@ -49,6 +63,9 @@ export const MobileTimeTable: FC<TimeTableType> = ({ timeTable }) => {
             onClick={() => handleChipBtnClick(time)}
             label={`${time.startTime} - ${time.endTime}`}
             key={time.startTime}
+            disabled={
+              disableButton() && currentTime > dayjs(time.startTime, "HH:mm")
+            }
           />
         ))}
       </TimeTable>
