@@ -5,6 +5,7 @@ import { AxiosError, isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
 import { LoginError, LoginErrorCode, isLoginError } from "../../services";
+import { useLogout } from "../MainPage/hooks/useLogout.hook";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -22,6 +23,8 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
   const navigate = useNavigate();
   const [message, setMessge] = useState<string[]>();
   const [reload, setReload] = useState<boolean>(true);
+  const [shouldLogout, setShouldLogout] = useState<boolean>(false);
+  const { refetch: logout } = useLogout();
 
   useEffect(() => {
     if (type === "notFound") {
@@ -29,6 +32,7 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
     } else if (isAxiosError(error)) {
       if ((error as AxiosError).code === "ERR_BAD_REQUEST") {
         setMessge(["올바르지 않은 동작입니다."]);
+        setShouldLogout(true);
       } else {
         setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
       }
@@ -72,6 +76,9 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
           <ChipButton
             label="메인으로"
             onClick={() => {
+              if (shouldLogout) {
+                logout();
+              }
               // eslint-disable-next-line no-unused-expressions
               reload ? (window.location.href = "/") : navigate("/");
             }}
