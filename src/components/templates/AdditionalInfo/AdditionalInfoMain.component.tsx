@@ -10,6 +10,7 @@ import {
   Theme,
   MenuItem,
   Table,
+  TableBody,
 } from "@mui/material";
 import { AdditionalInfoMainProps } from "./AdditionalInfoMain.type";
 import { Image, Button, StyledSelect } from "../../atoms";
@@ -80,50 +81,55 @@ export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
       <Topic>추가 정보 기입</Topic>
 
       <Table>
-        <TableRow>
-          <StyledTableCellKey align="right" variant="head">
-            센터 :
-          </StyledTableCellKey>
-          <StyledTableCellValue align="left">
-            {center.toLowerCase().includes("build") ? "빌드센터" : "론치센터"}
-          </StyledTableCellValue>
-        </TableRow>
-        <TableRow>
-          <StyledTableCellKey align="right" variant="head">
-            닉네임 :
-          </StyledTableCellKey>
-          <StyledTableCellValue align="left">{nickName}</StyledTableCellValue>
-        </TableRow>
-        <TableRow>
-          <StyledTableCellKey align="right" variant="head">
-            팀명 :
-          </StyledTableCellKey>
-          <StyledTableCellValue align="left">
-            <StyledSelect
-              value={selectedTeam}
-              onChange={(e) => setSelectedTeam(e.target.value as string)}
-              displayEmpty
-              renderValue={
-                selectedTeam === ""
-                  ? () => (
-                      <div
-                        style={{ textOverflow: "ellipsis", overflow: "hidden" }}
-                      >
-                        소속된 팀을 선택해주세요.
-                      </div>
-                    )
-                  : undefined
-              }
-            >
-              {teams &&
-                teams.map((team) => (
-                  <MenuItem key={team.name} value={team.name}>
-                    {team.name}
-                  </MenuItem>
-                ))}
-            </StyledSelect>
-          </StyledTableCellValue>
-        </TableRow>
+        <TableBody>
+          <TableRow>
+            <StyledTableCellKey align="right" variant="head">
+              센터 :
+            </StyledTableCellKey>
+            <StyledTableCellValue align="left">
+              {center.toLowerCase().includes("build") ? "빌드센터" : "론치센터"}
+            </StyledTableCellValue>
+          </TableRow>
+          <TableRow>
+            <StyledTableCellKey align="right" variant="head">
+              닉네임 :
+            </StyledTableCellKey>
+            <StyledTableCellValue align="left">{nickName}</StyledTableCellValue>
+          </TableRow>
+          <TableRow>
+            <StyledTableCellKey align="right" variant="head">
+              팀명 :
+            </StyledTableCellKey>
+            <StyledTableCellValue align="left">
+              <StyledSelect
+                value={selectedTeam}
+                onChange={(e) => setSelectedTeam(e.target.value as string)}
+                displayEmpty
+                renderValue={
+                  selectedTeam === ""
+                    ? () => (
+                        <div
+                          style={{
+                            textOverflow: "ellipsis",
+                            overflow: "hidden",
+                          }}
+                        >
+                          소속된 팀을 선택해주세요.
+                        </div>
+                      )
+                    : undefined
+                }
+              >
+                {teams &&
+                  teams.map((team) => (
+                    <MenuItem key={team.name} value={team.name}>
+                      {team.name}
+                    </MenuItem>
+                  ))}
+              </StyledSelect>
+            </StyledTableCellValue>
+          </TableRow>
+        </TableBody>
       </Table>
       <ButtonWrapper>
         <Button

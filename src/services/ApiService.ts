@@ -123,7 +123,6 @@ axiosInstance.interceptors.response.use(
     }
 
     // SLACK 로그인 과정 중에 발생한 에러
-    // 이 경우 모달을 띄우고 아예 로그인 페이지로 가도록 해야함.
     if (
       (error.response?.data as CommonResponse<any>).statusCode ===
         SERVER_STATUS.SLACK_AUTH_ERROR ||

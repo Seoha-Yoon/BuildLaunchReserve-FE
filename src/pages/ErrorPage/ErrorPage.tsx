@@ -1,7 +1,7 @@
 import { Typography, styled, Grid, Box } from "@mui/material";
 import { FC, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { isAxiosError } from "axios";
+import { AxiosError, isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
 import { LoginError, LoginErrorCode, isLoginError } from "../../services";
@@ -27,7 +27,11 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
     if (type === "notFound") {
       setMessge(["404", "존재하지 않는 페이지입니다."]);
     } else if (isAxiosError(error)) {
-      setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
+      if ((error as AxiosError).code === "ERR_BAD_REQUEST") {
+        setMessge(["올바르지 않은 동작입니다."]);
+      } else {
+        setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
+      }
     } else if (isLoginError(error)) {
       if (
         (error as LoginError).errorCode === LoginErrorCode.SLACK_LOGIN_ERROR
