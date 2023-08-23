@@ -88,7 +88,7 @@ const TimeTableWrapper = styled(Grid)({});
 
 export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
   const currentDate = new Date();
-  const [value, setValue] = useState(currentDate.getHours() > 12 ? 1 : 0);
+  const [value, setValue] = useState(currentDate.getHours() >= 12 ? 1 : 0);
   const { selectedTime, selectedDate, setSelectedTime, setIsReserved } =
     useReservationStore();
 
