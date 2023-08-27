@@ -15,6 +15,7 @@ import {
 import { AdditionalInfoMainProps } from "./AdditionalInfoMain.type";
 import { Image, Button, StyledSelect } from "../../atoms";
 import { useTeams } from "../../../pages";
+import { BUILD_CENTER, LAUNCH_CETNER } from "../../../react-query";
 
 const AdditionalInfoWrapper = styled(Grid)({
   justifyContent: "center",
@@ -69,7 +70,7 @@ export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
   completeRegister,
 }) => {
   const { response: teamsResponse } = useTeams(
-    center === "build" ? "build" : "launch"
+    center === BUILD_CENTER ? BUILD_CENTER : LAUNCH_CETNER
   );
   const mobileScreen = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("laptop")
