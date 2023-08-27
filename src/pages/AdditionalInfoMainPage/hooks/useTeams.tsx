@@ -4,15 +4,15 @@ import { queryKeys } from "../../../react-query/queryKeys";
 import { GetTeamsResponse } from "./useTeams.type";
 import { useAuthStore } from "../../../zustand";
 
-const getTeams = async () => {
+const getTeams = async (center: string) => {
   const response = await Api.get<GetTeamsResponse>("/organization/teams", {
-    center: "buildcenter",
+    center,
   });
 
   return response;
 };
 
-export const useTeams = () => {
+export const useTeams = (center: string) => {
   const { isLoggedIn, atk } = useAuthStore();
   const {
     data: response,
@@ -20,7 +20,7 @@ export const useTeams = () => {
     isError,
   } = useQuery({
     queryKey: [queryKeys.teams],
-    queryFn: () => getTeams(),
+    queryFn: () => getTeams(center),
     enabled: isLoggedIn && atk !== null && atk.length > 0,
   });
 

@@ -14,6 +14,7 @@ import {
 } from "@mui/material";
 import { AdditionalInfoMainProps } from "./AdditionalInfoMain.type";
 import { Image, Button, StyledSelect } from "../../atoms";
+import { useTeams } from "../../../pages";
 
 const AdditionalInfoWrapper = styled(Grid)({
   justifyContent: "center",
@@ -63,11 +64,13 @@ const ButtonWrapper = styled(Box)(({ theme }) => ({
 export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
   center,
   nickName,
-  teams,
   selectedTeam,
   setSelectedTeam,
   completeRegister,
 }) => {
+  const { response: teamsResponse } = useTeams(
+    center === "build" ? "build" : "launch"
+  );
   const mobileScreen = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("laptop")
   );
@@ -120,8 +123,8 @@ export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
                     : undefined
                 }
               >
-                {teams &&
-                  teams.map((team) => (
+                {teamsResponse?.data &&
+                  teamsResponse.data.map((team) => (
                     <MenuItem key={team.name} value={team.name}>
                       {team.name}
                     </MenuItem>
