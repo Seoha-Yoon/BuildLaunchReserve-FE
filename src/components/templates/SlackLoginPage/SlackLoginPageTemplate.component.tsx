@@ -105,7 +105,7 @@ export const SlackLoginPageTemplate: FC<SlackLoginPageTemplateProps> = () => {
           <Typography fontSize="25px" marginBottom="44px">
             론치센터 로그인
           </Typography>
-          <SlackLogin center={BUILD_CENTER} />
+          <SlackLogin center={LAUNCH_CETNER} />
         </Box>
       </Box>
     </DesktopSlackLoginPageContainer>
