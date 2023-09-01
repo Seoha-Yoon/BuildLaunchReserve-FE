@@ -1,4 +1,4 @@
-import { FC, useEffect } from "react";
+import { FC } from "react";
 import {
   Box,
   Divider,
@@ -11,7 +11,10 @@ import { ReservationContentProps } from "./ReservationContent.type";
 import { ReservationProfile, WebTimeTable } from "../../molecules";
 import { Button } from "../../atoms";
 import { useModalStore, useReservationStore } from "../../../zustand";
-import { ReservationInfo } from "../../../model/ReservationType";
+import {
+  ReservationInfo,
+  TimeTableDetail,
+} from "../../../model/ReservationType";
 import Format from "../../../services/FormatService";
 
 const ReservationContentWrapper = styled(List)({
@@ -42,18 +45,15 @@ export const WebReservationContent: FC<ReservationContentProps> = ({
 
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
 
-  const checkIsReserved = (): void => {
+  const checkIsReserved = (time: TimeTableDetail): void => {
+    setIsReserved(false);
     reservations?.reservedDtoList.forEach((reserve: ReservationInfo) => {
-      if (reserve.startTime.slice(0, 5) === selectedTime.startTime) {
+      if (reserve.startTime.slice(0, 5) === time.startTime) {
         setIsReserved(true);
         setSelectedInfo(reserve);
       }
     });
   };
-
-  useEffect(() => {
-    checkIsReserved();
-  }, [selectedTime]);
 
   const handleReservationBtnClick = () => {
     setHeaderTitle("예약하시겠습니까?");
@@ -67,7 +67,14 @@ export const WebReservationContent: FC<ReservationContentProps> = ({
 
   return (
     <ReservationContentWrapper>
-      <ListItem>{timeTable && <WebTimeTable timeTable={timeTable} />}</ListItem>
+      <ListItem>
+        {timeTable && (
+          <WebTimeTable
+            timeTable={timeTable}
+            checkReserveState={checkIsReserved}
+          />
+        )}
+      </ListItem>
       <Divider textAlign="left" sx={{ marginTop: "20px" }}>
         예약 현황
       </Divider>

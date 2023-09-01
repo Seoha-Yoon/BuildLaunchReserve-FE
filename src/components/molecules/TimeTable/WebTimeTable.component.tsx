@@ -86,7 +86,10 @@ function a11yProps(index: number) {
 
 const TimeTableWrapper = styled(Grid)({});
 
-export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
+export const WebTimeTable: FC<TimeTableType> = ({
+  timeTable,
+  checkReserveState,
+}) => {
   const currentDate = new Date();
   const [value, setValue] = useState(currentDate.getHours() >= 12 ? 1 : 0);
   const { selectedTime, selectedDate, setSelectedTime, setIsReserved } =
@@ -100,7 +103,7 @@ export const WebTimeTable: FC<TimeTableType> = ({ timeTable }) => {
 
   const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
-    setIsReserved(false);
+    checkReserveState(time);
   };
 
   const curDate = new Date();

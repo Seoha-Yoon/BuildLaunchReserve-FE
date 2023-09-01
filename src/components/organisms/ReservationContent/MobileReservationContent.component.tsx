@@ -1,4 +1,4 @@
-import { FC, useEffect } from "react";
+import { FC } from "react";
 
 import {
   styled,
@@ -13,7 +13,10 @@ import { ReservationContentProps } from "./ReservationContent.type";
 import { MobileTimeTable } from "../../molecules";
 import { Button } from "../../atoms";
 import { useModalStore, useReservationStore } from "../../../zustand";
-import { ReservationInfo } from "../../../model/ReservationType";
+import {
+  ReservationInfo,
+  TimeTableDetail,
+} from "../../../model/ReservationType";
 import { ReservationProfile } from "../../molecules/ReservationProfile";
 import Format from "../../../services/FormatService";
 
@@ -39,8 +42,6 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
   timeTable,
   reservations,
 }) => {
-  // const navigate = useNavigate();
-
   const {
     selectedDate,
     selectedTime,
@@ -52,18 +53,15 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
 
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
 
-  const checkIsReserved = (): void => {
+  const checkIsReserved = (time: TimeTableDetail): void => {
+    setIsReserved(false);
     reservations?.reservedDtoList.forEach((reserve: ReservationInfo) => {
-      if (reserve.startTime.slice(0, 5) === selectedTime.startTime) {
+      if (reserve.startTime.slice(0, 5) === time.startTime) {
         setIsReserved(true);
         setSelectedInfo(reserve);
       }
     });
   };
-
-  useEffect(() => {
-    checkIsReserved();
-  }, [selectedTime]);
 
   const handleReservationBtnClick = () => {
     setHeaderTitle("예약 하시겠습니까?");
@@ -78,7 +76,12 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
   return (
     <ReservationContentWrapper>
       <ListItem>
-        {timeTable && <MobileTimeTable timeTable={timeTable} />}
+        {timeTable && (
+          <MobileTimeTable
+            timeTable={timeTable}
+            checkReserveState={checkIsReserved}
+          />
+        )}
       </ListItem>
       <Divider textAlign="left" sx={{ marginTop: "20px" }}>
         예약 현황

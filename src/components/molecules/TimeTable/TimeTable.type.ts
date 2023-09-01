@@ -1,6 +1,11 @@
-import { ReservationStatus, TimeTable } from "../../../model/ReservationType";
+import {
+  ReservationStatus,
+  TimeTable,
+  TimeTableDetail,
+} from "../../../model/ReservationType";
 
 export interface TimeTableType {
   timeTable: TimeTable;
   reservations?: ReservationStatus;
+  checkReserveState: (time: TimeTableDetail) => void;
 }

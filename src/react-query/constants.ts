@@ -2,7 +2,7 @@
 export const REDIRECT_SLACK_PATH = "/auth/redirect-slack";
 
 export const BUILD_CENTER = "build";
-export const LAUNCH_CETNER = "launch";
+export const LAUNCH_CENTER = "launch";
 
 export const SECOND = 1000;
 export const MINUTE = 60 * 1000;

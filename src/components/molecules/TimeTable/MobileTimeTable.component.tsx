@@ -23,13 +23,15 @@ const TimeTable = styled(Grid)(() => ({
   marginRight: "10px",
 }));
 
-export const MobileTimeTable: FC<TimeTableType> = ({ timeTable }) => {
-  const { selectedDate, selectedTime, setSelectedTime, setIsReserved } =
-    useReservationStore();
+export const MobileTimeTable: FC<TimeTableType> = ({
+  timeTable,
+  checkReserveState,
+}) => {
+  const { selectedDate, selectedTime, setSelectedTime } = useReservationStore();
 
   const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
-    setIsReserved(false);
+    checkReserveState(time);
   };
   const curDate = new Date();
   const currentTime = dayjs(dayjs(), "HH:mm");

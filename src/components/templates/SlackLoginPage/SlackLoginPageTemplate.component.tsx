@@ -1,7 +1,7 @@
 import { FC } from "react";
 import { Box, Theme, Typography, styled, useMediaQuery } from "@mui/material";
 import { SlackLogin } from "../../molecules";
-import { BUILD_CENTER, LAUNCH_CETNER } from "../../../react-query/constants";
+import { BUILD_CENTER, LAUNCH_CENTER } from "../../../react-query/constants";
 import { SlackLoginPageTemplateProps } from "./SlackLoginPageTemplate.type";
 import { Image } from "../../atoms";
 
@@ -44,7 +44,7 @@ export const SlackLoginPageTemplate: FC<SlackLoginPageTemplateProps> = () => {
           <Typography fontSize="14px" marginTop="24px" marginBottom="5px">
             론치센터 로그인
           </Typography>
-          <SlackLogin center={LAUNCH_CETNER} />
+          <SlackLogin center={LAUNCH_CENTER} />
           <Typography fontSize="12px" marginTop="12px">
             Slack을 통해 센터원 인증 후 로그인 해주세요.
           </Typography>
@@ -105,7 +105,7 @@ export const SlackLoginPageTemplate: FC<SlackLoginPageTemplateProps> = () => {
           <Typography fontSize="25px" marginBottom="44px">
             론치센터 로그인
           </Typography>
-          <SlackLogin center={LAUNCH_CETNER} />
+          <SlackLogin center={LAUNCH_CENTER} />
         </Box>
       </Box>
     </DesktopSlackLoginPageContainer>
