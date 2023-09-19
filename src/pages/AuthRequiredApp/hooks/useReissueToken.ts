@@ -8,6 +8,7 @@ import {
   ReissueAtkResponseType,
 } from "../../../services";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
+import { SECOND } from "../../../react-query";
 
 const reissueToken = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -32,6 +33,9 @@ export const useReissueToken = (enabled: boolean) => {
     enabled,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
+    refetchIntervalInBackground: true,
+    refetchInterval: 4 * SECOND, // TODO make this to env variable
+    // TODO change this to -1 second of actual ATK life span
   });
 
   useEffect(() => {
