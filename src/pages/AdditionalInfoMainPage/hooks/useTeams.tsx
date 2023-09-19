@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
 import { GetTeamsResponse } from "./useTeams.type";
-import { useAuthStore } from "../../../zustand";
+import { useIsAuthenticated } from "../../AuthRequiredApp/hooks/useIsAuthenticated";
 
 const getTeams = async (center: string) => {
   const response = await Api.get<GetTeamsResponse>("/organization/teams", {
@@ -13,7 +13,7 @@ const getTeams = async (center: string) => {
 };
 
 export const useTeams = (center: string) => {
-  const { isLoggedIn, atk } = useAuthStore();
+  const isAuthenticated = useIsAuthenticated();
   const {
     data: response,
     isSuccess,
@@ -21,7 +21,7 @@ export const useTeams = (center: string) => {
   } = useQuery({
     queryKey: [queryKeys.teams],
     queryFn: () => getTeams(center),
-    enabled: isLoggedIn && atk !== null && atk.length > 0,
+    enabled: isAuthenticated,
   });
 
   return { response, isSuccess, isError };

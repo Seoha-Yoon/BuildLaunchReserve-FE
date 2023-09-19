@@ -17,7 +17,8 @@ const retrieveTokens = async (authCode: string | null) => {
 
 export const useSlackLogin = (authCode: string | null) => {
   const navigate = useNavigate();
-  const { setIsLoggedIn, setAtk } = useAuthStore();
+  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
+  const setAtk = useAuthStore((state) => state.setAtk);
   const {
     data: response,
     isSuccess,

@@ -20,7 +20,8 @@ const reissueToken = async () => {
 };
 
 export const useReissueToken = (enabled: boolean) => {
-  const { setIsLoggedIn, setAtk } = useAuthStore();
+  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
+  const setAtk = useAuthStore((state) => state.setAtk);
   const {
     data: response,
     isSuccess,

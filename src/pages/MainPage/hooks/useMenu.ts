@@ -2,7 +2,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryKeys } from "../../../react-query/queryKeys";
 import Api from "../../../services/ApiService";
 import { MenuType } from "../../../model/MenuType";
-import { useAuthStore } from "../../../zustand";
+import { useIsAuthenticated } from "../../AuthRequiredApp/hooks/useIsAuthenticated";
 
 async function getMenu(): Promise<MenuType[]> {
   const { data } = await Api.get<MenuType[]>("/thing");
@@ -10,12 +10,12 @@ async function getMenu(): Promise<MenuType[]> {
 }
 
 export function useMenu(): MenuType[] {
-  const { isLoggedIn, atk } = useAuthStore();
+  const isAuthenticated = useIsAuthenticated();
   const fallback: MenuType[] = [];
   const { data = fallback } = useQuery<MenuType[]>(
     [queryKeys.menu],
     () => getMenu(),
-    { enabled: isLoggedIn && atk !== null && atk.length > 0 }
+    { enabled: isAuthenticated }
   );
   return data;
 }

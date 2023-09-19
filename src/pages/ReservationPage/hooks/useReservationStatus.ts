@@ -5,7 +5,7 @@ import { ReservationStatus } from "../../../model/ReservationType";
 import Api from "../../../services/ApiService";
 import { getDateDetail } from "./dateDetail";
 import { queryKeys } from "../../../react-query";
-import { useAuthStore } from "../../../zustand";
+import { useIsAuthenticated } from "../../AuthRequiredApp/hooks/useIsAuthenticated";
 
 async function getReservationStatus(
   thingId: number,
@@ -23,7 +23,7 @@ export function useReservationStatus(thingId: number): {
   reservations: ReservationStatus | undefined;
   updateDate: (newDate: dayjs.Dayjs) => void;
 } {
-  const { isLoggedIn, atk } = useAuthStore();
+  const isAuthenticated = useIsAuthenticated();
   const currentDate = getDateDetail(dayjs());
 
   const [date, setDate] = useState(currentDate);
@@ -38,7 +38,7 @@ export function useReservationStatus(thingId: number): {
     [queryKeys.reservation, date.year, date.month, date.day],
     () => getReservationStatus(thingId, date.year, date.month, date.day),
     {
-      enabled: isLoggedIn && atk !== null && atk.length > 0,
+      enabled: isAuthenticated,
     }
   );
 
