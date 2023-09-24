@@ -1,4 +1,4 @@
-import { FC, useState, useEffect } from "react";
+import { FC, useState, useEffect, useCallback } from "react";
 import dayjs from "dayjs";
 import customParseFormat from "dayjs/plugin/customParseFormat";
 import {
@@ -16,10 +16,15 @@ import {
   MobileReservationContent,
   WebReservationContent,
 } from "../../organisms";
-import { TimeTable, TimeTableDetail } from "../../../model/ReservationType";
+import {
+  ReservationInfo,
+  TimeTable,
+  TimeTableDetail,
+} from "../../../model/ReservationType";
 import { useReservationStatus } from "../../../pages/ReservationPage/hooks/useReservationStatus";
-import { useReservationStore } from "../../../zustand";
+import { useModalStore, useReservationStore } from "../../../zustand";
 import { useReservationMenu } from "../../../pages/ReservationPage/hooks/useReservationThing";
+import Format from "../../../services/FormatService";
 
 const ReservationWrapper = styled(Grid)(({ theme }) => ({
   justifyContent: "center",
@@ -100,8 +105,11 @@ export const ReservationMain: FC<ReservationMainProps> = ({
   thingId,
 }) => {
   // zustand
+  const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
+
   const {
     selectedDate,
+    selectedTime,
     setSelectedDate,
     setIsReserved,
     setSelectedInfo,
@@ -130,7 +138,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     theme.breakpoints.down("laptop")
   );
 
-  const createTimeTable = () => {
+  const createTimeTable = useCallback(() => {
     const morning: TimeTableDetail[] = [];
     const afternoon: TimeTableDetail[] = [];
 
@@ -160,6 +168,42 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     }
 
     setTimeTable({ morning, afternoon });
+  }, [selectedThing]);
+
+  const checkIsReserved = (time: TimeTableDetail): void => {
+    setIsReserved(false);
+    reservations?.reservedDtoList.forEach((reserve: ReservationInfo) => {
+      if (reserve.startTime.slice(0, 5) === time.startTime) {
+        setIsReserved(true);
+        setSelectedInfo(reserve);
+      }
+    });
+  };
+
+  const handleReservationBtnClick = () => {
+    setHeaderTitle("예약하시겠습니까?");
+    setMainContent([
+      `일자 : ${selectedDate ? Format.dateToKoreanDate(selectedDate) : "-"}`,
+      `시간 : ${selectedTime.startTime} - ${selectedTime.endTime}`,
+    ]);
+    setModalType("reserve");
+    window.location.assign("#confirm");
+  };
+
+  const curDate = new Date();
+  const currentTime = dayjs(dayjs(), "HH:mm");
+
+  const disableButton = (time: TimeTableDetail): boolean => {
+    if (selectedDate) {
+      const newDate = new Date(selectedDate);
+      if (
+        newDate.getDate() === curDate.getDate() &&
+        currentTime >= dayjs(time.startTime, "HH:mm").add(20, "minute")
+      ) {
+        return true;
+      }
+    }
+    return false;
   };
 
   useEffect(() => {
@@ -214,11 +258,17 @@ export const ReservationMain: FC<ReservationMainProps> = ({
         <MobileReservationContent
           timeTable={timeTable}
           reservations={reservations}
+          checkIsReserved={checkIsReserved}
+          handleReservationBtnClick={handleReservationBtnClick}
+          isBtnDisabled={disableButton}
         />
       ) : (
         <WebReservationContent
           timeTable={timeTable}
           reservations={reservations}
+          checkIsReserved={checkIsReserved}
+          handleReservationBtnClick={handleReservationBtnClick}
+          isBtnDisabled={disableButton}
         />
       )}
     </ReservationWrapper>

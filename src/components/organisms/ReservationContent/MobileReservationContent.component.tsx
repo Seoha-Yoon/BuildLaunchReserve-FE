@@ -12,13 +12,8 @@ import {
 import { ReservationContentProps } from "./ReservationContent.type";
 import { MobileTimeTable } from "../../molecules";
 import { Button } from "../../atoms";
-import { useModalStore, useReservationStore } from "../../../zustand";
-import {
-  ReservationInfo,
-  TimeTableDetail,
-} from "../../../model/ReservationType";
+import { useReservationStore } from "../../../zustand";
 import { ReservationProfile } from "../../molecules/ReservationProfile";
-import Format from "../../../services/FormatService";
 
 const ReservationContentWrapper = styled(List)(({ theme }) => ({
   position: "absolute",
@@ -40,38 +35,16 @@ const ButtonWrapper = styled(Box)({
 
 export const MobileReservationContent: FC<ReservationContentProps> = ({
   timeTable,
-  reservations,
+  checkIsReserved,
+  handleReservationBtnClick,
+  isBtnDisabled,
 }) => {
   const {
-    selectedDate,
     selectedTime,
     isReserved,
-    setIsReserved,
-    setSelectedInfo,
+
     selectedInfo,
   } = useReservationStore();
-
-  const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
-
-  const checkIsReserved = (time: TimeTableDetail): void => {
-    setIsReserved(false);
-    reservations?.reservedDtoList.forEach((reserve: ReservationInfo) => {
-      if (reserve.startTime.slice(0, 5) === time.startTime) {
-        setIsReserved(true);
-        setSelectedInfo(reserve);
-      }
-    });
-  };
-
-  const handleReservationBtnClick = () => {
-    setHeaderTitle("예약 하시겠습니까?");
-    setMainContent([
-      `일자 : ${selectedDate ? Format.dateToKoreanDate(selectedDate) : "-"}`,
-      `시간 : ${selectedTime.startTime} - ${selectedTime.endTime}`,
-    ]);
-    setModalType("reserve");
-    window.location.assign("#confirm");
-  };
 
   return (
     <ReservationContentWrapper>
@@ -80,6 +53,7 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
           <MobileTimeTable
             timeTable={timeTable}
             checkReserveState={checkIsReserved}
+            isBtnDisabled={isBtnDisabled}
           />
         )}
       </ListItem>

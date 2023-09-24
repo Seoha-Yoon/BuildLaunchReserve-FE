@@ -8,4 +8,5 @@ export interface TimeTableType {
   timeTable: TimeTable;
   reservations?: ReservationStatus;
   checkReserveState: (time: TimeTableDetail) => void;
+  isBtnDisabled: (time: TimeTableDetail) => boolean;
 }
