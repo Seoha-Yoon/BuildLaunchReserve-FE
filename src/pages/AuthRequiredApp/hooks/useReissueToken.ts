@@ -45,7 +45,8 @@ export const useReissueToken = (enabled: boolean) => {
       return Math.floor(atkLifeSpan * 0.9) * SECOND;
     },
     refetchIntervalInBackground: true,
-    useErrorBoundary: false, // 로그인 되지 않은 상태에서는 error boundary 사용하지 않고, 로그인 되있을 때만 에러 바운더리 사용
+    // reissue 관련 에러는 다른 에러 타입과 구분해야하므로 error boundary를 사용하지 않고 직접 구분 가능한 에러를 effect에서 발생시킨다.
+    useErrorBoundary: false,
   });
 
   useEffect(() => {
@@ -55,7 +56,6 @@ export const useReissueToken = (enabled: boolean) => {
     }
   }, [isSuccess, response?.data]);
 
-  // TODO error boundary에서 reissue 실패시 새로고침 방식으로 로딩하면 이거 필요없음
   useEffect(() => {
     if (isLoggedIn && isError) {
       throw new Error(REISSUE_ERROR);

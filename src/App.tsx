@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
+import { AxiosError } from "axios";
 import customTheme from "./theme";
 import {
   ReservationCompleteMain,
@@ -18,7 +19,6 @@ import {
   ErrorPage,
   AuthRequiredApp,
 } from "./pages";
-import { AxiosError } from "axios";
 
 const NotLoggedInApp = () => (
   <Routes>
@@ -58,7 +58,6 @@ const FallbackComponent = ({
 }) => (
   <ErrorPage
     type="error"
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
     error={error}
     resetErrorBoundary={resetErrorBoundary}
   />

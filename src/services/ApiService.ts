@@ -82,5 +82,4 @@ axiosInstance.interceptors.response.use(
     }
     return response;
   }
-  // reponse가 error인 경우에 대한 interceptor
 );
