@@ -19,6 +19,7 @@ import {
   ErrorPage,
   AuthRequiredApp,
 } from "./pages";
+import { ErrorType } from "./pages/ErrorPage/ErrorPage.type";
 
 const NotLoggedInApp = () => (
   <Routes>
@@ -44,7 +45,7 @@ const LoggedInApp = () => (
           element={<ReservationCompleteMain />}
         />
       </Route>
-      <Route path="/*" element={<ErrorPage type="notFound" error={null} />} />
+      <Route path="/*" element={<ErrorPage type={ErrorType.NOT_FOUND} error={null} />} />
     </Route>
   </Routes>
 );
@@ -57,7 +58,7 @@ const FallbackComponent = ({
   resetErrorBoundary: () => void;
 }) => (
   <ErrorPage
-    type="error"
+    type={undefined}
     error={error}
     resetErrorBoundary={resetErrorBoundary}
   />
