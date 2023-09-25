@@ -5,6 +5,7 @@ import { AxiosError, isAxiosError } from "axios";
 import { ErrorPageType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
 import { useLogout } from "../MainPage/hooks/useLogout.hook";
+import { REISSUE_ERROR } from "../../react-query";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -21,17 +22,18 @@ const NotFoundMessage = styled(Typography)({
 export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
   const navigate = useNavigate();
   const [message, setMessge] = useState<string[]>();
-  const [reload /* , setReload */] = useState<boolean>(true);
   const [shouldLogout, setShouldLogout] = useState<boolean>(false);
   const { refetch: logout } = useLogout();
 
   useEffect(() => {
     if (type === "notFound") {
       setMessge(["404", "존재하지 않는 페이지입니다."]);
+    } else if (error instanceof Error && error.message === REISSUE_ERROR) {
+      setMessge(["세션 오류가 발생했습니다.", "로그아웃 합니다."]);
+      setShouldLogout(true);
     } else if (isAxiosError(error)) {
       if ((error as AxiosError).code === "ERR_BAD_REQUEST") {
         setMessge(["올바르지 않은 동작입니다."]);
-        setShouldLogout(true);
       } else {
         setMessge(["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."]);
       }
@@ -62,9 +64,9 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
             onClick={() => {
               if (shouldLogout) {
                 logout();
+                return;
               }
-              // eslint-disable-next-line no-unused-expressions
-              reload ? (window.location.href = "/") : navigate("/");
+              navigate("/");
             }}
           />
         </div>

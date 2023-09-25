@@ -10,7 +10,7 @@ import {
 } from "../../../services";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
 import { BuildLaunchJWT } from "../../../model/BuildLaunchJWT.type";
-import { SECOND } from "../../../react-query";
+import { REISSUE_ERROR, SECOND } from "../../../react-query";
 
 const reissueToken = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -22,6 +22,7 @@ const reissueToken = async () => {
 };
 
 export const useReissueToken = (enabled: boolean) => {
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
   const setAtk = useAuthStore((state) => state.setAtk);
   const {
@@ -44,7 +45,7 @@ export const useReissueToken = (enabled: boolean) => {
       return Math.floor(atkLifeSpan * 0.9) * SECOND;
     },
     refetchIntervalInBackground: true,
-    useErrorBoundary: false,
+    useErrorBoundary: false, // 로그인 되지 않은 상태에서는 error boundary 사용하지 않고, 로그인 되있을 때만 에러 바운더리 사용
   });
 
   useEffect(() => {
@@ -54,11 +55,12 @@ export const useReissueToken = (enabled: boolean) => {
     }
   }, [isSuccess, response?.data]);
 
+  // TODO error boundary에서 reissue 실패시 새로고침 방식으로 로딩하면 이거 필요없음
   useEffect(() => {
-    if (isError) {
-      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
+    if (isLoggedIn && isError) {
+      throw new Error(REISSUE_ERROR);
     }
-  }, [isError]);
+  }, [isLoggedIn, isError]);
 
   return { response, isError, error, isSuccess };
 };

@@ -18,6 +18,7 @@ import {
   ErrorPage,
   AuthRequiredApp,
 } from "./pages";
+import { AxiosError } from "axios";
 
 const NotLoggedInApp = () => (
   <Routes>
@@ -52,7 +53,7 @@ const FallbackComponent = ({
   error,
   resetErrorBoundary,
 }: {
-  error: any;
+  error: Error | AxiosError | null;
   resetErrorBoundary: () => void;
 }) => (
   <ErrorPage

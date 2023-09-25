@@ -27,6 +27,7 @@ export const useLogout = () => {
     queryKey: [queryKeys.logout],
     queryFn: () => logout(),
     enabled: false,
+    useErrorBoundary: false,
   });
 
   useEffect(() => {
