@@ -1,6 +1,5 @@
 import { Typography, styled, Grid, Box } from "@mui/material";
 import { FC, useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { AxiosError, isAxiosError } from "axios";
 import { ErrorPageType, ErrorType } from "./ErrorPage.type";
 import { ChipButton } from "../../components";
@@ -20,7 +19,6 @@ const NotFoundMessage = styled(Typography)({
 });
 
 export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
-  const navigate = useNavigate();
   const [message, setMessge] = useState<string[]>();
   const [shouldLogout, setShouldLogout] = useState<boolean>(false);
   const { refetch: logout } = useLogout();
@@ -83,7 +81,7 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
                 logout();
                 return;
               }
-              navigate("/");
+              window.location.href = "/";
             }}
           />
         </div>

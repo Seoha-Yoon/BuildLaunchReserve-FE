@@ -13,17 +13,11 @@ function showErrorModal(errorMessage: string): void {
   window.location.assign("#error");
 }
 
-// TODO : 다른 브랜치에서 수정하겠음
-// 현재 이 앱 내에서 useReissueToken 제외 모든 쿼리들은 useErrorBoundary가 true로 설정되있다.
-// 즉, 에러가 나면 바로 에러페이지가 띄워진다는 말
-// 근데 그 상태에서 해쉬모달까지 뜨면 이상해짐
-// 즉, 해쉬모달은 useReissueToken 쿼리에 대해서만 띄워져야 한다는 말
+// query들의 경우 error boundary를 사용하므로 이 error handler는 사실상 mutation 용 일듯..?
 function queryErrorHandler(error: unknown) {
-  // console.log("in react query error handler");
   // 공통 로그인 처리 에러핸들러
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
-      // 이거 오직 reissue Token 시에만 사용해야한다.
       showErrorModal("서버가 응답하지 않습니다.");
     }
   } else {
