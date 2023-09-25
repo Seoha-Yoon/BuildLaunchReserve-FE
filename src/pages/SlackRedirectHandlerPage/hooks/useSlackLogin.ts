@@ -6,6 +6,7 @@ import Api from "../../../services/ApiService";
 import { RetrieveTokenResponseType } from "../SlackLoginHandlerPage.type";
 import { useAuthStore } from "../../../zustand";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
+import { SLACK_LOGIN_ERROR } from "../../../react-query";
 
 const retrieveTokens = async (authCode: string | null) => {
   const response = await Api.get<RetrieveTokenResponseType>("/auth/login", {
@@ -23,7 +24,9 @@ export const useSlackLogin = (authCode: string | null) => {
     data: response,
     isSuccess,
     isError,
-  } = useQuery([queryKeys.login], () => retrieveTokens(authCode));
+  } = useQuery([queryKeys.login], () => retrieveTokens(authCode), {
+    useErrorBoundary: false,
+  });
 
   useEffect(() => {
     if (isSuccess && response?.data.accessToken) {
@@ -36,13 +39,13 @@ export const useSlackLogin = (authCode: string | null) => {
         navigate("/");
       }
     }
+  }, [response?.data.accessToken, isSuccess]);
 
+  useEffect(() => {
     if (isError) {
-      setIsLoggedIn(false);
-      setAtk(null);
-      navigate("/");
+      throw new Error(SLACK_LOGIN_ERROR);
     }
-  }, [response?.data.accessToken, isSuccess, isError]);
+  }, [isError]);
 
   return { response, isSuccess, isError };
 };
