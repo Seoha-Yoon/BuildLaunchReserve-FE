@@ -6,6 +6,7 @@ export enum LoginErrorCode {
   API_SERVER_ERROR = "API_SERVER_ERROR",
 }
 
+// TODO 덜어내야할듯?
 export class LoginError extends Error {
   errorCode: LoginErrorCode;
 
