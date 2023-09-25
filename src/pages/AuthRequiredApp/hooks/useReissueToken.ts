@@ -10,7 +10,8 @@ import {
 } from "../../../services";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
 import { BuildLaunchJWT } from "../../../model/BuildLaunchJWT.type";
-import { REISSUE_ERROR, SECOND } from "../../../react-query";
+import { SECOND } from "../../../react-query";
+import { AuthError, AuthErrorCode } from "../..";
 
 const reissueToken = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -58,7 +59,10 @@ export const useReissueToken = (enabled: boolean) => {
 
   useEffect(() => {
     if (isLoggedIn && isError) {
-      throw new Error(REISSUE_ERROR);
+      throw new AuthError(
+        "error while reissuing ATK",
+        AuthErrorCode.REISSUE_ERROR
+      );
     }
   }, [isLoggedIn, isError]);
 

@@ -6,7 +6,7 @@ import Api from "../../../services/ApiService";
 import { RetrieveTokenResponseType } from "../SlackLoginHandlerPage.type";
 import { useAuthStore } from "../../../zustand";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { SLACK_LOGIN_ERROR } from "../../../react-query";
+import { AuthError, AuthErrorCode } from "../../ErrorPage";
 
 const retrieveTokens = async (authCode: string | null) => {
   const response = await Api.get<RetrieveTokenResponseType>("/auth/login", {
@@ -43,7 +43,10 @@ export const useSlackLogin = (authCode: string | null) => {
 
   useEffect(() => {
     if (isError) {
-      throw new Error(SLACK_LOGIN_ERROR);
+      throw new AuthError(
+        "error while reissuing ATK",
+        AuthErrorCode.SLACK_LOGIN_ERROR
+      );
     }
   }, [isError]);
 
