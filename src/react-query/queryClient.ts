@@ -1,8 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import { CLIENT_DEVICE_ID_KEY } from "../common/commonContants";
-import { isLoginError } from "../services";
 
 function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
@@ -26,10 +24,8 @@ function queryErrorHandler(error: unknown) {
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
       // 이거 오직 reissue Token 시에만 사용해야한다.
-      showErrorModal("서버가 응답하지 않습니다."); 
+      showErrorModal("서버가 응답하지 않습니다.");
     }
-  } else if (isLoginError(error)) {
-    localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
   } else {
     showErrorModal(
       error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."

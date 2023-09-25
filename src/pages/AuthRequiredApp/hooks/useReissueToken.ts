@@ -44,6 +44,7 @@ export const useReissueToken = (enabled: boolean) => {
       return Math.floor(atkLifeSpan * 0.9) * SECOND;
     },
     refetchIntervalInBackground: true,
+    useErrorBoundary: false,
   });
 
   useEffect(() => {
@@ -52,6 +53,12 @@ export const useReissueToken = (enabled: boolean) => {
       setAtk(response.data.accessToken);
     }
   }, [isSuccess, response?.data]);
+
+  useEffect(() => {
+    if (isError) {
+      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
+    }
+  }, [isError]);
 
   return { response, isError, error, isSuccess };
 };
