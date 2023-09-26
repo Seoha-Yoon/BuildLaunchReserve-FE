@@ -26,7 +26,7 @@ export const useCurrentUseStatus = () => {
       ),
     {
       enabled: isLoggedIn && atk !== null && atk.length > 0,
-      refetchInterval: 30 * SECOND,
+      refetchInterval: 10 * SECOND,
       refetchIntervalInBackground: true,
     }
   );
