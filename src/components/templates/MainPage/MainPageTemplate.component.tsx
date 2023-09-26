@@ -41,7 +41,7 @@ const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
     marginTop: "50px",
     fontSize: "16px",
     animation: `${blink} 1.5s linear infinite`,
-    "-webkit-text-fill-color": inUse ? "#950764" : "#077395", // TODO check  can i use?
+    "-webkit-text-fill-color": inUse ? "#950764" : "#077395",
     "-webkit-text-stroke-color": inUse ? "#FD275A" : "#273CFD",
     "-webkit-text-stroke-width": "1px",
   })
