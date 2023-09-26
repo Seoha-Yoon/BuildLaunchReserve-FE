@@ -1,9 +1,14 @@
 import { FC } from "react";
 import { Grid, Typography, styled } from "@mui/material";
-import {} from "react-router-dom";
+import { keyframes } from "@mui/system";
 import { MainPageTemplateProps } from "./MainPageTemplate.type";
 
 import { ImageCardList } from "../../organisms";
+
+const blink = keyframes`
+  from { opacity: 0; }
+  to { opacity: 1; }
+`;
 
 const MainPageWrapper = styled(Grid)({
   justifyContent: "center",
@@ -23,9 +28,33 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
   marginTop: "-200px",
 }));
 
-export const MainPageTemplate: FC<MainPageTemplateProps> = ({ menuList }) => (
+interface CurrentUseStatusProps {
+  inUse: boolean;
+}
+
+const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
+  ({ theme, inUse }) => ({
+    [theme.breakpoints.up("laptop")]: {
+      marginTop: "50px",
+      fontSize: "24px",
+    },
+    marginTop: "50px",
+    fontSize: "16px",
+    animation: `${blink} 1.5s linear infinite`,
+    "-webkit-text-fill-color": inUse ? "#950764" : "#077395", // TODO check  can i use?
+    "-webkit-text-stroke-color": inUse ? "#FD275A" : "#273CFD",
+    "-webkit-text-stroke-width": "1px",
+  })
+);
+
+export const MainPageTemplate: FC<MainPageTemplateProps> = ({
+  menuList,
+  currentUseStatusText,
+  inUse,
+}) => (
   <MainPageWrapper container direction="column">
     <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
     <ImageCardList menuList={menuList} />
+    <CurrentUseStatus inUse={inUse}>{currentUseStatusText}</CurrentUseStatus>
   </MainPageWrapper>
 );
