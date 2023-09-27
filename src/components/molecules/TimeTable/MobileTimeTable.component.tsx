@@ -1,5 +1,4 @@
 import { FC } from "react";
-import dayjs from "dayjs";
 import { styled, Grid } from "@mui/material";
 
 import { TimeTableType } from "./TimeTable.type";
@@ -26,48 +25,34 @@ const TimeTable = styled(Grid)(() => ({
 export const MobileTimeTable: FC<TimeTableType> = ({
   timeTable,
   checkReserveState,
+  isBtnDisabled,
 }) => {
-  const { selectedDate, selectedTime, setSelectedTime } = useReservationStore();
+  const { selectedTime, setSelectedTime } = useReservationStore();
 
   const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
     checkReserveState(time);
   };
-  const curDate = new Date();
-  const currentTime = dayjs(dayjs(), "HH:mm");
-  const disableButton = (): boolean => {
-    if (selectedDate) {
-      const newDate = new Date(selectedDate);
-      if (newDate.getDate() === curDate.getDate()) {
-        return true;
-      }
-    }
-    return false;
-  };
 
   return (
     <TimeTableWrapper container direction="row">
       <TimeTable columnGap={1}>
-        {timeTable.morning.map((time) => (
+        {timeTable.morning.map((time: TimeTableDetail) => (
           <ChipButton
             className={selectedTime.startTime === time.startTime ? "check" : ""}
             onClick={() => handleChipBtnClick(time)}
             label={`${time.startTime} - ${time.endTime}`}
             key={time.startTime}
-            disabled={
-              disableButton() && currentTime > dayjs(time.startTime, "HH:mm")
-            }
+            disabled={isBtnDisabled(time)}
           />
         ))}
-        {timeTable.afternoon.map((time) => (
+        {timeTable.afternoon.map((time: TimeTableDetail) => (
           <ChipButton
             className={selectedTime.startTime === time.startTime ? "check" : ""}
             onClick={() => handleChipBtnClick(time)}
             label={`${time.startTime} - ${time.endTime}`}
             key={time.startTime}
-            disabled={
-              disableButton() && currentTime > dayjs(time.startTime, "HH:mm")
-            }
+            disabled={isBtnDisabled(time)}
           />
         ))}
       </TimeTable>

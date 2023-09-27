@@ -1,5 +1,4 @@
 import { FC, useState } from "react";
-import dayjs from "dayjs";
 import { styled, Box, Tabs, Tab, Grid } from "@mui/material";
 
 import { TimeTableType } from "./TimeTable.type";
@@ -89,10 +88,11 @@ const TimeTableWrapper = styled(Grid)({});
 export const WebTimeTable: FC<TimeTableType> = ({
   timeTable,
   checkReserveState,
+  isBtnDisabled,
 }) => {
   const currentDate = new Date();
   const [value, setValue] = useState(currentDate.getHours() >= 12 ? 1 : 0);
-  const { selectedTime, selectedDate, setSelectedTime, setIsReserved } =
+  const { selectedTime, setSelectedTime, setIsReserved } =
     useReservationStore();
 
   const handleChange = (event: React.SyntheticEvent, newValue: number) => {
@@ -104,18 +104,6 @@ export const WebTimeTable: FC<TimeTableType> = ({
   const handleChipBtnClick = (time: TimeTableDetail) => {
     setSelectedTime(time);
     checkReserveState(time);
-  };
-
-  const curDate = new Date();
-  const currentTime = dayjs(dayjs(), "HH:mm");
-  const disableButton = (): boolean => {
-    if (selectedDate) {
-      const newDate = new Date(selectedDate);
-      if (newDate.getDate() === curDate.getDate()) {
-        return true;
-      }
-    }
-    return false;
   };
 
   return (
@@ -131,7 +119,7 @@ export const WebTimeTable: FC<TimeTableType> = ({
         </StyledTabs>
         <StyledTablPanel value={value} index={0}>
           <TimeTableWrapper container columnGap={1} rowGap={1}>
-            {timeTable.morning.map((time) => (
+            {timeTable.morning.map((time: TimeTableDetail) => (
               <ChipButton
                 className={
                   selectedTime.startTime === time.startTime ? "check" : ""
@@ -139,17 +127,14 @@ export const WebTimeTable: FC<TimeTableType> = ({
                 onClick={() => handleChipBtnClick(time)}
                 label={`${time.startTime} - ${time.endTime}`}
                 key={time.startTime}
-                disabled={
-                  disableButton() &&
-                  currentTime > dayjs(time.startTime, "HH:mm")
-                }
+                disabled={isBtnDisabled(time)}
               />
             ))}
           </TimeTableWrapper>
         </StyledTablPanel>
         <StyledTablPanel value={value} index={1}>
           <TimeTableWrapper container columnGap={1} rowGap={1}>
-            {timeTable.afternoon.map((time) => (
+            {timeTable.afternoon.map((time: TimeTableDetail) => (
               <ChipButton
                 className={
                   selectedTime.startTime === time.startTime ? "check" : ""
@@ -157,10 +142,7 @@ export const WebTimeTable: FC<TimeTableType> = ({
                 onClick={() => handleChipBtnClick(time)}
                 label={`${time.startTime} - ${time.endTime}`}
                 key={time.startTime}
-                disabled={
-                  disableButton() &&
-                  currentTime > dayjs(time.startTime, "HH:mm")
-                }
+                disabled={isBtnDisabled(time)}
               />
             ))}
           </TimeTableWrapper>
