@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 import { ThingReserveStatus } from "../../../model/ReservationType";
 import { SECOND, queryKeys } from "../../../react-query";
 import { useAuthStore } from "../../../zustand";
@@ -20,7 +21,7 @@ async function getThingReserveStatus(
 export const useCanReserveThing = () => {
   const { isLoggedIn, atk } = useAuthStore(); // TODO change this to hook that will be introduced in another PR
 
-  const { data } = useQuery<ThingReserveStatus>(
+  const { data, isFetching } = useQuery<ThingReserveStatus>(
     [queryKeys.currentUseStatus],
     () => getThingReserveStatus(MASSAGE_CHAIR_THING_ID),
     {
@@ -30,12 +31,16 @@ export const useCanReserveThing = () => {
     }
   );
 
-  const currMinute = new Date().getMinutes();
-  const canReserve =
-    ((currMinute >= 0 && currMinute <= 20) ||
-      (currMinute >= 30 && currMinute <= 50)) &&
-    data?.useYn !== undefined &&
-    data.useYn;
+  const canReserve = useMemo(() => {
+    const currMinute = new Date().getMinutes();
+
+    return (
+      ((currMinute >= 0 && currMinute <= 20) ||
+        (currMinute >= 30 && currMinute <= 50)) &&
+      data?.useYn !== undefined &&
+      data.useYn
+    );
+  }, [isFetching]);
 
   return canReserve;
 };
