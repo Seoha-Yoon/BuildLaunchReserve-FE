@@ -12,7 +12,7 @@ async function getThingReserveStatus(
   thingId: number
 ): Promise<ThingReserveStatus> {
   const { data } = await Api.get<ThingReserveStatus>(
-    `/thing/status/${thingId}`
+    `/thing/${thingId}/status`
   );
 
   return data;
