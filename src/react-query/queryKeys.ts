@@ -11,4 +11,5 @@ export const queryKeys = {
   teams: "teams",
   updateMemberTeam: "updateMemberTeam",
   reservation: "reservation",
+  currentUseStatus: "currentUseStatus",
 };

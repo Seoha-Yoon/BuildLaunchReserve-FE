@@ -8,7 +8,7 @@ import { queryKeys } from "../../../react-query";
 import { useAuthStore } from "../../../zustand";
 import { EBoolean } from "../../../common/commonContants";
 
-async function getReservationStatus(
+ async function getReservationStatus(
   thingId: number,
   year: string,
   month: string,
