@@ -26,16 +26,19 @@ const scrollTimetableToGivenTime = (
   allAvailableTimes: TimeTableDetail[],
   time: string
 ) => {
-  const idx = allAvailableTimes.findIndex(
-    (timeSlot) => timeSlot.startTime <= time && time <= timeSlot.endTime
-  );
+  const idx = allAvailableTimes.findIndex((timeSlot, idx) => {
+    if (idx === allAvailableTimes.length - 1 && timeSlot.endTime === time) {
+      return true;
+    }
+    return timeSlot.startTime <= time && time < timeSlot.endTime;
+  });
+
   if (idx >= 0) {
     const timetable = document.getElementById("timetable");
-    const itemWidth = (timetable?.childNodes.item(0) as HTMLDivElement)
-      .offsetWidth;
-    timetable?.scrollTo({
+    const item = timetable?.childNodes.item(idx) as HTMLDivElement;
+    timetable?.scroll({
       top: 0,
-      left: itemWidth * idx,
+      left: item.offsetLeft - 300, // TODO  하드코딩 괜찮나..?
       behavior: "smooth",
     });
   }
@@ -54,13 +57,9 @@ export const MobileTimeTable: FC<TimeTableType> = ({
   };
 
   useEffect(() => {
-    const currTime = new Date()
-      .toLocaleTimeString("en-US", { hour12: false })
-      .slice(0, 5);
-
     scrollTimetableToGivenTime(
       timeTable.morning.concat(timeTable.afternoon),
-      currTime
+      "08:17" // TODO 다양한 시간대 테스트
     );
   }, []);
 
