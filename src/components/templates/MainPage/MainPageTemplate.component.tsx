@@ -29,11 +29,11 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
 }));
 
 interface CurrentUseStatusProps {
-  isFree: boolean;
+  canReserve: boolean;
 }
 
 const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
-  ({ theme, isFree }) => ({
+  ({ theme, canReserve }) => ({
     [theme.breakpoints.up("laptop")]: {
       marginTop: "50px",
       fontSize: "24px",
@@ -41,10 +41,10 @@ const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
     marginTop: "50px",
     fontSize: "16px",
     animation: `${blink} 1.5s linear infinite`,
-    "-webkit-text-fill-color": isFree
+    "-webkit-text-fill-color": canReserve
       ? theme.palette.useStatus.notInUseFillColor
       : theme.palette.useStatus.inUseFillColor,
-    "-webkit-text-stroke-color": isFree
+    "-webkit-text-stroke-color": canReserve
       ? theme.palette.useStatus.notInUseStrokeColor
       : theme.palette.useStatus.inUseStrokeColor,
     "-webkit-text-stroke-width": "1px",
@@ -54,11 +54,11 @@ const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
 export const MainPageTemplate: FC<MainPageTemplateProps> = ({
   menuList,
   currentUseStatusText,
-  isFree,
+  canReserve,
 }) => (
   <MainPageWrapper container direction="column">
     <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
     <ImageCardList menuList={menuList} />
-    <CurrentUseStatus isFree={isFree}>{currentUseStatusText}</CurrentUseStatus>
+    <CurrentUseStatus canReserve={canReserve}>{currentUseStatusText}</CurrentUseStatus>
   </MainPageWrapper>
 );

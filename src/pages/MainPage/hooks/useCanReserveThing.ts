@@ -17,7 +17,7 @@ async function getThingReserveStatus(
   return data;
 }
 
-export const useCurrentUseStatus = () => {
+export const useCanReserveThing = () => {
   const { isLoggedIn, atk } = useAuthStore(); // TODO change this to hook that will be introduced in another PR
 
   const { data } = useQuery<ThingReserveStatus>(
@@ -30,5 +30,12 @@ export const useCurrentUseStatus = () => {
     }
   );
 
-  return data?.useYn === undefined ? false : data?.useYn;
+  const currMinute = new Date().getMinutes();
+  const canReserve =
+    ((currMinute >= 0 && currMinute <= 20) ||
+      (currMinute >= 30 && currMinute <= 50)) &&
+    data?.useYn !== undefined &&
+    data.useYn;
+
+  return canReserve;
 };
