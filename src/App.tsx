@@ -18,8 +18,8 @@ import {
   ReservationPage,
   ErrorPage,
   AuthRequiredApp,
+  ErrorType,
 } from "./pages";
-import { ErrorType } from "./pages/ErrorPage/ErrorPage.type";
 
 const NotLoggedInApp = () => (
   <Routes>
