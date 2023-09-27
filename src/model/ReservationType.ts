@@ -21,7 +21,7 @@ export interface ReservationStatus {
 }
 
 export interface ThingReserveStatus {
-  useYn: boolean;
+  isFree: boolean;
 }
 
 export interface TimeTableDetail {
