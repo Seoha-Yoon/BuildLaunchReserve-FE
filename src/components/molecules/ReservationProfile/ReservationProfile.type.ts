@@ -1,5 +1,5 @@
 export interface ReservationProfileType {
-  imgUrl: string;
-  name: string;
+  imgUrl?: string;
+  name?: string;
   size?: "s" | "m" | "l";
 }

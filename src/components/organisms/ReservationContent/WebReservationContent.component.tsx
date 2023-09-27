@@ -39,8 +39,8 @@ export const WebReservationContent: FC<ReservationContentProps> = ({
         {timeTable && (
           <WebTimeTable
             timeTable={timeTable}
-            checkReserveState={checkIsReserved}
             isBtnDisabled={isBtnDisabled}
+            checkReserveState={checkIsReserved}
           />
         )}
       </ListItem>

@@ -1,6 +1,6 @@
 export interface ReservationInfo {
-  nickname: string;
-  profileImageUrl: string;
+  nickname?: string;
+  profileImageUrl?: string;
   startTime: string;
   endTime: string;
 }
