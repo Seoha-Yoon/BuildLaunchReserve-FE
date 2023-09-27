@@ -41,8 +41,12 @@ const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
     marginTop: "50px",
     fontSize: "16px",
     animation: `${blink} 1.5s linear infinite`,
-    "-webkit-text-fill-color": inUse ? "#950764" : "#077395",
-    "-webkit-text-stroke-color": inUse ? "#FD275A" : "#273CFD",
+    "-webkit-text-fill-color": inUse
+      ? theme.palette.useStatus.inUseFillColor
+      : theme.palette.useStatus.notInUseFillColor,
+    "-webkit-text-stroke-color": inUse
+      ? theme.palette.useStatus.inUseStrokeColor
+      : theme.palette.useStatus.notInUseStrokeColor,
     "-webkit-text-stroke-width": "1px",
   })
 );
