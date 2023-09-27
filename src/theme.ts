@@ -16,10 +16,19 @@ type Partialize<T> = {
     : Partial<T[P]>;
 };
 
-type CustomPalette = Record<
-  "selectGreen" | "primaryPink" | "secondaryBlue" | "cancelRed" | "white",
-  PaletteColor
->;
+interface CustomPalette {
+  selectGreen: PaletteColor;
+  primaryPink: PaletteColor;
+  secondaryBlue: PaletteColor;
+  cancelRed: PaletteColor;
+  white: PaletteColor;
+  useStatus: {
+    inUseFillColor: string;
+    inUseStrokeColor: string;
+    notInUseFillColor: string;
+    notInUseStrokeColor: string;
+  };
+}
 
 type CustomSimple = Record<"grey", Color>;
 
@@ -86,6 +95,12 @@ const theme = createTheme({
       300: "#888888",
       200: "#DDDDDD",
       100: "#EBEBEB",
+    },
+    useStatus: {
+      inUseFillColor: "#950764",
+      inUseStrokeColor: "#FD275A",
+      notInUseFillColor: "#077395",
+      notInUseStrokeColor: "#273CFD",
     },
   },
 });

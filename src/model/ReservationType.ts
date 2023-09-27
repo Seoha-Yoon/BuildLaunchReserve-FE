@@ -20,6 +20,10 @@ export interface ReservationStatus {
   reservedDtoList: ReservationInfo[];
 }
 
+export interface ThingReserveStatus {
+  isFree: boolean;
+}
+
 export interface TimeTableDetail {
   startTime: string;
   endTime: string;
