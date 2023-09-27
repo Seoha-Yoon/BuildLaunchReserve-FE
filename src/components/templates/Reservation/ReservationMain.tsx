@@ -105,8 +105,6 @@ export const ReservationMain: FC<ReservationMainProps> = ({
   thingId,
 }) => {
   // zustand
-  const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
-
   const {
     selectedDate,
     selectedTime,
@@ -116,6 +114,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     setSelectedTime,
   } = useReservationStore();
   // react-query
+  const { setModalType, setHeaderTitle, setMainContent } = useModalStore();
   const { reservations, updateDate } = useReservationStatus(thingId);
   const menu = useReservationMenu(thingId);
   // for DatePicker
@@ -194,6 +193,14 @@ export const ReservationMain: FC<ReservationMainProps> = ({
   const currentTime = dayjs(dayjs(), "HH:mm");
 
   const disableButton = (time: TimeTableDetail): boolean => {
+    const checkIsReserved = reservations?.reservedDtoList.findIndex(
+      ({ startTime }) => startTime.slice(0, 5) === time.startTime
+    );
+
+    if (checkIsReserved !== -1) {
+      return true;
+    }
+
     if (selectedDate) {
       const newDate = new Date(selectedDate);
       if (
@@ -208,7 +215,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
 
   useEffect(() => {
     createTimeTable();
-  }, []);
+  }, [reservations, selectedThing]);
 
   return (
     <ReservationWrapper

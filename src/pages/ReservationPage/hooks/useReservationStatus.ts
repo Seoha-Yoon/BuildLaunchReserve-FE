@@ -6,15 +6,17 @@ import Api from "../../../services/ApiService";
 import { getDateDetail } from "./dateDetail";
 import { queryKeys } from "../../../react-query";
 import { useAuthStore } from "../../../zustand";
+import { EBoolean } from "../../../common/commonContants";
 
  async function getReservationStatus(
   thingId: number,
   year: string,
   month: string,
-  day: string
+  day: string,
+  anonymous: EBoolean
 ): Promise<ReservationStatus> {
   const { data } = await Api.get<ReservationStatus>(
-    `/reserve/${thingId}?year=${year}&month=${month}&day=${day}`
+    `/reserve/${thingId}?year=${year}&month=${month}&day=${day}&anonymous=${anonymous}`
   );
   return data;
 }
@@ -36,7 +38,14 @@ export function useReservationStatus(thingId: number): {
 
   const { data: reservations = fallback } = useQuery<ReservationStatus>(
     [queryKeys.reservation, date.year, date.month, date.day],
-    () => getReservationStatus(thingId, date.year, date.month, date.day),
+    () =>
+      getReservationStatus(
+        thingId,
+        date.year,
+        date.month,
+        date.day,
+        EBoolean.TRUE
+      ),
     {
       enabled: isLoggedIn && atk !== null && atk.length > 0,
     }

@@ -35,16 +35,11 @@ const ButtonWrapper = styled(Box)({
 
 export const MobileReservationContent: FC<ReservationContentProps> = ({
   timeTable,
-  checkIsReserved,
   handleReservationBtnClick,
   isBtnDisabled,
+  checkIsReserved,
 }) => {
-  const {
-    selectedTime,
-    isReserved,
-
-    selectedInfo,
-  } = useReservationStore();
+  const { selectedTime, isReserved, selectedInfo } = useReservationStore();
 
   return (
     <ReservationContentWrapper>
@@ -52,8 +47,8 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
         {timeTable && (
           <MobileTimeTable
             timeTable={timeTable}
-            checkReserveState={checkIsReserved}
             isBtnDisabled={isBtnDisabled}
+            checkReserveState={checkIsReserved}
           />
         )}
       </ListItem>
@@ -67,8 +62,8 @@ export const MobileReservationContent: FC<ReservationContentProps> = ({
           )}
           {isReserved && selectedInfo && (
             <ReservationProfile
-              name={selectedInfo.nickname}
-              imgUrl={selectedInfo.profileImageUrl}
+              name={selectedInfo?.nickname}
+              imgUrl={selectedInfo?.profileImageUrl}
               size="s"
             />
           )}
