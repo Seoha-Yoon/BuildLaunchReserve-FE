@@ -6,16 +6,16 @@ import { useCurrentUseStatus } from "./hooks/useCurrentUseStatus";
 
 export const MainPage: FC<MainPageProps> = () => {
   const menuList = useMenu();
-  const inUse = useCurrentUseStatus();
+  const isFree = useCurrentUseStatus();
   return (
     <MainPageTemplate
       menuList={menuList}
       currentUseStatusText={
-        inUse
-          ? "현재 안마의자가 사용중이에요!"
-          : "현재 안마의자를 사용할 수 있어요!"
+        isFree
+          ? "현재 안마의자를 사용할 수 있어요!"
+          : "현재 안마의자가 사용중이에요!"
       }
-      inUse={inUse}
+      isFree={isFree}
     />
   );
 };

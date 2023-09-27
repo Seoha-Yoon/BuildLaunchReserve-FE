@@ -29,11 +29,11 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
 }));
 
 interface CurrentUseStatusProps {
-  inUse: boolean;
+  isFree: boolean;
 }
 
 const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
-  ({ theme, inUse }) => ({
+  ({ theme, isFree }) => ({
     [theme.breakpoints.up("laptop")]: {
       marginTop: "50px",
       fontSize: "24px",
@@ -41,12 +41,12 @@ const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
     marginTop: "50px",
     fontSize: "16px",
     animation: `${blink} 1.5s linear infinite`,
-    "-webkit-text-fill-color": inUse
-      ? theme.palette.useStatus.inUseFillColor
-      : theme.palette.useStatus.notInUseFillColor,
-    "-webkit-text-stroke-color": inUse
-      ? theme.palette.useStatus.inUseStrokeColor
-      : theme.palette.useStatus.notInUseStrokeColor,
+    "-webkit-text-fill-color": isFree
+      ? theme.palette.useStatus.notInUseFillColor
+      : theme.palette.useStatus.inUseFillColor,
+    "-webkit-text-stroke-color": isFree
+      ? theme.palette.useStatus.notInUseStrokeColor
+      : theme.palette.useStatus.inUseStrokeColor,
     "-webkit-text-stroke-width": "1px",
   })
 );
@@ -54,11 +54,11 @@ const CurrentUseStatus = styled(Typography)<CurrentUseStatusProps>(
 export const MainPageTemplate: FC<MainPageTemplateProps> = ({
   menuList,
   currentUseStatusText,
-  inUse,
+  isFree,
 }) => (
   <MainPageWrapper container direction="column">
     <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
     <ImageCardList menuList={menuList} />
-    <CurrentUseStatus inUse={inUse}>{currentUseStatusText}</CurrentUseStatus>
+    <CurrentUseStatus isFree={isFree}>{currentUseStatusText}</CurrentUseStatus>
   </MainPageWrapper>
 );

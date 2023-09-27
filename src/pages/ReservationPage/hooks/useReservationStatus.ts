@@ -7,7 +7,7 @@ import { getDateDetail } from "./dateDetail";
 import { queryKeys } from "../../../react-query";
 import { useAuthStore } from "../../../zustand";
 
-export async function getReservationStatus(
+ async function getReservationStatus(
   thingId: number,
   year: string,
   month: string,
