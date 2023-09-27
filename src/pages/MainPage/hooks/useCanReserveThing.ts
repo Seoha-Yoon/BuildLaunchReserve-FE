@@ -37,7 +37,7 @@ export const useCanReserveThing = () => {
     return (
       ((currMinute >= 0 && currMinute <= 20) ||
         (currMinute >= 30 && currMinute <= 50)) &&
-      data?.isFree!== undefined &&
+      data?.isFree !== undefined &&
       data.isFree
     );
   }, [isFetching]);

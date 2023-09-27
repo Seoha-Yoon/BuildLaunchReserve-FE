@@ -6,6 +6,7 @@ import Api from "../../../services/ApiService";
 import { RetrieveTokenResponseType } from "../SlackLoginHandlerPage.type";
 import { useAuthStore } from "../../../zustand";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
+import { AuthError, AuthErrorCode } from "../../ErrorPage";
 
 const retrieveTokens = async (authCode: string | null) => {
   const response = await Api.get<RetrieveTokenResponseType>("/auth/login", {
@@ -17,15 +18,18 @@ const retrieveTokens = async (authCode: string | null) => {
 
 export const useSlackLogin = (authCode: string | null) => {
   const navigate = useNavigate();
-  const { setIsLoggedIn, setAtk } = useAuthStore();
+  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
+  const setAtk = useAuthStore((state) => state.setAtk);
   const {
     data: response,
     isSuccess,
     isError,
-  } = useQuery([queryKeys.login], () => retrieveTokens(authCode));
+  } = useQuery([queryKeys.login], () => retrieveTokens(authCode), {
+    useErrorBoundary: false,
+  });
 
   useEffect(() => {
-    if (isSuccess && response?.data.accessToken) {
+    if (isSuccess && response?.data) {
       localStorage.setItem(CLIENT_DEVICE_ID_KEY, response?.data.clientDeviceId);
       setIsLoggedIn(true); // NOTE AuthRequiredApp 컴포 제외 유일하게 로그인 상태값을 바꿀 수 있는 곳으로 해야할듯
       setAtk(response?.data.accessToken);
@@ -35,13 +39,16 @@ export const useSlackLogin = (authCode: string | null) => {
         navigate("/");
       }
     }
+  }, [response?.data, isSuccess]);
 
+  useEffect(() => {
     if (isError) {
-      setIsLoggedIn(false);
-      setAtk(null);
-      navigate("/");
+      throw new AuthError(
+        "error while reissuing ATK",
+        AuthErrorCode.SLACK_LOGIN_ERROR
+      );
     }
-  }, [response?.data.accessToken, isSuccess, isError]);
+  }, [isError]);
 
   return { response, isSuccess, isError };
 };

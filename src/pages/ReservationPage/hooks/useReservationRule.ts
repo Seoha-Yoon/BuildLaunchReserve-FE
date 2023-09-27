@@ -2,7 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Thing } from "../../../model/ReservationType";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query";
-import { useAuthStore, useThingStore } from "../../../zustand";
+import { useThingStore } from "../../../zustand";
+import { useIsAuthenticated } from "../../AuthRequiredApp/hooks/useIsAuthenticated";
 
 async function getReservationRule(thingId: number): Promise<Thing> {
   const { data } = await Api.get<Thing>(`/thing/policy/${thingId}`);
@@ -10,7 +11,7 @@ async function getReservationRule(thingId: number): Promise<Thing> {
 }
 
 export function useReservationRule(thingId: number): Thing | undefined {
-  const { isLoggedIn, atk } = useAuthStore();
+  const isAuthenticated = useIsAuthenticated();
   const { selectedThing } = useThingStore();
   const { data } = useQuery<Thing>(
     [queryKeys.reservation],
@@ -19,7 +20,7 @@ export function useReservationRule(thingId: number): Thing | undefined {
         selectedThing?.thingId ? selectedThing.thingId : thingId
       ),
     {
-      enabled: isLoggedIn && atk !== null && atk.length > 0,
+      enabled: isAuthenticated,
     }
   );
   return data;

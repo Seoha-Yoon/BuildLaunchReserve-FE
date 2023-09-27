@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
+import { AxiosError } from "axios";
 import customTheme from "./theme";
 import {
   ReservationCompleteMain,
@@ -17,6 +18,7 @@ import {
   ReservationPage,
   ErrorPage,
   AuthRequiredApp,
+  ErrorType,
 } from "./pages";
 
 const NotLoggedInApp = () => (
@@ -43,7 +45,7 @@ const LoggedInApp = () => (
           element={<ReservationCompleteMain />}
         />
       </Route>
-      <Route path="/*" element={<ErrorPage type="notFound" error={null} />} />
+      <Route path="/*" element={<ErrorPage type={ErrorType.NOT_FOUND} error={null} />} />
     </Route>
   </Routes>
 );
@@ -52,12 +54,11 @@ const FallbackComponent = ({
   error,
   resetErrorBoundary,
 }: {
-  error: any;
+  error: Error | AxiosError | null;
   resetErrorBoundary: () => void;
 }) => (
   <ErrorPage
-    type="error"
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
+    type={undefined}
     error={error}
     resetErrorBoundary={resetErrorBoundary}
   />

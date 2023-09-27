@@ -20,11 +20,14 @@ const logout = async () => {
 };
 
 export const useLogout = () => {
-  const { setIsLoggedIn, setAtk } = useAuthStore();
+  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
+  const setAtk = useAuthStore((state) => state.setAtk);
+
   const { isError, isSuccess, refetch } = useQuery({
     queryKey: [queryKeys.logout],
     queryFn: () => logout(),
     enabled: false,
+    useErrorBoundary: false,
   });
 
   useEffect(() => {

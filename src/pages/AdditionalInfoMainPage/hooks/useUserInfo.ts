@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
-import { useAuthStore } from "../../../zustand";
+import { useIsAuthenticated } from "../../AuthRequiredApp/hooks/useIsAuthenticated";
 
 interface UserInfoResponse {
   nickName: string;
@@ -19,7 +19,7 @@ const getUserInfo = async (): Promise<UserInfoResponse> => {
 };
 
 export const useUserInfo = () => {
-  const { isLoggedIn, atk } = useAuthStore();
+  const isAuthenticated = useIsAuthenticated();
   const {
     data: response,
     isSuccess,
@@ -27,7 +27,7 @@ export const useUserInfo = () => {
   } = useQuery<UserInfoResponse>({
     queryKey: [queryKeys.userInfo],
     queryFn: () => getUserInfo(),
-    enabled: isLoggedIn && atk !== null && atk.length > 0,
+    enabled: isAuthenticated,
   });
 
   return { response, isSuccess, isError };
