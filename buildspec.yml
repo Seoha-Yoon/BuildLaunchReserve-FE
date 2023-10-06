@@ -9,15 +9,13 @@ phases:
     commands:
       - npm update
       - npm install
-    runas: root
+    run-as: root
   build:
     commands:
       - echo Build started on `date`
       - ls
       - npm run build
-      - cd ./build
-      - ls
-    runas: root
+    run-as: root
   post_build:
     commands:
       - ls -al
