@@ -5,10 +5,6 @@ env:
     TZ: "Asia/Seoul"
     
 phases:
-  install:
-    commands:
-      - npm install
-    runas: root
   build:
     commands:
       - echo Build started on `date`
