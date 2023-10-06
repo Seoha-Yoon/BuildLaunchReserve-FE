@@ -9,7 +9,8 @@ phases:
     runtime-versions:
       java: corretto11
     commands:
-      - apt-get install npm
+      - apt update
+      - apt install nodejs npm
     runas: root
   build:
     commands:
