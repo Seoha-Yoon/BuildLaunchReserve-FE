@@ -8,6 +8,9 @@ phases:
   install:
     runtime-versions:
       java: corretto11
+    commands:
+      - apt-get install npm
+    runas: root
   build:
     commands:
       - echo Build started on `date`
