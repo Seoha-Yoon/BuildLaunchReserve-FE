@@ -1,0 +1,20 @@
+version: 0.2
+
+env:
+  variables:
+    TZ: "Asia/Seoul"
+    
+phases:
+  install:
+    runtime-versions:
+      java: corretto11
+  build:
+    commands:
+      - echo Build started on `date`
+      - npm run build
+      - cd ./build
+      - ls
+  post_build:
+    commands:
+      - ls -al
+      - aws s3 cp --recursive ./build s3://build-launch-reserve-react-test
