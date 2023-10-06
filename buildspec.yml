@@ -6,8 +6,6 @@ env:
     
 phases:
   install:
-    runtime-versions:
-      java: corretto11
     commands:
       - npm install
     runas: root
