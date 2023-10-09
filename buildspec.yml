@@ -20,3 +20,4 @@ phases:
     commands:
       - ls -al
       - aws s3 cp --recursive ./build s3://build-launch-reserve-app
+      - aws cloudfront create-invalidation --distribution-id E2CYT58TYWR2JQ --paths "/*"
