@@ -19,5 +19,5 @@ phases:
   post_build:
     commands:
       - ls -al
-      - aws s3 cp --recursive ./build s3://build-launch-reserve-app
+      - aws s3 cp --recursive ./build s3://build-launch-reserve-react-test
       - aws cloudfront create-invalidation --distribution-id E2CYT58TYWR2JQ --paths "/*"
