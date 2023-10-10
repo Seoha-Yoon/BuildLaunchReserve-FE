@@ -6,16 +6,27 @@ import { useCanReserveThing } from "./hooks/useCanReserveThing";
 
 export const MainPage: FC<MainPageProps> = () => {
   const menuList = useMenu();
-  const canReserve = useCanReserveThing();
+  const reserveStatus = useCanReserveThing();
+
+  let currentUseStatusText;
+  if (reserveStatus.isFree && reserveStatus.isReserveAvailTime) {
+    currentUseStatusText = "현재 시간대의 안마의자 예약이 가능합니다!";
+  }
+
+  if (!reserveStatus.isFree && reserveStatus.isReserveAvailTime) {
+    currentUseStatusText = "현재 시간대의 안마의자 예약이 불가능합니다!";
+  }
+
+  if (reserveStatus.isFree && !reserveStatus.isReserveAvailTime) {
+    currentUseStatusText =
+      "지금은 예약 없이 자율적으로 이용 가능한 시간입니다.";
+  }
+
   return (
     <MainPageTemplate
       menuList={menuList}
-      currentUseStatusText={
-        canReserve
-          ? "현재 안마의자를 사용할 수 있어요!"
-          : "현재 안마의자가 사용중이에요!"
-      }
-      canReserve={canReserve}
+      currentUseStatusText={currentUseStatusText || ""}
+      canUse={reserveStatus.isFree}
     />
   );
 };

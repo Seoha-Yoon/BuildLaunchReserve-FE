@@ -31,7 +31,7 @@ export const useCanReserveThing = () => {
     }
   );
 
-  const canReserve = useMemo(() => {
+  const isFree = useMemo(() => {
     const currMinute = new Date().getMinutes();
 
     return (
@@ -42,5 +42,7 @@ export const useCanReserveThing = () => {
     );
   }, [isFetching]);
 
-  return canReserve;
+  return { isFree, isReserveAvailTime: data?.isReserveAvailTime };
+  // isFree 현재 예약대상이 사용중이지 않고, 현시간 예약슬롯 기준 종료 10분전 이전
+  // isReserveAvailTime 예약대상의 정책상 예약가능한 시간대인지 의미
 };
