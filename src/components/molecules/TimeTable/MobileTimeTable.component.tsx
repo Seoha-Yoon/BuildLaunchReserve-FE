@@ -38,7 +38,7 @@ const scrollTimetableToGivenTime = (
     const item = timetable?.childNodes.item(idx) as HTMLDivElement;
     timetable?.scroll({
       top: 0,
-      left: item.offsetLeft - 300, // TODO  하드코딩 괜찮나..?
+      left: item.offsetLeft - 300, 
       behavior: "smooth",
     });
   }
@@ -59,7 +59,7 @@ export const MobileTimeTable: FC<TimeTableType> = ({
   useEffect(() => {
     scrollTimetableToGivenTime(
       timeTable.morning.concat(timeTable.afternoon),
-      "08:17" // TODO 다양한 시간대 테스트
+      new Date().toLocaleTimeString("en-US", { hour12: false }).slice(0, 5)
     );
   }, []);
 
