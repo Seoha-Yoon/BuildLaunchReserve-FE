@@ -116,7 +116,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
   // react-query
   const { setModalType, setHeaderTitle, setMainContent } = useModalStore();
   const { reservations, updateDate } = useReservationStatus(thingId);
-  const menu = useReservationMenu(thingId);
+  const { response: menu } = useReservationMenu(thingId, true);
   // for DatePicker
   const formats = {
     monthAndYear: "YYYY.MM",

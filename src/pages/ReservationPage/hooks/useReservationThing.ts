@@ -10,18 +10,18 @@ async function getReservationMenu(thingId: number): Promise<MenuType> {
   return data;
 }
 
-export function useReservationMenu(thingId: number): MenuType | undefined {
+export const useReservationMenu = (thingId: number, enabled: boolean) => {
   const { selectedThing } = useThingStore();
   const isAuthenticated = useIsAuthenticated();
-  const { data } = useQuery<MenuType>(
+  const { data: response, refetch } = useQuery<MenuType>(
     [queryKeys.menu, thingId],
     () =>
       getReservationMenu(
         selectedThing?.thingId ? selectedThing.thingId : thingId
       ),
     {
-      enabled: isAuthenticated,
+      enabled: isAuthenticated && enabled,
     }
   );
-  return data;
-}
+  return { response, refetch };
+};
