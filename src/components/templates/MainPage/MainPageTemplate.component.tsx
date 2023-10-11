@@ -29,12 +29,12 @@ const MainPageIntro = styled(Typography)(({ theme }) => ({
 }));
 
 interface CurrentUseStatusProps {
-  canReserve: boolean;
+  canUse: boolean;
 }
 
 const CurrentUseStatus = styled(Typography, {
-  shouldForwardProp: (prop) => prop !== "canReserve",
-})<CurrentUseStatusProps>(({ theme, canReserve }) => ({
+  shouldForwardProp: (prop) => prop !== "canUse",
+})<CurrentUseStatusProps>(({ theme, canUse }) => ({
   [theme.breakpoints.up("laptop")]: {
     marginTop: "50px",
     fontSize: "24px",
@@ -42,10 +42,10 @@ const CurrentUseStatus = styled(Typography, {
   marginTop: "50px",
   fontSize: "16px",
   animation: `${blink} 1.5s linear infinite`,
-  WebkitTextFillColor: canReserve
+  WebkitTextFillColor: canUse
     ? theme.palette.useStatus.notInUseFillColor
     : theme.palette.useStatus.inUseFillColor,
-  WebkitTextStrokeColor: canReserve
+  WebkitTextStrokeColor: canUse
     ? theme.palette.useStatus.notInUseStrokeColor
     : theme.palette.useStatus.inUseStrokeColor,
   WebkitTextStrokeWidth: "1px",
@@ -54,13 +54,11 @@ const CurrentUseStatus = styled(Typography, {
 export const MainPageTemplate: FC<MainPageTemplateProps> = ({
   menuList,
   currentUseStatusText,
-  canReserve,
+  canUse,
 }) => (
   <MainPageWrapper container direction="column">
     <MainPageIntro>예약을 원하는 서비스를 선택하세요.</MainPageIntro>
     <ImageCardList menuList={menuList} />
-    <CurrentUseStatus canReserve={canReserve}>
-      {currentUseStatusText}
-    </CurrentUseStatus>
+    <CurrentUseStatus canUse={canUse}>{currentUseStatusText}</CurrentUseStatus>
   </MainPageWrapper>
 );

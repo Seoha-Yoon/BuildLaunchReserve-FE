@@ -1,4 +1,4 @@
-import { FC } from "react";
+import { FC, useEffect } from "react";
 import { styled, Grid } from "@mui/material";
 
 import { TimeTableType } from "./TimeTable.type";
@@ -22,6 +22,28 @@ const TimeTable = styled(Grid)(() => ({
   marginRight: "10px",
 }));
 
+const scrollTimetableToGivenTime = (
+  allAvailableTimes: TimeTableDetail[],
+  time: string
+) => {
+  const idx = allAvailableTimes.findIndex((timeSlot, idx) => {
+    if (idx === allAvailableTimes.length - 1 && timeSlot.endTime === time) {
+      return true;
+    }
+    return timeSlot.startTime <= time && time < timeSlot.endTime;
+  });
+
+  if (idx >= 0) {
+    const timetable = document.getElementById("timetable");
+    const item = timetable?.childNodes.item(idx) as HTMLDivElement;
+    timetable?.scroll({
+      top: 0,
+      left: item.offsetLeft - 300, 
+      behavior: "smooth",
+    });
+  }
+};
+
 export const MobileTimeTable: FC<TimeTableType> = ({
   timeTable,
   checkReserveState,
@@ -34,9 +56,16 @@ export const MobileTimeTable: FC<TimeTableType> = ({
     checkReserveState(time);
   };
 
+  useEffect(() => {
+    scrollTimetableToGivenTime(
+      timeTable.morning.concat(timeTable.afternoon),
+      new Date().toLocaleTimeString("en-US", { hour12: false }).slice(0, 5)
+    );
+  }, []);
+
   return (
     <TimeTableWrapper container direction="row">
-      <TimeTable columnGap={1}>
+      <TimeTable id="timetable" columnGap={1}>
         {timeTable.morning.map((time: TimeTableDetail) => (
           <ChipButton
             className={selectedTime.startTime === time.startTime ? "check" : ""}

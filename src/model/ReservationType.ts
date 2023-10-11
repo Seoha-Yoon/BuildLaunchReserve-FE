@@ -22,6 +22,7 @@ export interface ReservationStatus {
 
 export interface ThingReserveStatus {
   isFree: boolean;
+  isReserveAvailTime: boolean;
 }
 
 export interface TimeTableDetail {

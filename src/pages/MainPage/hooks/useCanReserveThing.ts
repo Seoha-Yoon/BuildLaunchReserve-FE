@@ -2,8 +2,8 @@ import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { ThingReserveStatus } from "../../../model/ReservationType";
 import { SECOND, queryKeys } from "../../../react-query";
-import { useAuthStore } from "../../../zustand";
 import Api from "../../../services/ApiService";
+import { useIsAuthenticated } from "../../AuthRequiredApp/hooks/useIsAuthenticated";
 
 // 현재 안마의자만 서비스 중이므로 사용상태 조회 API 호출에 필요한 thing id는 안마의자의 thing id로 하드코딩함
 const MASSAGE_CHAIR_THING_ID = 1;
@@ -19,19 +19,19 @@ async function getThingReserveStatus(
 }
 
 export const useCanReserveThing = () => {
-  const { isLoggedIn, atk } = useAuthStore(); // TODO change this to hook that will be introduced in another PR
+  const isAuthenticated = useIsAuthenticated();
 
   const { data, isFetching } = useQuery<ThingReserveStatus>(
     [queryKeys.currentUseStatus],
     () => getThingReserveStatus(MASSAGE_CHAIR_THING_ID),
     {
-      enabled: isLoggedIn && atk !== null && atk.length > 0,
+      enabled: isAuthenticated,
       refetchInterval: 10 * SECOND,
-      refetchIntervalInBackground: true,
+      refetchIntervalInBackground: false,
     }
   );
 
-  const canReserve = useMemo(() => {
+  const isFree = useMemo(() => {
     const currMinute = new Date().getMinutes();
 
     return (
@@ -42,5 +42,7 @@ export const useCanReserveThing = () => {
     );
   }, [isFetching]);
 
-  return canReserve;
+  return { isFree, isReserveAvailTime: data?.isReserveAvailTime };
+  // isFree 현재 예약대상이 사용중이지 않고, 현시간 예약슬롯 기준 종료 10분전 이전
+  // isReserveAvailTime 예약대상의 정책상 예약가능한 시간대인지 의미
 };
