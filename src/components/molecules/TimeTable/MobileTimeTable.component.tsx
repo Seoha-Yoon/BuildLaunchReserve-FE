@@ -35,11 +35,13 @@ const scrollTimetableToGivenTime = (
 
   if (idx >= 0) {
     const timetable = document.getElementById("timetable");
+    if (!timetable) {
+      return;
+    }
     const item = timetable?.childNodes.item(idx) as HTMLDivElement;
-    timetable?.scroll({
-      top: 0,
-      left: item.offsetLeft - 300, 
+    item.scrollIntoView({
       behavior: "smooth",
+      inline: "center",
     });
   }
 };
