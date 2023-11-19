@@ -226,9 +226,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
       <LocalizationProvider dateAdapter={AdapterDayjs} dateFormats={formats}>
         <DatePickerWrapper>
           {!mobileScreen && (
-            <Typography fontSize={22}>{`예약 서비스 > ${
-              menu ? menu.name : ""
-            }`}</Typography>
+            <Typography fontSize={22}>{menu ? menu.name : ""}</Typography>
           )}
           <CustomDatePicker
             views={["day"]}
