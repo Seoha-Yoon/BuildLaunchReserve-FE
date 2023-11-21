@@ -46,8 +46,6 @@ export const useReissueToken = (enabled: boolean) => {
       return Math.floor(atkLifeSpan * 0.9) * SECOND;
     },
     refetchIntervalInBackground: true,
-    // reissue 관련 에러는 다른 에러 타입과 구분해야하므로 error boundary를 사용하지 않고 직접 구분 가능한 에러를 effect에서 발생시킨다.
-    // useErrorBoundary: false,
   });
 
   useEffect(() => {

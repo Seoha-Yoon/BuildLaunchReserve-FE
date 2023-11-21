@@ -26,8 +26,9 @@ const NotFoundMessage = styled(Typography)({
 
 // TODO 네트워크 에러시 에러페이지로 가는게 맞음.
 // TODO 로그인 에러시에는 로그인 페이지로!
-// TODO 모든 useErrorBoundary false 없애는 것이 목표
-// TODO #error라고 달아주는게 로그인 과정에서 필요한가?
+// TODO 로그인 한 후 메인 화면에서 사용현황 보여주는거에서 reissue 에러 안나는지
+// TODO axios에러는 내가 보기에 메인페이지로 가도록 해줘야하고, 뭐 로직 에러등은 이전 페이지 다시 띄워주는게 좋을듯
+// TODO useSlackLogin과정에서의 에러는 로그인 페이지 말고 에러 페이지 띄워줘야한다. --> 구현은 되있네. 테스트 해볼것
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   type,
   error,
@@ -73,11 +74,13 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     ]);
   }, []);
 
+  // 로그인 관련 에러 발생 시
   if (isAxiosError(error)) {
     const request = error.request as XMLHttpRequest;
     // const response = error.response?.data as CommonResponse<null>;
     if (
-      request.responseURL?.includes("/auth/reissue")
+      request.responseURL?.includes("/auth/reissue") || // 자동로그인 시도 에러
+      request.responseURL?.includes("/auth/logout") // 로그아웃 상황에서 에러
       // && response.statusCode === "F103"
     ) {
       return (

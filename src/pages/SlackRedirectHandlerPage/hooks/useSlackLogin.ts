@@ -24,9 +24,7 @@ export const useSlackLogin = (authCode: string | null) => {
     data: response,
     isSuccess,
     isError,
-  } = useQuery([queryKeys.login], () => retrieveTokens(authCode), {
-    useErrorBoundary: false,
-  });
+  } = useQuery([queryKeys.login], () => retrieveTokens(authCode));
 
   useEffect(() => {
     if (isSuccess && response?.data) {
