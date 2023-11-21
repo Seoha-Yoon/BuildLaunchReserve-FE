@@ -11,7 +11,6 @@ import {
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
 import { BuildLaunchJWT } from "../../../model/BuildLaunchJWT.type";
 import { SECOND } from "../../../react-query";
-import { AuthError, AuthErrorCode } from "../../ErrorHandlingPage";
 
 const reissueToken = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -23,7 +22,6 @@ const reissueToken = async () => {
 };
 
 export const useReissueToken = (enabled: boolean) => {
-  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
   const setAtk = useAuthStore((state) => state.setAtk);
   const {
@@ -54,15 +52,6 @@ export const useReissueToken = (enabled: boolean) => {
       setAtk(response.data.accessToken);
     }
   }, [isSuccess, response?.data]);
-
-  useEffect(() => {
-    if (isLoggedIn && isError) {
-      throw new AuthError(
-        "error while reissuing ATK",
-        AuthErrorCode.REISSUE_ERROR
-      );
-    }
-  }, [isLoggedIn, isError]);
 
   return { response, isError, error, isSuccess };
 };
