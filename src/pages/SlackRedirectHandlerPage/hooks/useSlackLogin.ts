@@ -6,7 +6,7 @@ import Api from "../../../services/ApiService";
 import { RetrieveTokenResponseType } from "../SlackLoginHandlerPage.type";
 import { useAuthStore } from "../../../zustand";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { AuthError, AuthErrorCode } from "../../ErrorPage";
+import { AuthError, AuthErrorCode } from "../../ErrorHandlingPage";
 
 const retrieveTokens = async (authCode: string | null) => {
   const response = await Api.get<RetrieveTokenResponseType>("/auth/login", {

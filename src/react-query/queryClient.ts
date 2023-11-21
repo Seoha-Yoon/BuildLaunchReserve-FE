@@ -14,6 +14,7 @@ function showErrorModal(errorMessage: string): void {
 }
 
 // query들의 경우 error boundary를 사용하므로 이 error handler는 사실상 mutation 용 일듯..?
+// TODO error boundary 사용시 queryErrorHandler는 호출이 안되나?
 function queryErrorHandler(error: unknown) {
   // 공통 로그인 처리 에러핸들러
   if (isAxiosError(error)) {

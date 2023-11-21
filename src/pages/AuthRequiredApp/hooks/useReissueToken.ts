@@ -11,7 +11,7 @@ import {
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
 import { BuildLaunchJWT } from "../../../model/BuildLaunchJWT.type";
 import { SECOND } from "../../../react-query";
-import { AuthError, AuthErrorCode } from "../..";
+import { AuthError, AuthErrorCode } from "../../ErrorHandlingPage";
 
 const reissueToken = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -47,7 +47,7 @@ export const useReissueToken = (enabled: boolean) => {
     },
     refetchIntervalInBackground: true,
     // reissue 관련 에러는 다른 에러 타입과 구분해야하므로 error boundary를 사용하지 않고 직접 구분 가능한 에러를 effect에서 발생시킨다.
-    useErrorBoundary: false,
+    // useErrorBoundary: false,
   });
 
   useEffect(() => {

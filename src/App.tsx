@@ -16,7 +16,7 @@ import {
   SlackLoginPage,
   AdditionalInfoMainPage,
   ReservationPage,
-  ErrorPage,
+  ErrorHandlingPage,
   AuthRequiredApp,
   ErrorType,
 } from "./pages";
@@ -45,7 +45,10 @@ const LoggedInApp = () => (
           element={<ReservationCompleteMain />}
         />
       </Route>
-      <Route path="/*" element={<ErrorPage type={ErrorType.NOT_FOUND} error={null} />} />
+      <Route
+        path="/*"
+        element={<ErrorHandlingPage type={ErrorType.NOT_FOUND} error={null} />}
+      />
     </Route>
   </Routes>
 );
@@ -57,7 +60,7 @@ const FallbackComponent = ({
   error: Error | AxiosError | null;
   resetErrorBoundary: () => void;
 }) => (
-  <ErrorPage
+  <ErrorHandlingPage
     type={undefined}
     error={error}
     resetErrorBoundary={resetErrorBoundary}

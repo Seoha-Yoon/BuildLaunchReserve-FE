@@ -1,10 +1,15 @@
 import { Typography, styled, Grid, Box } from "@mui/material";
 import { FC, useEffect, useState } from "react";
 import { AxiosError, isAxiosError } from "axios";
-import { ErrorPageType, ErrorType } from "./ErrorPage.type";
-import { ChipButton } from "../../components";
+import { ErrorHandlingPageType, ErrorType } from "./ErrorHandlingPage.type";
+import {
+  ChipButton,
+  ConditionalHeaderRequiredTemplate,
+} from "../../components";
 import { useLogout } from "../MainPage/hooks/useLogout.hook";
 import { AuthError, AuthErrorCode, isAuthError } from "./AuthError";
+import { CommonResponse } from "../../services";
+import { SlackLoginPage } from "../SlackLoginPage";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -18,7 +23,14 @@ const NotFoundMessage = styled(Typography)({
   fontSize: "20px",
 });
 
-export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
+// TODO 네트워크 에러시 에러페이지로 가는게 맞음.
+// TODO 로그인 에러시에는 로그인 페이지로!
+// TODO 모든 useErrorBoundary false 없애는 것이 목표
+// TODO #error라고 달아주는게 로그인 과정에서 필요한가?
+export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
+  type,
+  error,
+}) => {
   const [message, setMessge] = useState<string[]>();
   const [shouldLogout, setShouldLogout] = useState<boolean>(false);
   const { refetch: logout } = useLogout();
@@ -59,6 +71,22 @@ export const ErrorPage: FC<ErrorPageType> = ({ type, error }) => {
       "잠시 후 다시 시도해주세요.",
     ]);
   }, []);
+
+  if (isAxiosError(error)) {
+    const request = error.request as XMLHttpRequest;
+    const response = error.response?.data as CommonResponse<null>;
+    if (
+      request.responseURL?.includes("/auth/reissue") &&
+      response.statusCode === "F103"
+    ) {
+      return (
+        <>
+          <ConditionalHeaderRequiredTemplate />
+          <SlackLoginPage />
+        </>
+      );
+    }
+  }
 
   return (
     <NotFoundWrapper container direction="column">
