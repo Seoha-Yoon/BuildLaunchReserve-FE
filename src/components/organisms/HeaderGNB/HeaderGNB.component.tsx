@@ -6,13 +6,13 @@ import { MobileHeaderGNB } from "./MobileHeaderGNB.component";
 import { WebHeaderGNB } from "./WebHeaderGNB.component";
 import { HeaderGNBType } from "./HeaderGNB.type";
 import { useLogout } from "../../../pages/MainPage/hooks/useLogout.hook";
-import { useAuthStore, useModalStore } from "../../../zustand";
+import { useModalStore } from "../../../zustand";
 import { useMenu } from "../../../pages/MainPage/hooks/useMenu";
 import { MenuType } from "../../../model/MenuType";
 import { useUserInfo } from "../../../pages";
 import { useReservationMenu } from "../../../pages/ReservationPage/hooks/useReservationThing";
 
-export const HeaderGNB: FC<HeaderGNBType> = () => {
+export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
   const mobileScreen = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("laptop")
   );
@@ -23,7 +23,6 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const { refetch } = useLogout();
   const { response: userInfoResponse } = useUserInfo();
   const useMenuResponse = useMenu();
@@ -55,7 +54,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   };
 
   const handleWebReserveMenuButtonClick = () => {
-    if (!isLoggedIn) {
+    if (isLoginPage) {
       setLoginRequireModal();
     }
   };
@@ -69,7 +68,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   };
 
   const titleWrapperClickHanlder = () => {
-    if (isLoggedIn) {
+    if (!isLoginPage) {
       if (userInfoResponse?.team === null) {
         setAdditionalInfoRequireModal();
       } else {
@@ -104,7 +103,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
   }, [userInfoResponse]);
 
   const myPageOnClickHandler = () => {
-    if (isLoggedIn) {
+    if (!isLoginPage) {
       if (inSignUpPage) {
         setAdditionalInfoRequireModal();
       } else {
@@ -122,7 +121,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
           title={renderPathname()}
           reserveButtonClickHandler={handleMobileReserveMenuButtonClick}
           logoutHandler={() => refetch()}
-          isLoggedIn={isLoggedIn}
+          isLoggedIn={!isLoginPage}
           myPageOnClickHandler={myPageOnClickHandler}
           nickName={userInfoResponse?.nickName}
           teamName={userInfoResponse?.team}
@@ -134,7 +133,7 @@ export const HeaderGNB: FC<HeaderGNBType> = () => {
         <WebHeaderGNB
           titleWrapperClickHanlder={titleWrapperClickHanlder}
           logoutHandler={() => refetch()}
-          isLoggedIn={isLoggedIn}
+          isLoggedIn={!isLoginPage}
           myPageOnClickHandler={myPageOnClickHandler}
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}

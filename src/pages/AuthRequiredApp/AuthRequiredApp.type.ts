@@ -1,5 +1,5 @@
 export interface AuthRequiredAppProps {
-  notLoggedInApp: JSX.Element;
+  // notLoggedInApp: JSX.Element;
   loggedInApp: JSX.Element;
   oidcLoginHandlerPath: string;
   oidcLoginHandlerComponent: JSX.Element;

@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
 import { AxiosError } from "axios";
@@ -6,31 +6,18 @@ import customTheme from "./theme";
 import {
   ReservationCompleteMain,
   HashModal,
-  ConditionalHeaderRequiredTemplate,
   AlwaysHeaderRequiredTemplate,
 } from "./components";
 import {
   MainPage,
   MyPage,
   SlackLoginHandlerPage,
-  SlackLoginPage,
   AdditionalInfoMainPage,
   ReservationPage,
   ErrorHandlingPage,
   AuthRequiredApp,
   ErrorType,
 } from "./pages";
-
-const NotLoggedInApp = () => (
-  <Routes>
-    <Route element={<HashModal />}>
-      <Route element={<ConditionalHeaderRequiredTemplate />}>
-        <Route path="/" element={<SlackLoginPage />} />
-        <Route path="/*" element={<Navigate to="/" />} />
-      </Route>
-    </Route>
-  </Routes>
-);
 
 const LoggedInApp = () => (
   <Routes>
@@ -72,7 +59,7 @@ const App = () => (
     <ThemeProvider theme={customTheme}>
       <ErrorBoundary FallbackComponent={FallbackComponent}>
         <AuthRequiredApp
-          notLoggedInApp={<NotLoggedInApp />}
+          // notLoggedInApp={</>}
           loggedInApp={<LoggedInApp />}
           oidcLoginHandlerPath="/auth/slack"
           oidcLoginHandlerComponent={<SlackLoginHandlerPage />}

@@ -5,10 +5,11 @@ import { ErrorHandlingPageType, ErrorType } from "./ErrorHandlingPage.type";
 import {
   ChipButton,
   ConditionalHeaderRequiredTemplate,
+  HashModal,
 } from "../../components";
 import { useLogout } from "../MainPage/hooks/useLogout.hook";
 import { AuthError, AuthErrorCode, isAuthError } from "./AuthError";
-import { CommonResponse } from "../../services";
+// import { CommonResponse } from "../../services";
 import { SlackLoginPage } from "../SlackLoginPage";
 
 const NotFoundWrapper = styled(Grid)({
@@ -74,14 +75,15 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   if (isAxiosError(error)) {
     const request = error.request as XMLHttpRequest;
-    const response = error.response?.data as CommonResponse<null>;
+    // const response = error.response?.data as CommonResponse<null>;
     if (
-      request.responseURL?.includes("/auth/reissue") &&
-      response.statusCode === "F103"
+      request.responseURL?.includes("/auth/reissue")
+      // && response.statusCode === "F103"
     ) {
       return (
         <>
-          <ConditionalHeaderRequiredTemplate />
+          <HashModal />
+          <ConditionalHeaderRequiredTemplate isLoginPage />
           <SlackLoginPage />
         </>
       );
