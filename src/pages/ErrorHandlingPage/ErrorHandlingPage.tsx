@@ -5,7 +5,7 @@ import { ErrorHandlingPageType, ErrorType } from "./ErrorHandlingPage.type";
 import { ChipButton } from "../../components";
 import { useLogout } from "../MainPage/hooks/useLogout.hook";
 import { useAuthStore } from "../../zustand";
-import { LoginPage } from "./LoginPage";
+import { NotLoggedInApp } from "./LoginPage";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -19,12 +19,12 @@ const NotFoundMessage = styled(Typography)({
   fontSize: "20px",
 });
 
-// auth
+// auth 관련 에러 처리
 // /redirect-slack --> 리액트 앱이 아니라 브라우저에서 보내는 요청
 // /login --> 에러페이지로 안내 & should log out
 // /enroll/team --> mutation error handler에서 처리
-// /logout  --> mutation error handler에서 처리
-// /reissue --> 로그인 페이지로
+// /logout  --> mutation error handler에서 처리 가능. but 아무 처리도 안하고 그냥 메인 페이지로
+// /reissue --> Fallback 페이지 (로그인 페이지 리턴)
 
 // TODO 로그인 한 후 메인 화면에서 사용현황 보여주는거에서 reissue 에러 안나는지
 // TODO 아직도 정보기입 페이지 등 자동 토큰 갱신때 에러가 있는듯하다.
@@ -88,7 +88,7 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     // 자동로그인 시도 에러
     if (error.config?.url?.includes("/auth/reissue")) {
       if (!isLoggedIn) {
-        return <LoginPage />;
+        return <NotLoggedInApp />;
       }
     }
   }
