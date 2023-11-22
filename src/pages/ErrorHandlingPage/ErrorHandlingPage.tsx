@@ -22,6 +22,7 @@ const NotFoundMessage = styled(Typography)({
 // TODO 로그인 에러시에는 로그인 페이지로!
 // TODO 로그인 한 후 메인 화면에서 사용현황 보여주는거에서 reissue 에러 안나는지
 // TODO axios에러는 내가 보기에 메인페이지로 가도록 해줘야하고, 뭐 로직 에러등은 이전 페이지 다시 띄워주는게 좋을듯 --> 상황 만들어서 테스트 해보자
+// TODO 아직도 정보기입 페이지 등 자동 토큰 갱신때 에러가 있는듯하다.
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   type,
   error,

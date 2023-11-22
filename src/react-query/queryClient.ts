@@ -2,12 +2,6 @@ import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
 
-// TODO 정보기입 오류시 이렇게 뜨나?
-// setHeaderTitle(
-//   "팀 정보를 등록하던 중에 오류가 발생했습니다. 다시 시도해주세요"
-// );
-// setModalType("cancel");
-// window.location.assign("#error");
 function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
     headerTitle: "에러가 발생했습니다.",
@@ -24,6 +18,16 @@ function mutationErrorHandler(error: unknown) {
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
       showErrorModal("서버가 응답하지 않습니다.");
+      return;
+    }
+    if (error.code === "ERR_BAD_REQUEST") {
+      if (
+        (error.request as XMLHttpRequest).responseURL.includes("/enroll/team")
+      ) {
+        showErrorModal(
+          "팀 정보를 등록하던 중에 오류가 발생했습니다. 다시 시도해주세요"
+        );
+      }
     }
   } else {
     showErrorModal(
