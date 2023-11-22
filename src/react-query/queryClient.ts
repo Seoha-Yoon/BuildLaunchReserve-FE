@@ -21,9 +21,7 @@ function mutationErrorHandler(error: unknown) {
       return;
     }
     if (error.code === "ERR_BAD_REQUEST") {
-      if (
-        (error.request as XMLHttpRequest).responseURL.includes("/enroll/team")
-      ) {
+      if (error.config?.url?.includes("/enroll/team")) {
         showErrorModal(
           "팀 정보를 등록하던 중에 오류가 발생했습니다. 다시 시도해주세요"
         );

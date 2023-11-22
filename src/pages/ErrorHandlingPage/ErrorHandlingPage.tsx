@@ -19,9 +19,14 @@ const NotFoundMessage = styled(Typography)({
   fontSize: "20px",
 });
 
-// TODO 로그인 에러시에는 로그인 페이지로!
+// auth
+// /redirect-slack --> 리액트 앱이 아니라 브라우저에서 보내는 요청
+// /login --> 에러페이지로 안내 & should log out
+// /enroll/team --> mutation error handler에서 처리
+// /logout  --> mutation error handler에서 처리
+// /reissue --> 로그인 페이지로
+
 // TODO 로그인 한 후 메인 화면에서 사용현황 보여주는거에서 reissue 에러 안나는지
-// TODO axios에러는 내가 보기에 메인페이지로 가도록 해줘야하고, 뭐 로직 에러등은 이전 페이지 다시 띄워주는게 좋을듯 --> 상황 만들어서 테스트 해보자
 // TODO 아직도 정보기입 페이지 등 자동 토큰 갱신때 에러가 있는듯하다.
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   type,
@@ -31,7 +36,7 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   const [shouldLogout, setShouldLogout] = useState<boolean>(false);
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
-  const { refetch: logout } = useLogout();
+  const { mutate: logout } = useLogout();
 
   useEffect(() => {
     if (type === ErrorType.NOT_FOUND) {
@@ -40,10 +45,8 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     }
 
     if (isAxiosError(error)) {
-      const request = error.request as XMLHttpRequest;
-
       // 슬랙 로그인 리다이렉트 된 후 사용자가 "허용" 클릭하여 로그인 하던 중 에러
-      if (request.responseURL?.includes("/auth/login")) {
+      if (error.config?.url?.includes("/auth/login")) {
         setMessge([
           "로그인 과정에서 오류가 발생했습니다",
           "다시 시도해주세요.",
@@ -54,7 +57,7 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
       }
 
       // 로그인 된 상황에서 자동 세션 연장 에러 시
-      if (request.responseURL?.includes("/auth/reissue")) {
+      if (error.config?.url?.includes("/auth/reissue")) {
         if (isLoggedIn) {
           // TODO 이거 제대로 동작하는지 테스트
           setMessge(["세션 오류가 발생했습니다.", "로그아웃 합니다."]);
@@ -82,18 +85,11 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   // 로그인 관련 에러 발생 시
   if (isAxiosError(error)) {
-    const request = error.request as XMLHttpRequest;
-
     // 자동로그인 시도 에러
-    if (request.responseURL?.includes("/auth/reissue")) {
+    if (error.config?.url?.includes("/auth/reissue")) {
       if (!isLoggedIn) {
         return <LoginPage />;
       }
-    }
-
-    // 로그아웃 상황에서 에러
-    if (request.responseURL?.includes("/auth/logout")) {
-      return <LoginPage />;
     }
   }
 

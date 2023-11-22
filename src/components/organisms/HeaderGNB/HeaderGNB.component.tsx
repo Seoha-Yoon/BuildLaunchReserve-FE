@@ -23,7 +23,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
 
   const location = useLocation();
   const navigate = useNavigate();
-  const { refetch } = useLogout();
+  const { mutate: logout } = useLogout();
   const { response: userInfoResponse } = useUserInfo();
   const useMenuResponse = useMenu();
   const { setHeaderTitle, setMainContent, setModalType } = useModalStore();
@@ -120,7 +120,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
         <MobileHeaderGNB
           title={renderPathname()}
           reserveButtonClickHandler={handleMobileReserveMenuButtonClick}
-          logoutHandler={() => refetch()}
+          logoutHandler={logout}
           isLoggedIn={!isLoginPage}
           myPageOnClickHandler={myPageOnClickHandler}
           nickName={userInfoResponse?.nickName}
@@ -132,7 +132,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
       ) : (
         <WebHeaderGNB
           titleWrapperClickHanlder={titleWrapperClickHanlder}
-          logoutHandler={() => refetch()}
+          logoutHandler={logout}
           isLoggedIn={!isLoginPage}
           myPageOnClickHandler={myPageOnClickHandler}
           menuList={useMenuResponse}

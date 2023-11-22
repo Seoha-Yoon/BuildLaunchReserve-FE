@@ -42,5 +42,5 @@ export const AdditionalInfoMainPage = () => {
     );
   }
 
-  return <div />; // TODO 스피너 등 로딩시 로직 처리 고려
+  return <div />;
 };
