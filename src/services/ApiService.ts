@@ -74,7 +74,6 @@ axiosInstance.interceptors.response.use(
       (response as AxiosResponse<CommonResponse<any>>).data.successOrNot ===
         false
     ) {
-      // TODO ReserveError 정의하기
       throw new Error(
         (response as AxiosResponse<CommonResponse<any>>).data.message ||
           "일시적인 오류가 발생했습니다."

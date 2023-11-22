@@ -9,7 +9,6 @@ export enum queryKeys {
   userInfo = "userInfo",
   myPage = "myPage",
   teams = "teams",
-  updateMemberTeam = "updateMemberTeam",
   reservation = "reservation",
   currentUseStatus = "currentUseStatus",
 }

@@ -1,7 +1,6 @@
 import { Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
-import { AxiosError } from "axios";
 import customTheme from "./theme";
 import {
   ReservationCompleteMain,
@@ -17,6 +16,7 @@ import {
   ErrorHandlingPage,
   AuthRequiredApp,
   ErrorType,
+  FallbackComponent,
 } from "./pages";
 
 const LoggedInApp = () => (
@@ -40,26 +40,11 @@ const LoggedInApp = () => (
   </Routes>
 );
 
-const FallbackComponent = ({
-  error,
-  resetErrorBoundary,
-}: {
-  error: Error | AxiosError | null;
-  resetErrorBoundary: () => void;
-}) => (
-  <ErrorHandlingPage
-    type={undefined}
-    error={error}
-    resetErrorBoundary={resetErrorBoundary}
-  />
-);
-
 const App = () => (
   <div className="App">
     <ThemeProvider theme={customTheme}>
       <ErrorBoundary FallbackComponent={FallbackComponent}>
         <AuthRequiredApp
-          // notLoggedInApp={</>}
           loggedInApp={<LoggedInApp />}
           oidcLoginHandlerPath="/auth/slack"
           oidcLoginHandlerComponent={<SlackLoginHandlerPage />}

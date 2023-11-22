@@ -3,9 +3,7 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { AuthRequiredAppProps } from "./AuthRequiredApp.type";
 import { useReissueToken } from "./hooks";
 
-// TODO not logged in app 없애야해..
 export const AuthRequiredApp = ({
-  // notLoggedInApp,
   loggedInApp,
   oidcLoginHandlerPath,
   oidcLoginHandlerComponent,
@@ -29,6 +27,7 @@ export const AuthRequiredApp = ({
   if (!isError && !isSuccess) {
     return <div />;
   }
+
   if (isSuccess) {
     return loggedInApp;
   }

@@ -2,6 +2,12 @@ import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
 
+// TODO 정보기입 오류시 이렇게 뜨나?
+// setHeaderTitle(
+//   "팀 정보를 등록하던 중에 오류가 발생했습니다. 다시 시도해주세요"
+// );
+// setModalType("cancel");
+// window.location.assign("#error");
 function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
     headerTitle: "에러가 발생했습니다.",
@@ -13,9 +19,7 @@ function showErrorModal(errorMessage: string): void {
   window.location.assign("#error");
 }
 
-// query들의 경우 error boundary를 사용하므로 이 error handler는 사실상 mutation 용 일듯..?
-// TODO error boundary 사용시 queryErrorHandler는 호출이 안되나?
-function queryErrorHandler(error: unknown) {
+function mutationErrorHandler(error: unknown) {
   // 공통 로그인 처리 에러핸들러
   if (isAxiosError(error)) {
     if (error.code === "ERR_NETWORK") {
@@ -33,14 +37,14 @@ export function generateQueryClient(): QueryClient {
     // MutationCache와 QueryCache를 사용하지 않아도 retry가 모두 끝난 후에 global error handler가 실행되는 것을 확인 했습니다.
     defaultOptions: {
       queries: {
-        onError: queryErrorHandler, // R시 에러처리 (useQuery)
+        // query의 경우 에러 처리를 error boundary로 위임
         staleTime: 0,
         cacheTime: 0,
         retry: 0,
         useErrorBoundary: true,
       },
       mutations: {
-        onError: queryErrorHandler, // CUD시 에러처리 (useMutation)
+        onError: mutationErrorHandler, // CUD시 에러처리 (useMutation)
       },
     },
   });

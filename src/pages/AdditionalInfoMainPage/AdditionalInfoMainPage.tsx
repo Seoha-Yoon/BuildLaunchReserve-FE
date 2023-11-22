@@ -9,9 +9,7 @@ export const AdditionalInfoMainPage = () => {
   const { response: userInfoResponse, isSuccess: userInfoIsSuccess } =
     useUserInfo();
 
-  const { refetch: updateTeamRefetch } = useUpdateMemberTeamAtSignIn({
-    name: selectedTeam,
-  });
+  const { mutate: updateTeam } = useUpdateMemberTeamAtSignIn();
   const { setHeaderTitle, setModalType } = useModalStore();
   const navigate = useNavigate();
 
@@ -22,7 +20,7 @@ export const AdditionalInfoMainPage = () => {
 
       window.location.assign("#error");
     } else {
-      updateTeamRefetch();
+      updateTeam(selectedTeam);
     }
   };
 

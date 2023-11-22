@@ -74,10 +74,7 @@
     />
     <meta name="theme-color" content="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta
-      name="description"
-      content="LG CNS 빌드/론치 센터 통합예약시스템"
-    />
+    <meta name="description" content="LG CNS 빌드/론치 센터 통합예약시스템" />
     <meta property="og:title" content="빌드/론치 Reserve" />
     <meta property="og:url" content="https://app.build-launch-reserve.site" />
     <meta
@@ -169,6 +166,12 @@
         font-weight: 900;
         font-style: normal;
         src: url(/assets/fonts/Lato-Black.ttf);
+      }
+
+      /* TODO dev모드에서 error boundary overlay 끄는 법
+      환경변수를 통해 동적으로 처리할것? */
+      iframe {
+        display: none;
       }
     </style>
     <title>Build Launch Reserve</title>
