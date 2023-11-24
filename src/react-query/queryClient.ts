@@ -1,6 +1,7 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
+import { CommonResponse } from "../services";
 
 function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
@@ -34,19 +35,40 @@ function mutationErrorHandler(error: unknown) {
   }
 }
 
+function shouldRetry<TError>(failureCount: number, error: TError): boolean {
+  if (isAxiosError(error)) {
+    if (!error.config?.url?.includes("reissue")) {
+      if (
+        (error.response?.data as CommonResponse<null>).statusCode === "F104"
+      ) {
+        console.log(error);
+        console.log(failureCount); // 딱 3번만 시도
+        return failureCount < 3;
+      }
+      return false;
+    }
+
+    return false;
+  }
+
+  return false;
+}
+
 export function generateQueryClient(): QueryClient {
   return new QueryClient({
-    // MutationCache와 QueryCache를 사용하지 않아도 retry가 모두 끝난 후에 global error handler가 실행되는 것을 확인 했습니다.
     defaultOptions: {
       queries: {
         // query의 경우 에러 처리를 error boundary로 위임
         staleTime: 0,
         cacheTime: 0,
-        retry: 0,
+        retry: shouldRetry,
+        retryDelay: (attemptIndex) => Math.min(300 * 2 ** attemptIndex, 30000), // 임의로 설정
         useErrorBoundary: true,
       },
       mutations: {
         onError: mutationErrorHandler, // CUD시 에러처리 (useMutation)
+        retry: shouldRetry,
+        retryDelay: (attemptIndex) => Math.min(300 * 2 ** attemptIndex, 30000), // 임의로 설정
       },
     },
   });

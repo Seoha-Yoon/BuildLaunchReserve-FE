@@ -76,7 +76,7 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
       return;
     }
 
-    // 네트워크 에러가 아닌 경우
+    // 네트워크 에러가 아닌 경우 & 기타 커버되지 못한 에러들
     setMessge([
       "알 수 없는 에러가 발생했습니다.",
       "잠시 후 다시 시도해주세요.",

@@ -19,7 +19,6 @@ class Api {
       headers,
     });
 
-    // return handleResponse(response);
     return response.data;
   };
 
@@ -28,6 +27,7 @@ class Api {
     data: TReqBody
   ): Promise<CommonResponse<T>> => {
     const response = await axiosInstance.post<CommonResponse<T>>(url, data, {});
+
     return response.data;
   };
 
