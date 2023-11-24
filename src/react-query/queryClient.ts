@@ -41,9 +41,7 @@ function shouldRetry<TError>(failureCount: number, error: TError): boolean {
       if (
         (error.response?.data as CommonResponse<null>).statusCode === "F104"
       ) {
-        console.log(error);
-        console.log(failureCount); // 딱 3번만 시도
-        return failureCount < 3;
+        return failureCount < 10;
       }
       return false;
     }
@@ -54,6 +52,11 @@ function shouldRetry<TError>(failureCount: number, error: TError): boolean {
   return false;
 }
 
+function retryDelay(/* attemptIndex: number */) {
+  // return Math.min(100 * 2 ** attemptIndex, 30000); // 임의로 설정
+  return 200;
+}
+
 export function generateQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
@@ -62,13 +65,13 @@ export function generateQueryClient(): QueryClient {
         staleTime: 0,
         cacheTime: 0,
         retry: shouldRetry,
-        retryDelay: (attemptIndex) => Math.min(300 * 2 ** attemptIndex, 30000), // 임의로 설정
+        retryDelay,
         useErrorBoundary: true,
       },
       mutations: {
         onError: mutationErrorHandler, // CUD시 에러처리 (useMutation)
         retry: shouldRetry,
-        retryDelay: (attemptIndex) => Math.min(300 * 2 ** attemptIndex, 30000), // 임의로 설정
+        retryDelay,
       },
     },
   });

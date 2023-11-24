@@ -6,6 +6,7 @@ import { ChipButton } from "../../components";
 import { useLogout } from "../MainPage/hooks/useLogout.hook";
 import { useAuthStore } from "../../zustand";
 import { NotLoggedInApp } from "./LoginPage";
+import { CLIENT_DEVICE_ID_KEY } from "../../common/commonContants";
 
 const NotFoundWrapper = styled(Grid)({
   justifyContent: "center",
@@ -35,6 +36,8 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   const [message, setMessge] = useState<string[]>();
   const [shouldLogout, setShouldLogout] = useState<boolean>(false);
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
+  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
+  const setAtk = useAuthStore((state) => state.setAtk);
 
   const { mutate: logout } = useLogout();
 
@@ -88,6 +91,9 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     // 자동로그인 시도 에러
     if (error.config?.url?.includes("/auth/reissue")) {
       if (!isLoggedIn) {
+        localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
+        setIsLoggedIn(false);
+        setAtk(null);
         return <NotLoggedInApp />;
       }
     }
