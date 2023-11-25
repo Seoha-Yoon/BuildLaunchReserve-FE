@@ -1,7 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
-import axios, { AxiosResponse, InternalAxiosRequestConfig } from "axios";
+import axios, {
+  AxiosRequestConfig,
+  AxiosResponse,
+  InternalAxiosRequestConfig,
+  isAxiosError,
+} from "axios";
 import { CommonResponse } from "./services.types";
 import { useAuthStore } from "../zustand";
+import { refreshToken } from "./RefreshPromise";
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
@@ -59,6 +65,7 @@ axiosInstance.interceptors.request.use(
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
     if (atk) {
+      console.log("in request interceptor:", atk);
       request.headers.Authorization = `Bearer ${atk}`;
     }
     return request;
@@ -80,5 +87,34 @@ axiosInstance.interceptors.response.use(
       );
     }
     return response;
+  },
+  async (error: any) => {
+    if (isAxiosError(error)) {
+      if (!error.config?.url?.includes("reissue")) {
+        if (
+          (error.response?.data as CommonResponse<null>).statusCode === "F104"
+        ) {
+          // reissue
+          // reissue는 재시도 하지 않음
+          const refreshPromise = await refreshToken();
+          useAuthStore.setState({ isLoggedIn: true });
+          useAuthStore.setState({ atk: refreshPromise.data.accessToken });
+          console.log("new ATK", refreshPromise.data.accessToken);
+
+          const resendConfig = { ...error.config };
+          (resendConfig as AxiosRequestConfig).headers = {
+            ...resendConfig.headers,
+            Authorization: `Bearer ${refreshPromise.data.accessToken}`,
+          };
+
+          const resendRequest = await axios(
+            resendConfig as AxiosRequestConfig
+          );
+          return resendRequest;
+        }
+      }
+    }
+
+    throw error; // async 함수라서 rejected Promise를 만들어주기 위함
   }
 );

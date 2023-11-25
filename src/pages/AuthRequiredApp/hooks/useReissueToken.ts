@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import { useEffect } from "react";
-import jwtDecode from "jwt-decode";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
 import { useAuthStore } from "../../../zustand";
@@ -9,10 +8,8 @@ import {
   ReissueAtkResponseType,
 } from "../../../services";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { BuildLaunchJWT } from "../../../model/BuildLaunchJWT.type";
-import { SECOND } from "../../../react-query";
 
-const reissueToken = async () => {
+export const reissueToken = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
   const response = await Api.post<
     ReissueAtkResponseType,
@@ -35,15 +32,6 @@ export const useReissueToken = (enabled: boolean) => {
     enabled,
     refetchOnReconnect: false,
     refetchOnWindowFocus: false,
-    refetchInterval: (data) => {
-      if (data === undefined) {
-        return false;
-      }
-      const jwt = jwtDecode<BuildLaunchJWT>(data.data.accessToken);
-      const atkLifeSpan = jwt.exp - jwt.iat;
-      return Math.floor(atkLifeSpan * 0.9) * SECOND;
-    },
-    refetchIntervalInBackground: true,
   });
 
   useEffect(() => {

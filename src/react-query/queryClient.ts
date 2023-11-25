@@ -1,7 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { isAxiosError } from "axios";
 import { useModalStore } from "../zustand";
-import { CommonResponse } from "../services";
 
 function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
@@ -35,28 +34,6 @@ function mutationErrorHandler(error: unknown) {
   }
 }
 
-function shouldRetry<TError>(failureCount: number, error: TError): boolean {
-  if (isAxiosError(error)) {
-    if (!error.config?.url?.includes("reissue")) {
-      if (
-        (error.response?.data as CommonResponse<null>).statusCode === "F104"
-      ) {
-        console.log(failureCount);
-        return failureCount < 4;
-      }
-      return false;
-    }
-
-    return false;
-  }
-
-  return false;
-}
-
-function retryDelay(attemptIndex: number) {
-  return Math.min(200 * 2 ** attemptIndex, 30000); // 임의로 설정
-}
-
 export function generateQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
@@ -64,14 +41,11 @@ export function generateQueryClient(): QueryClient {
         // query의 경우 에러 처리를 error boundary로 위임
         staleTime: 0,
         cacheTime: 0,
-        retry: shouldRetry,
-        retryDelay,
         useErrorBoundary: true,
+        retry: false,
       },
       mutations: {
         onError: mutationErrorHandler, // CUD시 에러처리 (useMutation)
-        retry: shouldRetry,
-        retryDelay,
       },
     },
   });
