@@ -41,7 +41,8 @@ function shouldRetry<TError>(failureCount: number, error: TError): boolean {
       if (
         (error.response?.data as CommonResponse<null>).statusCode === "F104"
       ) {
-        return failureCount < 10;
+        console.log(failureCount);
+        return failureCount < 4;
       }
       return false;
     }
@@ -52,9 +53,8 @@ function shouldRetry<TError>(failureCount: number, error: TError): boolean {
   return false;
 }
 
-function retryDelay(/* attemptIndex: number */) {
-  // return Math.min(100 * 2 ** attemptIndex, 30000); // 임의로 설정
-  return 200;
+function retryDelay(attemptIndex: number) {
+  return Math.min(200 * 2 ** attemptIndex, 30000); // 임의로 설정
 }
 
 export function generateQueryClient(): QueryClient {
