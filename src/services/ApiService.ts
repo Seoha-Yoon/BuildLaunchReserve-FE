@@ -8,6 +8,7 @@ import axios, {
 import { CommonResponse } from "./services.types";
 import { useAuthStore } from "../zustand";
 import { refreshToken } from "./RefreshPromise";
+import { ResponseStatus } from "./ResponseStatus.type";
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
@@ -89,29 +90,37 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   async (error: any) => {
-    if (isAxiosError(error)) {
-      if (!error.config?.url?.includes("reissue")) {
-        if (
-          (error.response?.data as CommonResponse<null>).statusCode === "F104"
-        ) {
-          // reissue
-          // reissue는 재시도 하지 않음
-          const refreshPromise = await refreshToken();
-          useAuthStore.setState({ isLoggedIn: true });
-          useAuthStore.setState({ atk: refreshPromise.data.accessToken });
-          console.log("new ATK", refreshPromise.data.accessToken);
+    if (!isAxiosError(error)) {
+      throw error;
+    }
 
-          const resendConfig = { ...error.config };
-          (resendConfig as AxiosRequestConfig).headers = {
-            ...resendConfig.headers,
-            Authorization: `Bearer ${refreshPromise.data.accessToken}`,
-          };
+    if (!error.config?.url?.includes("reissue")) {
+      const serverStatus = (error.response?.data as CommonResponse<null>)
+        .statusCode;
+      if (
+        serverStatus === ResponseStatus.ATK_NOT_EXIST ||
+        serverStatus === ResponseStatus.INVALID_TOKEN ||
+        serverStatus === ResponseStatus.JWT_TOKEN_EXPIRED
+      ) {
+        // reissue
+        // reissue는 재시도 하지 않음
+        // TODO 여기서 세션이 만료되었다는 에러 throw에줘서 error boundary에서 "올바르지 않은 동작입니다" 가아니라 다른 메세지 보여주기 -> 에러 데이터 보고 그걸로 판단하자 error 던지지 말고
+        // TODO 예전 구현 보면서 미비한거 채우기?
+        const refreshPromise = await refreshToken();
+        useAuthStore.setState({ isLoggedIn: true });
+        useAuthStore.setState({ atk: refreshPromise.data.accessToken });
+        console.log("new ATK", refreshPromise.data.accessToken);
 
-          const resendRequest = await axios(
-            resendConfig as AxiosRequestConfig
-          );
-          return resendRequest;
-        }
+        const resendConfig = { ...error.config };
+        (resendConfig as AxiosRequestConfig).headers = {
+          ...resendConfig.headers,
+          Authorization: `Bearer ${refreshPromise.data.accessToken}`,
+        };
+
+        console.log("resending request", error.config?.url);
+        const resendRequest = await axios(resendConfig as AxiosRequestConfig);
+        // TODO reissue일 때는 200인데 success or not이 false인 경우는 없어서 이전 코드 처럼 처리할 필요 없을걸?
+        return resendRequest;
       }
     }
 
