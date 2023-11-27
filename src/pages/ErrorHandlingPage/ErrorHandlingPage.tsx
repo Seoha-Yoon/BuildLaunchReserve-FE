@@ -20,14 +20,12 @@ const NotFoundMessage = styled(Typography)({
 });
 
 // auth 관련 에러 처리
-// /redirect-slack --> 리액트 앱이 아니라 브라우저에서 보내는 요청
+// /redirect-slack --> 리액트 앱이 아니라 브라우저에서 보내는 요청 --> FE앱에서 처리 불가
 // /login --> 에러페이지로 안내 & should log out
 // /enroll/team --> mutation error handler에서 처리
 // /logout  --> mutation error handler에서 처리 가능. but 아무 처리도 안하고 그냥 메인 페이지로
 // /reissue --> Fallback 페이지 (로그인 페이지 리턴)
 
-// TODO 로그인 한 후 메인 화면에서 사용현황 보여주는거에서 reissue 에러 안나는지
-// TODO 아직도 정보기입 페이지 등 자동 토큰 갱신때 에러가 있는듯하다.
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   type,
   error,
