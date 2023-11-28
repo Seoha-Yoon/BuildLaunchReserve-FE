@@ -21,6 +21,7 @@ export const AxiosErrorHandlingTemplate = ({
       logout();
       return;
     }
+
     window.location.href = "/";
   };
 
@@ -31,8 +32,6 @@ export const AxiosErrorHandlingTemplate = ({
   }
 
   // API 호출간 발생한 에러 처리
-  // 서버가 내려준 StatusCode로 에러 1차 분류
-  // 그다음 api url로 2차 세부 분류
   switch ((error.response?.data as CommonResponse<null>).statusCode) {
     case ReserverStatusCode.JWT_TOKEN_EXPIRED:
       message = ["세션이 만료되었습니다.", "로그아웃 합니다."];
@@ -44,7 +43,7 @@ export const AxiosErrorHandlingTemplate = ({
       shouldLogout = true;
       break;
     default:
-      message = ["올바르지 않은 동작입니다."];
+      message = ["서버와 통신 중 에러가 발생했습니다.", "메인으로 돌아갑니다."];
   }
 
   return <ErrorHandlingTemplate message={message} onClick={onClick} />;

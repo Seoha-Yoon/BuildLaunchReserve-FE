@@ -24,9 +24,6 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   ];
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const navigate = useNavigate();
-  const onClick = () => {
-    navigate("/");
-  };
 
   // 앱 최초 접근 시 세션 자동 로그인 실패
   if ((error as AxiosError).config?.url?.includes("/auth/reissue")) {
@@ -47,5 +44,5 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   // TODO 기타 처리하지 못한 내부로직 에러들은 칩버튼 눌렀으시 error recorvery가 되야함
 
-  return <ErrorHandlingTemplate message={message} onClick={onClick} />;
+  return <ErrorHandlingTemplate message={message} onClick={() => navigate('/')} />;
 };
