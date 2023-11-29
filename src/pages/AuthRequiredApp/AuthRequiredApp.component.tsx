@@ -2,8 +2,8 @@ import { PropsWithChildren, useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { AuthRequiredAppProps } from "./AuthRequiredApp.type";
 import { useReissueToken } from "./hooks";
+import { useAuthStore } from "../../zustand";
 
-// todo 여기서는 refactoring 할거 없나?
 export const AuthRequiredApp = ({
   loggedInApp,
   oidcLoginHandlerPath,
@@ -11,12 +11,17 @@ export const AuthRequiredApp = ({
 }: PropsWithChildren<AuthRequiredAppProps>): JSX.Element => {
   const location = useLocation();
   const navigate = useNavigate();
-  const { isError, isSuccess } = useReissueToken(
+  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
+  const setAtk = useAuthStore((state) => state.setAtk);
+
+  const { isError, isSuccess, response } = useReissueToken(
     location.pathname !== oidcLoginHandlerPath
   );
 
   useEffect(() => {
-    if (isSuccess) {
+    if (isSuccess && response?.data) {
+      setIsLoggedIn(true);
+      setAtk(response.data.accessToken);
       navigate(`${window.location.pathname}${window.location.search}`);
     }
   }, [isSuccess]);

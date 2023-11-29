@@ -34,7 +34,6 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     message = ["404", "존재하지 않는 페이지입니다."];
   }
 
-  // TODO 기타 처리하지 못한 내부로직 에러들은 칩버튼 눌렀으시 error recorvery가 되야함
   return (
     <ErrorHandlingComponent message={message} onClick={() => navigate("/")} />
   );

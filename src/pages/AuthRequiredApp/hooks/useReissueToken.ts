@@ -1,9 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
 import jwtDecode from "jwt-decode";
 import Api from "../../../services/ApiService";
 import { queryKeys } from "../../../react-query/queryKeys";
-import { useAuthStore } from "../../../zustand";
 import {
   ReissueAtkRequestType,
   ReissueAtkResponseType,
@@ -21,9 +19,8 @@ const reissueToken = async () => {
   return response;
 };
 
+// TODO 로그인 로직 변경 사항 적용 후 useMutation 사용할 것
 export const useReissueToken = (enabled: boolean) => {
-  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
-  const setAtk = useAuthStore((state) => state.setAtk);
   const {
     data: response,
     isSuccess,
@@ -45,13 +42,6 @@ export const useReissueToken = (enabled: boolean) => {
     },
     refetchIntervalInBackground: true,
   });
-
-  useEffect(() => {
-    if (isSuccess && response.data.accessToken) {
-      setIsLoggedIn(true);
-      setAtk(response.data.accessToken);
-    }
-  }, [isSuccess, response?.data]);
 
   return { response, isError, error, isSuccess };
 };
