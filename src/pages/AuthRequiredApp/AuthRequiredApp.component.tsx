@@ -11,6 +11,7 @@ export const AuthRequiredApp = ({
 }: PropsWithChildren<AuthRequiredAppProps>): JSX.Element => {
   const location = useLocation();
   const navigate = useNavigate();
+  const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
   const setAtk = useAuthStore((state) => state.setAtk);
 
@@ -39,12 +40,12 @@ export const AuthRequiredApp = ({
     return oidcLoginHandlerComponent;
   }
 
-  if (!isError && !isSuccess) {
-    return <div />;
+  if (isLoggedIn) {
+    return loggedInApp;
   }
 
-  if (isSuccess) {
-    return loggedInApp;
+  if (!isError && !isSuccess) {
+    return <div />;
   }
 
   return <div />;

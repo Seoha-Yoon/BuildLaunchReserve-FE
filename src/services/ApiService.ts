@@ -94,6 +94,9 @@ axiosInstance.interceptors.response.use(
       throw error;
     }
 
+    // TODO console.log 제거
+    // reissue
+    // reissue는 재시도 하지 않음
     if (!error.config?.url?.includes("reissue")) {
       const serverStatus = (error.response?.data as CommonResponse<null>)
         .statusCode;
@@ -102,8 +105,6 @@ axiosInstance.interceptors.response.use(
         serverStatus === ResponseStatus.INVALID_TOKEN ||
         serverStatus === ResponseStatus.JWT_TOKEN_EXPIRED
       ) {
-        // reissue
-        // reissue는 재시도 하지 않음
         // TODO 여기서 세션이 만료되었다는 에러 throw에줘서 error boundary에서 "올바르지 않은 동작입니다" 가아니라 다른 메세지 보여주기 -> 에러 데이터 보고 그걸로 판단하자 error 던지지 말고
         // TODO 예전 구현 보면서 미비한거 채우기?
         const refreshPromise = await refreshToken();
