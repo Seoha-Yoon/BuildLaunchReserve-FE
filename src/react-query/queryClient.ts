@@ -1,4 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
+import { AxiosError } from "axios";
 import { useModalStore } from "../zustand";
 
 function showErrorModal(errorMessage: string): void {
@@ -13,6 +14,9 @@ function showErrorModal(errorMessage: string): void {
 }
 
 function mutationErrorHandler(error: unknown) {
+  if ((error as AxiosError).config?.url?.includes("reissue")) {
+    return;
+  }
   showErrorModal(
     error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."
   );

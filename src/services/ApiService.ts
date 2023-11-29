@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unsafe-assignment */
 import axios, {
+  AxiosError,
   AxiosRequestConfig,
   AxiosResponse,
   InternalAxiosRequestConfig,
@@ -94,13 +95,13 @@ axiosInstance.interceptors.response.use(
     }
 
     if (
-      error.code === "ERR_CONNECTION_REFUSED" ||
-      error.code === "ERR_NETWORK"
+      error.code === AxiosError.ECONNABORTED ||
+      error.code === AxiosError.ERR_NETWORK ||
+      error.code === AxiosError.ETIMEDOUT
     ) {
       throw error;
     }
 
-    // reissue
     // reissue는 재시도 하지 않음
     if (!error.config?.url?.includes("reissue")) {
       const serverStatus = (error.response?.data as CommonResponse<null>)
