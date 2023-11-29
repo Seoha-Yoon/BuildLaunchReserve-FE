@@ -13,10 +13,9 @@ import {
   SlackLoginHandlerPage,
   AdditionalInfoMainPage,
   ReservationPage,
-  ErrorHandlingPage,
   AuthRequiredApp,
-  ErrorType,
   FallbackComponent,
+  ErrorHandlingComponent,
 } from "./pages";
 
 const LoggedInApp = () => (
@@ -34,7 +33,11 @@ const LoggedInApp = () => (
       </Route>
       <Route
         path="/*"
-        element={<ErrorHandlingPage type={ErrorType.NOT_FOUND} error={null} />}
+        element={
+          <ErrorHandlingComponent
+            message={["404", "존재하지 않는 페이지입니다."]}
+          />
+        }
       />
     </Route>
   </Routes>

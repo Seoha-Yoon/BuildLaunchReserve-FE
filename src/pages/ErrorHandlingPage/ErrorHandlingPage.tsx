@@ -1,7 +1,7 @@
 import { FC } from "react";
 import { AxiosError, isAxiosError } from "axios";
 import { useNavigate } from "react-router-dom";
-import { ErrorHandlingPageType, ErrorType } from "./ErrorHandlingPage.type";
+import { ErrorHandlingPageType } from "./ErrorHandlingPage.type";
 import { useAuthStore } from "../../zustand";
 import { NotLoggedInApp } from "./LoginPage";
 import {
@@ -10,10 +10,10 @@ import {
 } from "./ErrorHandlingComponents";
 
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
-  type,
   error,
+  resetErrorBoundary,
 }) => {
-  let message = ["에러가 발생했습니다.", "잠시 후 다시 시도해주세요."];
+  const message = ["에러가 발생했습니다.", "잠시 후 다시 시도해주세요."];
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const navigate = useNavigate();
 
@@ -26,15 +26,21 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   // 그 외 API 호출간 발생한 에러 처리
   if (isAxiosError(error)) {
-    return <AxiosErrorHandlingComponent error={error} />;
-  }
-
-  // 존재하지 않는 페이지
-  if (type === ErrorType.NOT_FOUND) {
-    message = ["404", "존재하지 않는 페이지입니다."];
+    return (
+      <AxiosErrorHandlingComponent
+        error={error}
+        resetErrorBoundary={resetErrorBoundary}
+      />
+    );
   }
 
   return (
-    <ErrorHandlingComponent message={message} onClick={() => navigate("/")} />
+    <ErrorHandlingComponent
+      message={message}
+      onClick={() => {
+        resetErrorBoundary();
+        navigate("/");
+      }}
+    />
   );
 };

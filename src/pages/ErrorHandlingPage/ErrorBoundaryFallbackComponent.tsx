@@ -9,7 +9,6 @@ export const FallbackComponent = ({
   resetErrorBoundary: () => void;
 }) => (
   <ErrorHandlingPage
-    type={undefined}
     error={error}
     resetErrorBoundary={resetErrorBoundary}
   />

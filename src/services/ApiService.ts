@@ -93,6 +93,13 @@ axiosInstance.interceptors.response.use(
       throw error;
     }
 
+    if (
+      error.code === "ERR_CONNECTION_REFUSED" ||
+      error.code === "ERR_NETWORK"
+    ) {
+      throw error;
+    }
+
     // reissue
     // reissue는 재시도 하지 않음
     if (!error.config?.url?.includes("reissue")) {
@@ -103,7 +110,6 @@ axiosInstance.interceptors.response.use(
         serverStatus === ResponseStatus.INVALID_TOKEN ||
         serverStatus === ResponseStatus.JWT_TOKEN_EXPIRED
       ) {
-        // TODO 예전 구현 보면서 미비한거 채우기?
         const refreshPromise = await refreshToken();
         useAuthStore.setState({ isLoggedIn: true });
         useAuthStore.setState({ atk: refreshPromise.data.accessToken });

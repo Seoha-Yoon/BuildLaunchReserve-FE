@@ -1,4 +1,5 @@
 import { Box, Grid, Typography, styled } from "@mui/material";
+import { useNavigate } from "react-router-dom";
 import { ChipButton } from "../../../components";
 
 const ErrorTemplateWrapper = styled(Grid)({
@@ -15,28 +16,34 @@ const ErrorTemplateMessage = styled(Typography)({
 
 export interface ErrorHandlingComponentProps {
   message: string[] | undefined;
-  onClick: () => void;
+  onClick?: () => void;
 }
 
 export const ErrorHandlingComponent = ({
   message,
   onClick,
-}: ErrorHandlingComponentProps) => (
-  <ErrorTemplateWrapper container direction="column">
-    <Box>
-      {message &&
-        message.map((text) => (
-          <ErrorTemplateMessage key={text}>{text}</ErrorTemplateMessage>
-        ))}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "center",
-          marginTop: "20px",
-        }}
-      >
-        <ChipButton label="메인으로" onClick={onClick} />
-      </div>
-    </Box>
-  </ErrorTemplateWrapper>
-);
+}: ErrorHandlingComponentProps) => {
+  const navigate = useNavigate();
+  return (
+    <ErrorTemplateWrapper container direction="column">
+      <Box>
+        {message &&
+          message.map((text) => (
+            <ErrorTemplateMessage key={text}>{text}</ErrorTemplateMessage>
+          ))}
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "center",
+            marginTop: "20px",
+          }}
+        >
+          <ChipButton
+            label="메인으로"
+            onClick={onClick || (() => navigate("/"))}
+          />
+        </div>
+      </Box>
+    </ErrorTemplateWrapper>
+  );
+};
