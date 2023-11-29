@@ -38,11 +38,10 @@ export function generateQueryClient(): QueryClient {
   return new QueryClient({
     defaultOptions: {
       queries: {
-        // query의 경우 에러 처리를 error boundary로 위임
         staleTime: 0,
         cacheTime: 0,
-        useErrorBoundary: true,
-        retry: false,
+        retry: 0,
+        useErrorBoundary: true, // query의 경우 에러 처리를 error boundary로 위임
       },
       mutations: {
         onError: mutationErrorHandler, // CUD시 에러처리 (useMutation)
