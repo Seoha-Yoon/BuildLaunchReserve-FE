@@ -26,12 +26,6 @@ export const AxiosErrorHandlingComponent = ({
     navigate("/");
   };
 
-  // 서버가 죽은 경우
-  if (error.code === "ERR_CONNECTION_REFUSED" || error.code === "ERR_NETWORK") {
-    message = ["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."];
-    return <ErrorHandlingComponent message={message} onClick={onClick} />;
-  }
-
   // API 호출간 발생한 에러 처리
   switch ((error.response?.data as CommonResponse<null>).statusCode) {
     case ReserverStatusCode.JWT_TOKEN_EXPIRED:

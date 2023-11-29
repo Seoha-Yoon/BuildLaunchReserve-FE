@@ -13,9 +13,25 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   error,
   resetErrorBoundary,
 }) => {
-  const message = ["에러가 발생했습니다.", "잠시 후 다시 시도해주세요."];
+  let message = ["에러가 발생했습니다.", "잠시 후 다시 시도해주세요."];
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
   const navigate = useNavigate();
+
+  // 서버가 죽은 경우
+  if (
+    (error as AxiosError).code === "ERR_CONNECTION_REFUSED" ||
+    (error as AxiosError).code === "ERR_NETWORK"
+  ) {
+    message = ["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."];
+    return (
+      <ErrorHandlingComponent
+        message={message}
+        onClick={() => {
+          window.location.href = "/";
+        }}
+      />
+    );
+  }
 
   // 앱 최초 접근 시 세션 자동 로그인 실패
   if ((error as AxiosError).config?.url?.includes("/auth/reissue")) {
