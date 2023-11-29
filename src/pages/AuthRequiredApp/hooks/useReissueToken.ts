@@ -1,6 +1,5 @@
-import { useQuery } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
-import { queryKeys } from "../../../react-query/queryKeys";
 import {
   ReissueAtkRequestType,
   ReissueAtkResponseType,
@@ -16,20 +15,14 @@ export const reissueToken = async () => {
   return response;
 };
 
-// TODO 로그인 로직 변경 사항 적용 후 useMutation 사용할 것
-export const useReissueToken = (enabled: boolean) => {
+export const useReissueToken = () => {
   const {
     data: response,
     isSuccess,
     isError,
     error,
-  } = useQuery({
-    queryKey: [queryKeys.loginCheck],
-    queryFn: () => reissueToken(),
-    enabled,
-    refetchOnReconnect: false,
-    refetchOnWindowFocus: false,
-  });
+    mutate,
+  } = useMutation(() => reissueToken(), { useErrorBoundary: true });
 
-  return { response, isError, error, isSuccess };
+  return { response, isError, error, isSuccess, mutate };
 };

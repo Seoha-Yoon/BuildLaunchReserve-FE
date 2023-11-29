@@ -14,9 +14,18 @@ export const AuthRequiredApp = ({
   const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
   const setAtk = useAuthStore((state) => state.setAtk);
 
-  const { isError, isSuccess, response } = useReissueToken(
-    location.pathname !== oidcLoginHandlerPath
-  );
+  const {
+    isError,
+    isSuccess,
+    response,
+    mutate: getSession,
+  } = useReissueToken();
+
+  useEffect(() => {
+    if (location.pathname !== oidcLoginHandlerPath) {
+      getSession();
+    }
+  }, []);
 
   useEffect(() => {
     if (isSuccess && response?.data) {
