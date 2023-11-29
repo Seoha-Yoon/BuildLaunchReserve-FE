@@ -66,7 +66,6 @@ axiosInstance.interceptors.request.use(
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk } = useAuthStore.getState();
     if (atk) {
-      console.log("in request interceptor:", atk);
       request.headers.Authorization = `Bearer ${atk}`;
     }
     return request;
@@ -94,7 +93,6 @@ axiosInstance.interceptors.response.use(
       throw error;
     }
 
-    // TODO console.log 제거
     // reissue
     // reissue는 재시도 하지 않음
     if (!error.config?.url?.includes("reissue")) {
@@ -105,12 +103,10 @@ axiosInstance.interceptors.response.use(
         serverStatus === ResponseStatus.INVALID_TOKEN ||
         serverStatus === ResponseStatus.JWT_TOKEN_EXPIRED
       ) {
-        // TODO 여기서 세션이 만료되었다는 에러 throw에줘서 error boundary에서 "올바르지 않은 동작입니다" 가아니라 다른 메세지 보여주기 -> 에러 데이터 보고 그걸로 판단하자 error 던지지 말고
         // TODO 예전 구현 보면서 미비한거 채우기?
         const refreshPromise = await refreshToken();
         useAuthStore.setState({ isLoggedIn: true });
         useAuthStore.setState({ atk: refreshPromise.data.accessToken });
-        console.log("new ATK", refreshPromise.data.accessToken);
 
         const resendConfig = { ...error.config };
         (resendConfig as AxiosRequestConfig).headers = {
@@ -118,9 +114,18 @@ axiosInstance.interceptors.response.use(
           Authorization: `Bearer ${refreshPromise.data.accessToken}`,
         };
 
-        console.log("resending request", error.config?.url);
         const resendRequest = await axios(resendConfig as AxiosRequestConfig);
-        // TODO reissue일 때는 200인데 success or not이 false인 경우는 없어서 이전 코드 처럼 처리할 필요 없을걸?
+        if (
+          resendRequest.status === 200 &&
+          (resendRequest as AxiosResponse<CommonResponse<any>>).data
+            .successOrNot === false
+        ) {
+          throw new Error(
+            (resendRequest as AxiosResponse<CommonResponse<any>>).data
+              .message || "일시적인 오류가 발생했습니다."
+          );
+        }
+
         return resendRequest;
       }
     }
