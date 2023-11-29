@@ -1,9 +1,6 @@
 export enum queryKeys {
-  appointments = "appointments",
-  redirectSlack = "redirectSlack",
   login = "login",
   loginCheck = "loginCheck",
-  reissueATK = "reissueATK",
   menu = "menu",
   userInfo = "userInfo",
   myPage = "myPage",

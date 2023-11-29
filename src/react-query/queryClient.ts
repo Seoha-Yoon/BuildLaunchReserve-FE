@@ -36,14 +36,12 @@ function mutationErrorHandler(error: unknown) {
 
 export function generateQueryClient(): QueryClient {
   return new QueryClient({
-    // MutationCache와 QueryCache를 사용하지 않아도 retry가 모두 끝난 후에 global error handler가 실행되는 것을 확인 했습니다.
     defaultOptions: {
       queries: {
-        // query의 경우 에러 처리를 error boundary로 위임
         staleTime: 0,
         cacheTime: 0,
         retry: 0,
-        useErrorBoundary: true,
+        useErrorBoundary: true, // query의 경우 에러 처리를 error boundary로 위임
       },
       mutations: {
         onError: mutationErrorHandler, // CUD시 에러처리 (useMutation)
