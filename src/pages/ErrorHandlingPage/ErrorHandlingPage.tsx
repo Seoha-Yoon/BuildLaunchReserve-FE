@@ -20,25 +20,16 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     (error as AxiosError).code === AxiosError.ERR_NETWORK ||
     (error as AxiosError).code === AxiosError.ETIMEDOUT
   ) {
-    const message = ["서버가 응답하지 않습니다.", "잠시 후 다시 시도해주세요."];
-    return (
-      <ErrorHandlingComponent
-        message={message}
-        onClick={() => {
-          window.location.href = "/";
-        }}
-      />
-    );
+    const message = [
+      "서버가 응답하지 않습니다.",
+      "잠시 후 다시 방문해 주세요.",
+    ];
+    return <ErrorHandlingComponent message={message} />;
   }
 
   // 앱 최초 접근 시 세션 자동 로그인 실패
   if ((error as AxiosError).config?.url?.includes("/auth/reissue")) {
-    return (
-      <ReissueErrorHandlingComponent
-        error={error as AxiosError}
-        resetErrorBoundary={resetErrorBoundary}
-      />
-    );
+    return <ReissueErrorHandlingComponent error={error as AxiosError} />;
   }
 
   // 그 외 API 호출간 발생한 에러 처리
@@ -51,12 +42,16 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     );
   }
 
+  // 그외에 에러들
   return (
     <ErrorHandlingComponent
       message={["에러가 발생했습니다.", "잠시 후 다시 시도해주세요."]}
-      onClick={() => {
-        resetErrorBoundary();
-        navigate("/");
+      chipButton={{
+        label: "메인으로",
+        onClick: () => {
+          resetErrorBoundary();
+          navigate("/");
+        },
       }}
     />
   );

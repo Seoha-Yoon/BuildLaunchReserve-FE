@@ -43,5 +43,10 @@ export const AxiosErrorHandlingComponent = ({
       };
   }
 
-  return <ErrorHandlingComponent message={message} onClick={onClick} />;
+  return (
+    <ErrorHandlingComponent
+      message={message}
+      chipButton={{ label: "메인으로", onClick }}
+    />
+  );
 };

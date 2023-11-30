@@ -1,5 +1,4 @@
 import { AxiosError } from "axios";
-import { useNavigate } from "react-router";
 import { useAuthStore } from "../../../zustand";
 import { NotLoggedInApp } from "../LoginPage";
 import { CommonResponse } from "../../../services";
@@ -8,23 +7,15 @@ import { ErrorHandlingComponent } from "./ErrorHandlingComponent";
 
 export interface ReissueErrorHandlingComponentProps {
   error: AxiosError;
-  resetErrorBoundary: () => void;
 }
 
 export const ReissueErrorHandlingComponent = ({
   error,
-  resetErrorBoundary,
 }: ReissueErrorHandlingComponentProps) => {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
-  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
-  const setAtk = useAuthStore((state) => state.setAtk);
-  const navigate = useNavigate();
 
-  let onClick = () => {
-    resetErrorBoundary();
-    setIsLoggedIn(false);
-    setAtk(null);
-    navigate("/");
+  const onClick = () => {
+    window.location.href = "/";
   };
 
   if (!isLoggedIn) {
@@ -42,10 +33,11 @@ export const ReissueErrorHandlingComponent = ({
       break;
     default:
       message = ["서버와 통신 중 에러가 발생했습니다.", "메인으로 돌아갑니다."];
-      onClick = () => {
-        resetErrorBoundary();
-        navigate("/");
-      };
   }
-  return <ErrorHandlingComponent message={message} onClick={onClick} />;
+  return (
+    <ErrorHandlingComponent
+      message={message}
+      chipButton={{ label: "메인으로", onClick }}
+    />
+  );
 };

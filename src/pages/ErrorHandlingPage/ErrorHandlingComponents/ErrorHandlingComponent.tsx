@@ -16,12 +16,12 @@ const ErrorTemplateMessage = styled(Typography)({
 
 export interface ErrorHandlingComponentProps {
   message: string[] | undefined;
-  onClick?: () => void;
+  chipButton?: { label: string; onClick?: () => void };
 }
 
 export const ErrorHandlingComponent = ({
   message,
-  onClick,
+  chipButton,
 }: ErrorHandlingComponentProps) => {
   const navigate = useNavigate();
   return (
@@ -31,18 +31,20 @@ export const ErrorHandlingComponent = ({
           message.map((text) => (
             <ErrorTemplateMessage key={text}>{text}</ErrorTemplateMessage>
           ))}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            marginTop: "20px",
-          }}
-        >
-          <ChipButton
-            label="메인으로"
-            onClick={onClick || (() => navigate("/"))}
-          />
-        </div>
+        {chipButton && (
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "center",
+              marginTop: "20px",
+            }}
+          >
+            <ChipButton
+              label={chipButton.label}
+              onClick={chipButton.onClick || (() => navigate("/"))}
+            />
+          </div>
+        )}
       </Box>
     </ErrorTemplateWrapper>
   );
