@@ -40,9 +40,7 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     (error as AxiosError).config?.url?.includes("/auth/reissue") ||
     (error as Error).cause === ErrorCause.ATK_NOT_EXIST
   ) {
-    return (
-      <SessionErrorHandlingComponent error={error as AxiosError | Error} />
-    );
+    return <SessionErrorHandlingComponent error={error as AxiosError} />;
   }
 
   // 그 외 API 호출간 발생한 에러 처리

@@ -10,7 +10,6 @@ import { CommonResponse } from "./services.types";
 import { useAuthStore } from "../zustand";
 import { refreshToken } from "./RefreshPromise";
 import { ResponseStatus } from "./ResponseStatus.type";
-import { ErrorCause } from "../pages/ErrorHandlingPage/ErrorCause.type";
 
 const axiosInstance = axios.create({
   baseURL: process.env.REACT_APP_API_HOST,
@@ -66,10 +65,7 @@ export default Api;
 axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
     // 모든 요청에 atk를 담아서 보내는 로직
-    const { atk, isLoggedIn } = useAuthStore.getState();
-    if (isLoggedIn && atk === null) {
-      throw new Error("no ATK", { cause: ErrorCause.ATK_NOT_EXIST });
-    }
+    const { atk } = useAuthStore.getState();
 
     if (atk) {
       request.headers.Authorization = `Bearer ${atk}`;

@@ -4,10 +4,9 @@ import { NotLoggedInApp } from "../LoginPage";
 import { CommonResponse } from "../../../services";
 import { ReserverStatusCode } from "../ReserveStatusCode.type";
 import { ErrorHandlingComponent } from "./ErrorHandlingComponent";
-import { ErrorCause } from "../ErrorCause.type";
 
 export interface SessionErrorHandlingComponentProps {
-  error: AxiosError | Error;
+  error: AxiosError;
 }
 
 export const SessionErrorHandlingComponent = ({
@@ -24,13 +23,7 @@ export const SessionErrorHandlingComponent = ({
   }
 
   let message;
-  if (error.cause === ErrorCause.ATK_NOT_EXIST) {
-    message = ["세션 오류가 발생했습니다.", "로그인 화면으로 돌아갑니다."];
-  }
-
-  switch (
-    ((error as AxiosError).response?.data as CommonResponse<null>)?.statusCode
-  ) {
+  switch ((error.response?.data as CommonResponse<null>)?.statusCode) {
     case ReserverStatusCode.JWT_TOKEN_EXPIRED:
       message = ["세션이 만료되었습니다.", "로그인 화면으로 돌아갑니다."];
       break;
