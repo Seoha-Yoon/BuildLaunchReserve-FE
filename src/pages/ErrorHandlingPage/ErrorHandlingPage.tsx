@@ -8,6 +8,7 @@ import {
 } from "./ErrorHandlingComponents";
 import { SessionErrorHandlingComponent } from "./ErrorHandlingComponents/SessionErrorHandlingComponent";
 import { CLIENT_DEVICE_ID_KEY } from "../../common/commonContants";
+import { ErrorCause } from "./ErrorCause.type";
 
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   error,
@@ -17,8 +18,8 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   // 로그아웃의 경우 네트워크 에러 무시 그냥 무조건 로그아웃
   if ((error as AxiosError).config?.url?.includes("logout")) {
-    localStorage.removeItem(CLIENT_DEVICE_ID_KEY)
-    window.location.href = '/'
+    localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
+    window.location.href = "/";
   }
 
   // 네트워크 & 서버 관련 에러
@@ -34,9 +35,14 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
     return <ErrorHandlingComponent message={message} />;
   }
 
-  // 앱 최초 접근 시 세션 자동 로그인 실패
-  if ((error as AxiosError).config?.url?.includes("/auth/reissue")) {
-    return <SessionErrorHandlingComponent error={error as AxiosError} />;
+  // silent 로그인 관련
+  if (
+    (error as AxiosError).config?.url?.includes("/auth/reissue") ||
+    (error as Error).cause === ErrorCause.ATK_NOT_EXIST
+  ) {
+    return (
+      <SessionErrorHandlingComponent error={error as AxiosError | Error} />
+    );
   }
 
   // 그 외 API 호출간 발생한 에러 처리
