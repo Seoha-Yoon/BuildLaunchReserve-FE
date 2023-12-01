@@ -27,12 +27,14 @@ export const AxiosErrorHandlingComponent = ({
   };
 
   // API 호출간 발생한 에러 처리
+  // TODO 이 코드가 SessionErrorHandlingComponent랑 중복이다.
   switch ((error.response?.data as CommonResponse<null>).statusCode) {
     case ReserverStatusCode.JWT_TOKEN_EXPIRED:
       message = ["세션이 만료되었습니다.", "로그인 화면으로 돌아갑니다."];
       break;
     case ReserverStatusCode.ATK_NOT_EXIST:
     case ReserverStatusCode.INVALID_TOKEN_ERROR:
+    case ReserverStatusCode.COOKIE_REQUIRED:
       message = ["세션 오류가 발생했습니다.", "로그인 화면으로 돌아갑니다."];
       break;
     default:

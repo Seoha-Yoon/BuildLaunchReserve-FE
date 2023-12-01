@@ -5,13 +5,13 @@ import { CommonResponse } from "../../../services";
 import { ReserverStatusCode } from "../ReserveStatusCode.type";
 import { ErrorHandlingComponent } from "./ErrorHandlingComponent";
 
-export interface ReissueErrorHandlingComponentProps {
+export interface SessionErrorHandlingComponentProps {
   error: AxiosError;
 }
 
-export const ReissueErrorHandlingComponent = ({
+export const SessionErrorHandlingComponent = ({
   error,
-}: ReissueErrorHandlingComponentProps) => {
+}: SessionErrorHandlingComponentProps) => {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   const onClick = () => {
@@ -29,6 +29,7 @@ export const ReissueErrorHandlingComponent = ({
       break;
     case ReserverStatusCode.ATK_NOT_EXIST:
     case ReserverStatusCode.INVALID_TOKEN_ERROR:
+    case ReserverStatusCode.COOKIE_REQUIRED:
       message = ["세션 오류가 발생했습니다.", "로그인 화면으로 돌아갑니다."];
       break;
     default:
