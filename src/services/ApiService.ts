@@ -67,7 +67,7 @@ axiosInstance.interceptors.request.use(
   (request: InternalAxiosRequestConfig) => {
     // 모든 요청에 atk를 담아서 보내는 로직
     const { atk, isLoggedIn } = useAuthStore.getState();
-    if (isLoggedIn && !atk) {
+    if (isLoggedIn && atk === null) {
       throw new Error("no ATK", { cause: ErrorCause.ATK_NOT_EXIST });
     }
 
