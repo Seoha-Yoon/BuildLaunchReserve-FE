@@ -5,8 +5,9 @@ import { ErrorHandlingPageType } from "./ErrorHandlingPage.type";
 import {
   AxiosErrorHandlingComponent,
   ErrorHandlingComponent,
+  SlackLoginErrorHandlingComponent,
+  SilentLoginErrorHandlingComponent,
 } from "./ErrorHandlingComponents";
-import { SessionErrorHandlingComponent } from "./ErrorHandlingComponents/SessionErrorHandlingComponent";
 import { CLIENT_DEVICE_ID_KEY } from "../../common/commonContants";
 
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
@@ -36,7 +37,12 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   // silent 로그인 관련
   if ((error as AxiosError).config?.url?.includes("/auth/reissue")) {
-    return <SessionErrorHandlingComponent error={error as AxiosError} />;
+    return <SilentLoginErrorHandlingComponent error={error as AxiosError} />;
+  }
+
+  // 슬랙 로그인 관련
+  if ((error as AxiosError).config?.url?.includes("/auth/login")) {
+    return <SlackLoginErrorHandlingComponent />;
   }
 
   // 그 외 API 호출간 발생한 에러 처리

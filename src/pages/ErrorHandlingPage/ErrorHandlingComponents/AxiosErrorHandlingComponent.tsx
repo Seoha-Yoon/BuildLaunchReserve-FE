@@ -28,6 +28,7 @@ export const AxiosErrorHandlingComponent = ({
 
   // API 호출간 발생한 에러 처리
   // TODO 이 코드가 SessionErrorHandlingComponent랑 중복이다.
+  // TODO 이거 axios interceptor에서 처리되니까 여기서는 처리할 필요가 없어야한다!! 확인하자
   switch ((error.response?.data as CommonResponse<null>).statusCode) {
     case ReserverStatusCode.JWT_TOKEN_EXPIRED:
       message = ["세션이 만료되었습니다.", "로그인 화면으로 돌아갑니다."];

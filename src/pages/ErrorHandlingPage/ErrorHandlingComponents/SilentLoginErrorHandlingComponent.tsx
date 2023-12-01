@@ -5,13 +5,13 @@ import { CommonResponse } from "../../../services";
 import { ReserverStatusCode } from "../ReserveStatusCode.type";
 import { ErrorHandlingComponent } from "./ErrorHandlingComponent";
 
-export interface SessionErrorHandlingComponentProps {
+export interface SilentLoginErrorHandlingComponentProps {
   error: AxiosError;
 }
 
-export const SessionErrorHandlingComponent = ({
+export const SilentLoginErrorHandlingComponent = ({
   error,
-}: SessionErrorHandlingComponentProps) => {
+}: SilentLoginErrorHandlingComponentProps) => {
   const isLoggedIn = useAuthStore((state) => state.isLoggedIn);
 
   const onClick = () => {
