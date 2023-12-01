@@ -8,7 +8,6 @@ import {
 } from "./ErrorHandlingComponents";
 import { SessionErrorHandlingComponent } from "./ErrorHandlingComponents/SessionErrorHandlingComponent";
 import { CLIENT_DEVICE_ID_KEY } from "../../common/commonContants";
-import { ErrorCause } from "./ErrorCause.type";
 
 export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   error,
@@ -36,10 +35,7 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
   }
 
   // silent 로그인 관련
-  if (
-    (error as AxiosError).config?.url?.includes("/auth/reissue") ||
-    (error as Error).cause === ErrorCause.ATK_NOT_EXIST
-  ) {
+  if ((error as AxiosError).config?.url?.includes("/auth/reissue")) {
     return <SessionErrorHandlingComponent error={error as AxiosError} />;
   }
 

@@ -111,7 +111,9 @@ axiosInstance.interceptors.response.use(
       if (
         serverStatus === ResponseStatus.ATK_NOT_EXIST ||
         serverStatus === ResponseStatus.INVALID_TOKEN ||
-        serverStatus === ResponseStatus.JWT_TOKEN_EXPIRED
+        serverStatus === ResponseStatus.JWT_TOKEN_EXPIRED ||
+        serverStatus === ResponseStatus.RTK_NOT_EXIST ||
+        serverStatus === ResponseStatus.COOKIRE_REQUIRED
       ) {
         const refreshPromise = await refreshToken();
         useAuthStore.setState({ isLoggedIn: true });

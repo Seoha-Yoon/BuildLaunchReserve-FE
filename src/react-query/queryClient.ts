@@ -14,7 +14,10 @@ function showErrorModal(errorMessage: string): void {
 }
 
 function mutationErrorHandler(error: unknown) {
-  if ((error as AxiosError).config?.url?.includes("reissue")) {
+  if (
+    (error as AxiosError).config?.url?.includes("reissue") ||
+    (error as AxiosError).config?.url?.includes("logout")
+  ) {
     return;
   }
 

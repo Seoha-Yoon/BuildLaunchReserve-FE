@@ -2,7 +2,6 @@ import { useMutation } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
 import { UseLogoutRequestBody } from "./useLogout.type";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { useAuthStore } from "../../../zustand";
 
 const logout = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -18,15 +17,11 @@ const logout = async () => {
 };
 
 export const useLogout = () => {
-  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
-  const setAtk = useAuthStore((state) => state.setAtk);
-
   const { isError, isSuccess, mutate } = useMutation(() => logout(), {
+    useErrorBoundary: true,
     onSettled: () => {
       localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-      setIsLoggedIn(false);
-      setAtk(null);
-      window.location.href = "/login";
+      window.location.href = "/";
     },
   });
 
