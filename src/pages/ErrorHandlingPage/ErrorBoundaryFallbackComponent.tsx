@@ -8,8 +8,5 @@ export const FallbackComponent = ({
   error: Error | AxiosError | null;
   resetErrorBoundary: () => void;
 }) => (
-  <ErrorHandlingPage
-    error={error}
-    resetErrorBoundary={resetErrorBoundary}
-  />
+  <ErrorHandlingPage error={error} resetErrorBoundary={resetErrorBoundary} />
 );

@@ -1,4 +1,4 @@
 export * from "./ErrorHandlingPage";
 export * from "./ErrorHandlingPage.type";
-export * from './ErrorBoundaryFallbackComponent'
-export * from './ErrorHandlingComponents'
+export * from "./ErrorBoundaryFallbackComponent";
+export * from "./ErrorHandlingComponents";

@@ -5,7 +5,6 @@ import { ErrorHandlingPageType } from "./ErrorHandlingPage.type";
 import {
   AxiosErrorHandlingComponent,
   ErrorHandlingComponent,
-  SlackLoginErrorHandlingComponent,
   SilentLoginErrorHandlingComponent,
 } from "./ErrorHandlingComponents";
 import { CLIENT_DEVICE_ID_KEY } from "../../common/commonContants";
@@ -42,7 +41,38 @@ export const ErrorHandlingPage: FC<ErrorHandlingPageType> = ({
 
   // 슬랙 로그인 관련
   if ((error as AxiosError).config?.url?.includes("/auth/login")) {
-    return <SlackLoginErrorHandlingComponent />;
+    return (
+      <ErrorHandlingComponent
+        message={[
+          "슬랙으로 로그인 하던 중에 에러가 발생했습니다.",
+          "메인으로 돌아갑니다.",
+        ]}
+        chipButton={{
+          label: "메인으로",
+          onClick: () => {
+            window.location.href = "/";
+          },
+        }}
+      />
+    );
+  }
+
+  // 최초 가입 페이지 관련
+  if ((error as AxiosError).config?.url?.includes("/auth/enroll/team")) {
+    return (
+      <ErrorHandlingComponent
+        message={[
+          "팀 정보 저장 중 에러가 발생했습니다.",
+          "메인으로 돌아갑니다.",
+        ]}
+        chipButton={{
+          label: "메인으로",
+          onClick: () => {
+            window.location.href = "/";
+          },
+        }}
+      />
+    );
   }
 
   // 그 외 API 호출간 발생한 에러 처리
