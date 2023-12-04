@@ -119,13 +119,13 @@ axiosInstance.interceptors.response.use(
         useAuthStore.setState({ isLoggedIn: true });
         useAuthStore.setState({ atk: refreshPromise.data.accessToken });
 
-        const resendConfig = { ...error.config };
-        (resendConfig as AxiosRequestConfig).headers = {
+        const resendConfig = { ...error.config } as AxiosRequestConfig;
+        resendConfig.headers = {
           ...resendConfig.headers,
           Authorization: `Bearer ${refreshPromise.data.accessToken}`,
         };
 
-        const resendRequest = await axios(resendConfig as AxiosRequestConfig);
+        const resendRequest = await axios(resendConfig);
         if (
           resendRequest.status === 200 &&
           (resendRequest as AxiosResponse<CommonResponse<any>>).data
