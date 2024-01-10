@@ -4,3 +4,9 @@ export enum EBoolean {
   TRUE = "true",
   FASLE = "false",
 }
+
+export enum EReservationStatus {
+  INPROGRESS = "INPROGRESS",
+  SCHEDULED = "SCHEDULED",
+  COMPLETED = "COMPLETED",
+}
