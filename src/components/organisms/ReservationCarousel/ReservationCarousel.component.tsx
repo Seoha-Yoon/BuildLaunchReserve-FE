@@ -41,6 +41,7 @@ export const ReservationCarousel: FC<ReservatoinCarouselProps> = ({
             reservationStartTime={reservation.reservationStartTime}
             reservationEndTime={reservation.reservationEndTime}
             thingImageUrl={reservation.thingImageUrl}
+            reservationLabel={reservation.reservationLabel}
           />
         </CarouselContentWrapper>
       ))
