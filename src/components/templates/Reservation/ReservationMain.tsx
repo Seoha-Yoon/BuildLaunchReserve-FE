@@ -25,6 +25,7 @@ import { useReservationStatus } from "../../../pages/ReservationPage/hooks/useRe
 import { useModalStore, useReservationStore } from "../../../zustand";
 import { useReservationMenu } from "../../../pages/ReservationPage/hooks/useReservationThing";
 import Format from "../../../services/FormatService";
+import { EAvailDay } from "../../../common/commonContants";
 
 const ReservationWrapper = styled(Grid)(({ theme }) => ({
   justifyContent: "center",
@@ -137,7 +138,22 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     theme.breakpoints.down("laptop")
   );
 
+  const checkDisableDate = useCallback(
+    (date: Date) => {
+      const checkDate = new Date(date);
+      if (selectedThing.availDay === EAvailDay.WEEKDAYS)
+        return checkDate.getDay() === 0 || checkDate.getDay() === 6;
+      if (selectedThing.availDay === EAvailDay.WEEKEND)
+        return !(checkDate.getDay() === 0 || checkDate.getDay() === 6);
+      return false;
+    },
+    [selectedThing]
+  );
+
   const createTimeTable = useCallback(() => {
+    if (selectedDate && checkDisableDate(selectedDate)) {
+      return;
+    }
     const morning: TimeTableDetail[] = [];
     const afternoon: TimeTableDetail[] = [];
 
@@ -167,7 +183,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     }
 
     setTimeTable({ morning, afternoon });
-  }, [selectedThing]);
+  }, [selectedThing, selectedDate]);
 
   const checkIsReserved = (time: TimeTableDetail): void => {
     setIsReserved(false);
@@ -256,6 +272,7 @@ export const ReservationMain: FC<ReservationMainProps> = ({
             disablePast
             defaultValue={dayjs(new Date())}
             maxDate={maxDate}
+            shouldDisableDate={checkDisableDate}
           />
         </DatePickerWrapper>
       </LocalizationProvider>
