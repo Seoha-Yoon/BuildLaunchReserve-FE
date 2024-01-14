@@ -10,3 +10,9 @@ export enum EReservationStatus {
   SCHEDULED = "SCHEDULED",
   COMPLETED = "COMPLETED",
 }
+
+export enum EAvailDay {
+  ALL = "전일",
+  WEEKDAYS = "평일",
+  WEEKEND = "주말",
+}
