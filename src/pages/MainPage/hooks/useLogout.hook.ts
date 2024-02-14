@@ -1,10 +1,7 @@
-import { useQuery } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { useMutation } from "@tanstack/react-query";
 import Api from "../../../services/ApiService";
-import { queryKeys } from "../../../react-query/queryKeys";
 import { UseLogoutRequestBody } from "./useLogout.type";
 import { CLIENT_DEVICE_ID_KEY } from "../../../common/commonContants";
-import { useAuthStore } from "../../../zustand";
 
 const logout = async () => {
   const clientDeviceId = localStorage.getItem(CLIENT_DEVICE_ID_KEY);
@@ -20,24 +17,13 @@ const logout = async () => {
 };
 
 export const useLogout = () => {
-  const setIsLoggedIn = useAuthStore((state) => state.setIsLoggedIn);
-  const setAtk = useAuthStore((state) => state.setAtk);
-
-  const { isError, isSuccess, refetch } = useQuery({
-    queryKey: [queryKeys.logout],
-    queryFn: () => logout(),
-    enabled: false,
-    useErrorBoundary: false,
+  const { isError, isSuccess, mutate } = useMutation(() => logout(), {
+    useErrorBoundary: true,
+    onSettled: () => {
+      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
+      window.location.href = "/";
+    },
   });
 
-  useEffect(() => {
-    if (isSuccess || isError) {
-      localStorage.removeItem(CLIENT_DEVICE_ID_KEY);
-      setIsLoggedIn(false);
-      setAtk(null);
-      window.location.href = "/login";
-    }
-  }, [isSuccess, isError]);
-
-  return { isSuccess, isError, refetch };
+  return { isSuccess, isError, mutate };
 };

@@ -1,36 +1,22 @@
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
-import { AxiosError } from "axios";
 import customTheme from "./theme";
 import {
   ReservationCompleteMain,
   HashModal,
-  ConditionalHeaderRequiredTemplate,
   AlwaysHeaderRequiredTemplate,
 } from "./components";
 import {
   MainPage,
   MyPage,
   SlackLoginHandlerPage,
-  SlackLoginPage,
   AdditionalInfoMainPage,
   ReservationPage,
-  ErrorPage,
   AuthRequiredApp,
-  ErrorType,
+  FallbackComponent,
+  ErrorHandlingComponent,
 } from "./pages";
-
-const NotLoggedInApp = () => (
-  <Routes>
-    <Route element={<HashModal />}>
-      <Route element={<ConditionalHeaderRequiredTemplate />}>
-        <Route path="/" element={<SlackLoginPage />} />
-        <Route path="/*" element={<Navigate to="/" />} />
-      </Route>
-    </Route>
-  </Routes>
-);
 
 const LoggedInApp = () => (
   <Routes>
@@ -45,23 +31,17 @@ const LoggedInApp = () => (
           element={<ReservationCompleteMain />}
         />
       </Route>
-      <Route path="/*" element={<ErrorPage type={ErrorType.NOT_FOUND} error={null} />} />
+      <Route
+        path="/*"
+        element={
+          <ErrorHandlingComponent
+            message={["404", "존재하지 않는 페이지입니다."]}
+            chipButton={{ label: "메인으로" }}
+          />
+        }
+      />
     </Route>
   </Routes>
-);
-
-const FallbackComponent = ({
-  error,
-  resetErrorBoundary,
-}: {
-  error: Error | AxiosError | null;
-  resetErrorBoundary: () => void;
-}) => (
-  <ErrorPage
-    type={undefined}
-    error={error}
-    resetErrorBoundary={resetErrorBoundary}
-  />
 );
 
 const App = () => (
@@ -69,7 +49,6 @@ const App = () => (
     <ThemeProvider theme={customTheme}>
       <ErrorBoundary FallbackComponent={FallbackComponent}>
         <AuthRequiredApp
-          notLoggedInApp={<NotLoggedInApp />}
           loggedInApp={<LoggedInApp />}
           oidcLoginHandlerPath="/auth/slack"
           oidcLoginHandlerComponent={<SlackLoginHandlerPage />}
