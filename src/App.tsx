@@ -36,6 +36,7 @@ const LoggedInApp = () => (
         element={
           <ErrorHandlingComponent
             message={["404", "존재하지 않는 페이지입니다."]}
+            chipButton={{ label: "메인으로" }}
           />
         }
       />
