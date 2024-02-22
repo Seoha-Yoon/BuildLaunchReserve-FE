@@ -3,7 +3,7 @@ import { HeaderGNB } from "../../organisms";
 
 export const AlwaysHeaderRequiredTemplate = () => (
   <>
-    <HeaderGNB />
+    <HeaderGNB isLoginPage={false} />
     <Outlet />
   </>
 );

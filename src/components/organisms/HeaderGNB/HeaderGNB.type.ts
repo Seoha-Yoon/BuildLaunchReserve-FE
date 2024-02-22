@@ -1,1 +1,3 @@
-export interface HeaderGNBType {}
+export interface HeaderGNBType {
+  isLoginPage: boolean;
+}
