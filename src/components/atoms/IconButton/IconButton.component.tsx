@@ -6,17 +6,17 @@ import { Image } from "../../atoms";
 const StyledIconButton = styled(Button)(() => ({
   minWidth: 0,
   padding: 0,
-  width: "24px",
-  height: "24px",
 }));
 
 export const IconButton: FC<IconButtonProps> = ({
   onClick,
   icoUrl,
   icoAlt,
+  width,
+  height,
 }) => (
   <StyledIconButton onClick={onClick} disableRipple>
-    <Image src={icoUrl} alt={icoAlt} />
+    <Image src={icoUrl} alt={icoAlt} width={width} height={height} />
   </StyledIconButton>
 );
 

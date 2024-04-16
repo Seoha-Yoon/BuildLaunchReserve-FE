@@ -33,8 +33,7 @@ export const AdditionalInfoMainPage = () => {
   if (userInfoIsSuccess && userInfoResponse?.first) {
     return (
       <AdditionalInfoMain
-        center={userInfoResponse.center}
-        nickName={userInfoResponse.nickName}
+        userInfo={userInfoResponse}
         selectedTeam={selectedTeam}
         setSelectedTeam={setSelectedTeam}
         completeRegister={completeRegister}

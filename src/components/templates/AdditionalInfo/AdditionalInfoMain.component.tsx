@@ -13,9 +13,10 @@ import {
   TableBody,
 } from "@mui/material";
 import { AdditionalInfoMainProps } from "./AdditionalInfoMain.type";
-import { Image, Button, StyledSelect } from "../../atoms";
+import { Image, Button, Select } from "../../atoms";
 import { useTeams } from "../../../pages";
 import { BUILD_CENTER, LAUNCH_CENTER } from "../../../react-query";
+import { CenterId } from "../../../common/commonContants";
 
 const AdditionalInfoWrapper = styled(Grid)({
   justifyContent: "center",
@@ -63,14 +64,15 @@ const ButtonWrapper = styled(Box)(({ theme }) => ({
 }));
 
 export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
-  center,
-  nickName,
+  userInfo,
   selectedTeam,
   setSelectedTeam,
   completeRegister,
 }) => {
   const { response: teamsResponse } = useTeams(
-    center === BUILD_CENTER ? BUILD_CENTER : LAUNCH_CENTER
+    userInfo.center?.centerId === CenterId.buildCenterId
+      ? BUILD_CENTER
+      : LAUNCH_CENTER
   );
   const mobileScreen = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("laptop")
@@ -91,21 +93,25 @@ export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
               센터 :
             </StyledTableCellKey>
             <StyledTableCellValue align="left">
-              {center.toLowerCase().includes("build") ? "빌드센터" : "론치센터"}
+              {userInfo.center?.centerId === CenterId.buildCenterId
+                ? "빌드센터"
+                : "론치센터"}
             </StyledTableCellValue>
           </TableRow>
           <TableRow>
             <StyledTableCellKey align="right" variant="head">
               닉네임 :
             </StyledTableCellKey>
-            <StyledTableCellValue align="left">{nickName}</StyledTableCellValue>
+            <StyledTableCellValue align="left">
+              {userInfo.nickName}
+            </StyledTableCellValue>
           </TableRow>
           <TableRow>
             <StyledTableCellKey align="right" variant="head">
               팀명 :
             </StyledTableCellKey>
             <StyledTableCellValue align="left">
-              <StyledSelect
+              <Select
                 value={selectedTeam}
                 onChange={(e) => setSelectedTeam(e.target.value as string)}
                 displayEmpty
@@ -130,7 +136,7 @@ export const AdditionalInfoMain: FC<AdditionalInfoMainProps> = ({
                       {team.name}
                     </MenuItem>
                   ))}
-              </StyledSelect>
+              </Select>
             </StyledTableCellValue>
           </TableRow>
         </TableBody>

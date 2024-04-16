@@ -24,9 +24,6 @@ const ProfileCardWrapper = styled(Box)(({ theme }) => ({
 // 각 컴포넌트의 크기는 테블릿을 기준으로 커지고
 // 레이아웃은 랩탑을 기준으로 바뀌게 구성
 export const MyPageTemplate: FC<MyPageTemplateProps> = ({
-  nickName,
-  teamName,
-  profileImgUrl,
   scheduledReservation,
   monthlyReservation,
 }) => {
@@ -42,64 +39,60 @@ export const MyPageTemplate: FC<MyPageTemplateProps> = ({
   return (
     // row spacing이 제대로 동작하기 위해선 nested grid의 경우
     // grid가 item과 container를 동시에 할 수 없다.
-    <Grid2
-      container
-      rowSpacing={4}
-      margin="20px 20px"
-      paddingTop={isMobile || isTablet ? "50px" : "120px"}
-    >
-      <Grid2 mobile={12} laptop={6}>
-        <Grid2
-          container
-          direction="column"
-          alignItems={isLaptop ? "flex-end" : "center"}
-        >
-          <CardArea
-            width="100%"
-            maxWidth={isMobile ? "300px" : isTablet ? "600px" : "400px"}
+    <Box display="flex" justifyContent="center">
+      <Grid2
+        container
+        rowSpacing={4}
+        margin="20px 20px"
+        paddingTop={isMobile || isTablet ? "50px" : "120px"}
+        width={isLaptop ? 1000 : "auto"}
+      >
+        <Grid2 mobile={12} laptop={6}>
+          <Grid2
+            container
+            direction="column"
+            alignItems={isLaptop ? "flex-end" : "center"}
           >
-            {isLaptop && <StyledTypography>내 프로필</StyledTypography>}
-            <ProfileCardWrapper>
-              <ProfileCard
-                nickName={nickName}
-                teamName={teamName}
-                profileImgUrl={profileImgUrl}
-              />
-            </ProfileCardWrapper>
-          </CardArea>
+            <CardArea width="100%">
+              {isLaptop && <StyledTypography>내 프로필</StyledTypography>}
+              <ProfileCardWrapper>
+                <ProfileCard />
+              </ProfileCardWrapper>
+            </CardArea>
+          </Grid2>
         </Grid2>
-      </Grid2>
-      <Grid2 mobile={12} laptop={6}>
-        <Grid2
-          container
-          direction="column"
-          alignItems={isLaptop ? "flex-start" : "center"}
-        >
-          <CardArea
-            width="100%"
-            maxWidth={isMobile ? "400px" : isTablet ? "600px" : "370px"}
-            marginLeft={isLaptop ? "30px" : "0px"}
+        <Grid2 mobile={12} laptop={6}>
+          <Grid2
+            container
+            direction="column"
+            alignItems={isLaptop ? "flex-start" : "center"}
           >
-            <StyledTypography>예정된 예약</StyledTypography>
-            <Grid2>
-              <ReservationCarousel
-                scheduledReservation={scheduledReservation}
-              />
-            </Grid2>
-          </CardArea>
+            <CardArea
+              width="100%"
+              maxWidth={isMobile ? "400px" : isTablet ? "600px" : "370px"}
+              marginLeft={isLaptop ? "30px" : "0px"}
+            >
+              <StyledTypography>예정된 예약</StyledTypography>
+              <Grid2>
+                <ReservationCarousel
+                  scheduledReservation={scheduledReservation}
+                />
+              </Grid2>
+            </CardArea>
+          </Grid2>
+        </Grid2>
+        <Grid2 mobile={12} laptop={12}>
+          <Grid2
+            container
+            direction="column"
+            justifyContent="center"
+            alignItems="center"
+          >
+            <ReservationList monthlyReservation={monthlyReservation} />
+          </Grid2>
         </Grid2>
       </Grid2>
-      <Grid2 mobile={12} laptop={12}>
-        <Grid2
-          container
-          direction="column"
-          justifyContent="center"
-          alignItems="center"
-        >
-          <ReservationList monthlyReservation={monthlyReservation} />
-        </Grid2>
-      </Grid2>
-    </Grid2>
+    </Box>
   );
 };
 

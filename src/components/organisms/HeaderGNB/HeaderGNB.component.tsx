@@ -123,9 +123,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
           logoutHandler={logout}
           isLoggedIn={!isLoginPage}
           myPageOnClickHandler={myPageOnClickHandler}
-          nickName={userInfoResponse?.nickName}
-          teamName={userInfoResponse?.team}
-          profileImgUrl={userInfoResponse?.profileImgUrl}
+          userInfo={userInfoResponse}
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}
         />

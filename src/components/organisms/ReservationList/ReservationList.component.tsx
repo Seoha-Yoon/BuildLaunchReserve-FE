@@ -8,7 +8,7 @@ import {
 
 const ReservationListWrapper = styled(Box)(({ theme }) => ({
   [theme.breakpoints.up("laptop")]: {
-    maxWidth: "800px",
+    maxWidth: "1000px",
   },
   [theme.breakpoints.down("laptop")]: {
     maxWidth: "600px",
