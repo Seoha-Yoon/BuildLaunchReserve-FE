@@ -133,6 +133,7 @@ export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
       setEdit(false);
     }
   };
+
   if (userInfo) {
     return (
       <div
