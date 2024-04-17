@@ -108,13 +108,14 @@ export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
     userInfo?.team?.teamId
   );
   const [nickname, setNickname] = useState<string>(userInfo?.nickName ?? "");
-  const { setModalType, setHeaderTitle } = useModalStore();
+  const { setModalType, setHeaderTitle, setMainContent } = useModalStore();
 
   const handleSaveProfile = async () => {
     if (!selectedTeam) return;
     if (nickname.length === 0) {
       setHeaderTitle("닉네임을 입력해주세요.");
       setModalType("error");
+      setMainContent([""]);
       window.location.assign("#error");
       return;
     }
@@ -132,6 +133,7 @@ export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
       setEdit(false);
     }
   };
+
   if (userInfo) {
     return (
       <div
