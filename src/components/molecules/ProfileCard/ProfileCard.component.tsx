@@ -21,6 +21,7 @@ import { useTeams, useUserInfo } from "../../../pages";
 import { BUILD_CENTER, LAUNCH_CENTER } from "../../../react-query";
 import { useUpdateProfile } from "../../../pages/MyPage/hooks/useUpdateProfile";
 import { CenterId } from "../../../common/commonContants";
+import { useModalStore } from "../../../zustand";
 
 const FONT_S = "14px";
 const FONT_M = "16px";
@@ -107,9 +108,16 @@ export const ProfileCard: FC<ProfilCardProps> = ({ inSidebar }) => {
     userInfo?.team?.teamId
   );
   const [nickname, setNickname] = useState<string>(userInfo?.nickName ?? "");
+  const { setModalType, setHeaderTitle } = useModalStore();
 
   const handleSaveProfile = async () => {
     if (!selectedTeam) return;
+    if (nickname.length === 0) {
+      setHeaderTitle("닉네임을 입력해주세요.");
+      setModalType("error");
+      window.location.assign("#error");
+      return;
+    }
     try {
       await updateProfile({
         nickname: nickname,
