@@ -1,8 +1,9 @@
 import { QueryClient } from "@tanstack/react-query";
-import { AxiosError } from "axios";
+import { AxiosError, AxiosResponse } from "axios";
 import { useModalStore } from "../zustand";
+import { CommonResponse } from "../services";
 
-function showErrorModal(errorMessage: string): void {
+export function showErrorModal(errorMessage: string): void {
   useModalStore.setState({
     headerTitle: "에러가 발생했습니다.",
     mainContent: [errorMessage],
@@ -13,7 +14,7 @@ function showErrorModal(errorMessage: string): void {
   window.location.assign("#error");
 }
 
-function mutationErrorHandler(error: unknown) {
+export function mutationErrorHandler(error: unknown) {
   if (
     (error as AxiosError).config?.url?.includes("reissue") ||
     (error as AxiosError).config?.url?.includes("logout")
@@ -22,7 +23,8 @@ function mutationErrorHandler(error: unknown) {
   }
 
   showErrorModal(
-    error instanceof Error ? error.message : "알 수 없는 오류가 발생했습니다."
+    ((error as AxiosError).response as AxiosResponse<CommonResponse<any>>)?.data
+      .message ?? "알 수 없는 오류가 발생했습니다."
   );
 }
 

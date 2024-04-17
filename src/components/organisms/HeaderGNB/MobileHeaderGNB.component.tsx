@@ -61,9 +61,6 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
   logoutHandler,
   isLoggedIn,
   myPageOnClickHandler,
-  nickName,
-  teamName,
-  profileImgUrl,
   menuList,
   menuItemClickHandler,
   reserveButtonClickHandler,
@@ -86,12 +83,7 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
         onOpen={() => setOpen(true)}
         onClose={() => setOpen(false)}
       >
-        <ProfileCard
-          inSidebar
-          nickName={nickName}
-          teamName={teamName}
-          profileImgUrl={profileImgUrl}
-        />
+        <ProfileCard inSidebar />
         <List>
           <CustomListItem>
             <ListItemButton

@@ -16,3 +16,8 @@ export enum EAvailDay {
   WEEKDAYS = "평일",
   WEEKEND = "주말",
 }
+
+export const CenterId = {
+  buildCenterId: 1,
+  launchCenterId: 2,
+};

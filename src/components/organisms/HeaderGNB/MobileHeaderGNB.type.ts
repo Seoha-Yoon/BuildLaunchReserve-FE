@@ -1,13 +1,12 @@
 import { MenuType } from "../../../model/MenuType";
+import { UserInfoResponse } from "../../../pages";
 
 export interface MobileHeaderGNBType {
   title: string;
   isLoggedIn: boolean;
   logoutHandler: () => void;
   myPageOnClickHandler: () => void;
-  nickName: string | undefined;
-  teamName: string | undefined;
-  profileImgUrl: string | undefined;
+  userInfo?: UserInfoResponse;
   menuList: MenuType[];
   menuItemClickHandler: (menu: MenuType) => void;
   reserveButtonClickHandler: () => void;
