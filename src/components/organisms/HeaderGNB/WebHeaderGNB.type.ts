@@ -8,4 +8,5 @@ export interface WebHeaderGNBType {
   menuList: MenuType[];
   menuItemClickHandler: (menu: MenuType) => void;
   reserveButtonClickHandler: () => void;
+  vacancyAlarmOnClickHandler: () => void;
 }

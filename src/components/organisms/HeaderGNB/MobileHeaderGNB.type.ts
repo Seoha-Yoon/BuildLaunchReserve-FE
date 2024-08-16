@@ -10,4 +10,5 @@ export interface MobileHeaderGNBType {
   menuList: MenuType[];
   menuItemClickHandler: (menu: MenuType) => void;
   reserveButtonClickHandler: () => void;
+  vacancyAlarmOnClickHandler: () => void;
 }

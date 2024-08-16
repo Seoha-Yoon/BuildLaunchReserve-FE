@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { AxiosError, AxiosResponse } from "axios";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import { useModalStore } from "../zustand";
 import { CommonResponse } from "../services";
 
@@ -22,10 +22,18 @@ export function mutationErrorHandler(error: unknown) {
     return;
   }
 
-  showErrorModal(
-    ((error as AxiosError).response as AxiosResponse<CommonResponse<any>>)?.data
-      .message ?? "알 수 없는 오류가 발생했습니다."
-  );
+  if (error instanceof Error) {
+    if (axios.isAxiosError(error)) {
+      showErrorModal(
+        ((error as AxiosError).response as AxiosResponse<CommonResponse<any>>)
+          ?.data.message ?? "알 수 없는 오류가 발생했습니다."
+      );
+    } else {
+      showErrorModal(error.message || "알 수 없는 오류가 발생했습니다.");
+    }
+  } else {
+    showErrorModal("예상치 못한 오류가 발생했습니다.");
+  }
 }
 
 export function generateQueryClient(): QueryClient {

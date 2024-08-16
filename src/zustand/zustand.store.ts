@@ -87,12 +87,24 @@ export const useModalStore = create<ModalState & ModalAction>()(
     setHeaderTitle(title: string) {
       set(() => ({ headerTitle: title }));
     },
-    setMainContent(contents: string[]) {
-      set(() => ({ mainContent: contents }));
+    setMainContent(contents?: string[]) {
+      set(() => ({ mainContent: contents || [""] }));
     },
     setModalType(type: string) {
       set(() => ({ modalType: type }));
     },
+    setModalAction(action: () => void) {
+      set(() => ({ modalAction: action }));
+    },
+    setModal(modal: ModalState) {
+      set(() => ({
+        headerTitle: modal.headerTitle,
+        mainContent: modal.mainContent,
+        modalType: modal.modalType,
+        modalAction: modal.modalAction,
+      }));
+    },
+
     reset: () => {
       set(initModalState);
     },
