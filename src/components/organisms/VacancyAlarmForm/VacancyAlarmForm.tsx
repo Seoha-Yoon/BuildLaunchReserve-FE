@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   Box,
   MenuItem,
@@ -128,6 +128,11 @@ export const VacancyAlarmForm = ({ thingId }: VacancyAlarmFormProps) => {
     ];
   }, [thing]);
 
+  useEffect(() => {
+    if (!timeTable) return;
+    setSelectedTime(timeTable[0]);
+  }, [timeTable]);
+
   const checkIsValidate = () => {
     if (selectedDay.length === 0) {
       setModal({
@@ -161,7 +166,7 @@ export const VacancyAlarmForm = ({ thingId }: VacancyAlarmFormProps) => {
       endTime: time[1],
     }).then(() => {
       setSelectedDay([]);
-      setSelectedTime("");
+      setSelectedTime(timeTable[0]);
     });
   };
 
