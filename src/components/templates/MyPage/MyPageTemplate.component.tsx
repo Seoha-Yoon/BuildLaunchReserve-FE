@@ -11,6 +11,7 @@ import { ProfileCard } from "../../molecules";
 import { MyPageTemplateProps } from "./MyPageTemplate.type";
 import { a11yProps, Tab, Tabs, TabPanel, IconButton } from "../../atoms";
 import rightArrowIcon from "../../../assets/img/ico_right_arrow.svg";
+import { useMenu } from "../../../pages/MainPage/hooks/useMenu";
 
 const StyledTypography = styled(Typography)(({ theme }) => ({
   [theme.breakpoints.down("tablet")]: {
@@ -91,6 +92,8 @@ export const MyPageTemplate: FC<MyPageTemplateProps> = ({
   monthlyReservation,
 }) => {
   const navigate = useNavigate();
+  const thingList = useMenu();
+
   const isMobile = useMediaQuery((theme: Theme) =>
     theme.breakpoints.down("tablet")
   );
@@ -223,7 +226,10 @@ export const MyPageTemplate: FC<MyPageTemplateProps> = ({
                     />
                   </Box>
                 </VacancyAlarmTitleWrapper>
-                <VacancyAlarmList />
+                {/** 안마의자에 대한 값으로 고정, 추후 thing 추가시 구조 변경 필요 */}
+                {thingList && (
+                  <VacancyAlarmList imageUrl={thingList[0].imageUrl} />
+                )}
               </VacancyAlarmWrapper>
             </>
           )}

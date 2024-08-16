@@ -112,17 +112,6 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
             ))}
           <CustomListItem
             onClick={() => {
-              myPageOnClickHandler();
-              setOpen(false);
-            }}
-          >
-            <ListItemButton onClick={() => ({})}>
-              <IconButton icoUrl={userIcon} icoAlt="user" />
-              <MenuTitle>마이페이지</MenuTitle>
-            </ListItemButton>
-          </CustomListItem>
-          <CustomListItem
-            onClick={() => {
               vacancyAlarmOnClickHandler();
               setOpen(false);
             }}
@@ -135,6 +124,17 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
                 height="24px"
               />
               <MenuTitle>빈자리 알림 등록</MenuTitle>
+            </ListItemButton>
+          </CustomListItem>
+          <CustomListItem
+            onClick={() => {
+              myPageOnClickHandler();
+              setOpen(false);
+            }}
+          >
+            <ListItemButton onClick={() => ({})}>
+              <IconButton icoUrl={userIcon} icoAlt="user" />
+              <MenuTitle>마이페이지</MenuTitle>
             </ListItemButton>
           </CustomListItem>
           {isLoggedIn && (
