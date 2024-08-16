@@ -6,4 +6,5 @@ export enum queryKeys {
   teams = "teams",
   reservation = "reservation",
   currentUseStatus = "currentUseStatus",
+  vacancyAlarm = "vacancyAlarm",
 }

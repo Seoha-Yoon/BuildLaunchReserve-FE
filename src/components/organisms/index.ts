@@ -5,3 +5,5 @@ export * from "./ImageCardList";
 export * from "./ReservationContent";
 export * from "./ConfirmModal";
 export * from "./ErrorModal";
+export * from "./VacancyAlarmForm";
+export * from "./VacancyAlarmList";

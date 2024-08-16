@@ -17,6 +17,7 @@ import menuIcon from "../../../assets/img/ico_menu.svg";
 import homeIcon from "../../../assets/img/ico_home.svg";
 import userIcon from "../../../assets/img/ico_user.svg";
 import exitIcon from "../../../assets/img/ico_exit.svg";
+import alarmIcon from "../../../assets/img/ico_alarm.svg";
 
 const HeaderWrapper = styled(Box)(() => ({}));
 
@@ -64,6 +65,7 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
   menuList,
   menuItemClickHandler,
   reserveButtonClickHandler,
+  vacancyAlarmOnClickHandler,
 }) => {
   const [open, setOpen] = useState<boolean>(false);
   return (
@@ -117,6 +119,22 @@ export const MobileHeaderGNB: FC<MobileHeaderGNBType> = ({
             <ListItemButton onClick={() => ({})}>
               <IconButton icoUrl={userIcon} icoAlt="user" />
               <MenuTitle>마이페이지</MenuTitle>
+            </ListItemButton>
+          </CustomListItem>
+          <CustomListItem
+            onClick={() => {
+              vacancyAlarmOnClickHandler();
+              setOpen(false);
+            }}
+          >
+            <ListItemButton onClick={() => ({})}>
+              <IconButton
+                icoUrl={alarmIcon}
+                icoAlt="user"
+                width="24px"
+                height="24px"
+              />
+              <MenuTitle>빈자리 알림 등록</MenuTitle>
             </ListItemButton>
           </CustomListItem>
           {isLoggedIn && (

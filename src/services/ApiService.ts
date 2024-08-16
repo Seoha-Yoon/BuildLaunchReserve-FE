@@ -49,7 +49,7 @@ class Api {
 
   public static delete = async <T>(
     url: string,
-    data: any
+    data?: any
   ): Promise<CommonResponse<T>> => {
     const response = await axiosInstance.delete<CommonResponse<T>>(url, {
       data,

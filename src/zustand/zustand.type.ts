@@ -34,15 +34,18 @@ export interface ThingSelectAction {
 }
 
 export interface ModalState {
-  headerTitle: string;
-  mainContent: string[];
-  modalType: string;
+  headerTitle?: string;
+  mainContent?: string[];
+  modalType?: string;
+  modalAction?: () => void;
 }
 
 export interface ModalAction {
   setHeaderTitle: (title: string) => void;
   setMainContent: (contents: string[]) => void;
   setModalType: (type: string) => void;
+  setModal: (modal: ModalState) => void;
+  setModalAction: (action: () => void) => void;
   reset: () => void;
 }
 

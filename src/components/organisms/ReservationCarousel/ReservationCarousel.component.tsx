@@ -1,4 +1,4 @@
-import { Box, styled } from "@mui/material";
+import { Box, styled, Typography } from "@mui/material";
 import { FC } from "react";
 import { ReservationCard } from "../../molecules/ReservationCard";
 import { ReservatoinCarouselProps } from "./ReservationCarousel.type";
@@ -10,7 +10,7 @@ const CarouselWrapper = styled(Box)(({ theme }) => ({
   },
   overflowX: "auto",
   position: "relative",
-  width: "100%",
+  width: "calc(100% + 20px)",
 }));
 
 const CarouselContentWrapper = styled(Box)(({ theme }) => ({
@@ -46,7 +46,7 @@ export const ReservationCarousel: FC<ReservatoinCarouselProps> = ({
         </CarouselContentWrapper>
       ))
     ) : (
-      <div> 예정된 예약이 없습니다.</div>
+      <Typography fontSize="14px"> 예정된 예약이 없습니다.</Typography>
     )}
   </CarouselWrapper>
 );

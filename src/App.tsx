@@ -17,6 +17,7 @@ import {
   FallbackComponent,
   ErrorHandlingComponent,
 } from "./pages";
+import { VacancyAlarmPage } from "./pages/VacancyAlarmPage/VacancyAlarm";
 
 const LoggedInApp = () => (
   <Routes>
@@ -26,6 +27,7 @@ const LoggedInApp = () => (
         <Route path="/signup" element={<AdditionalInfoMainPage />} />
         <Route path="/mypage" element={<MyPage />} />
         <Route path="/reservation" element={<ReservationPage />} />
+        <Route path="/vacancy-alarm" element={<VacancyAlarmPage />} />
         <Route
           path="/reservation/complete"
           element={<ReservationCompleteMain />}

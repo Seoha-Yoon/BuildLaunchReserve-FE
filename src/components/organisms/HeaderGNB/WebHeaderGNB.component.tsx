@@ -75,6 +75,7 @@ export const WebHeaderGNB: FC<WebHeaderGNBType> = ({
   menuList,
   menuItemClickHandler,
   reserveButtonClickHandler,
+  vacancyAlarmOnClickHandler,
 }) => {
   const [hover, setHover] = useState<boolean>(false);
 
@@ -116,6 +117,9 @@ export const WebHeaderGNB: FC<WebHeaderGNBType> = ({
         </Menu>
         <MenuTitle onClick={myPageOnClickHandler}>
           <Typography fontSize={18}>마이페이지</Typography>
+        </MenuTitle>
+        <MenuTitle onClick={vacancyAlarmOnClickHandler}>
+          <Typography fontSize={18}>빈자리 알림 등록</Typography>
         </MenuTitle>
       </MenuWrapper>
       <LogoutWrapper onClick={logoutHandler}>

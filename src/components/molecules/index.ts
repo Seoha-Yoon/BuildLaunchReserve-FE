@@ -7,3 +7,4 @@ export * from "./ReservationDateInfo";
 export * from "./SlackLogin";
 export * from "./ImageCard";
 export * from "./ReservationProfile";
+export * from "./AlarmCard";

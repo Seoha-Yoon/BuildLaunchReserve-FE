@@ -8,3 +8,5 @@ export * from "./Dialog";
 export * from "./DialogAction";
 export * from "./DialogContent";
 export * from "./DialogTitle";
+export * from "./RoundChip";
+export * from "./Tab";
