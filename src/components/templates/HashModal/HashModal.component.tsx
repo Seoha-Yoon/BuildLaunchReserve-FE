@@ -18,7 +18,7 @@ export const HashModal = () => {
   const navigate = useNavigate();
   const { isLoggedIn, atk } = useAuthStore();
 
-  const { headerTitle, mainContent, modalType } = useModalStore();
+  const { headerTitle, mainContent, modalType, modalAction } = useModalStore();
 
   useEffect(() => {
     if (location.hash) {
@@ -58,6 +58,8 @@ export const HashModal = () => {
         });
         navigate(-1);
       }
+    } else {
+      modalAction?.();
     }
   };
 
@@ -77,14 +79,14 @@ export const HashModal = () => {
       {createPortal(
         location.hash === "#error" ? (
           <ErrorModal
-            headerTitle={headerTitle}
-            mainContent={mainContent}
+            headerTitle={headerTitle ?? ""}
+            mainContent={mainContent ?? [""]}
             handleModalClose={handleModalClose}
           />
         ) : location.hash === "#confirm" ? (
           <ConfirmModal
-            headerTitle={headerTitle}
-            mainContent={mainContent}
+            headerTitle={headerTitle ?? ""}
+            mainContent={mainContent ?? [""]}
             handleModalClose={handleModalClose}
             handleModalConfirm={handleModalConfirm}
           />

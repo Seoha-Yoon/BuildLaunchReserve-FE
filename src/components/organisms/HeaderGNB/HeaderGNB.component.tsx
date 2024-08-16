@@ -87,6 +87,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
       return menu?.name ?? "";
     }
     if (location.pathname === "/mypage") return "마이페이지";
+    if (location.pathname === "/vacancy-alarm") return "빈자리 알림 등록";
     return "Build X Launch Reserve";
   };
 
@@ -114,6 +115,17 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
     }
   };
 
+  const vacancyAlarmOnClickHandler = () => {
+    if (!isLoginPage) {
+      if (inSignUpPage) {
+        setAdditionalInfoRequireModal();
+      } else {
+        navigate("/vacancy-alarm");
+      }
+    } else {
+      setLoginRequireModal();
+    }
+  };
   return (
     <Box>
       {mobileScreen ? (
@@ -126,6 +138,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
           userInfo={userInfoResponse}
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}
+          vacancyAlarmOnClickHandler={vacancyAlarmOnClickHandler}
         />
       ) : (
         <WebHeaderGNB
@@ -136,6 +149,7 @@ export const HeaderGNB: FC<HeaderGNBType> = ({ isLoginPage }) => {
           menuList={useMenuResponse}
           menuItemClickHandler={handleMenuItemButtonClick}
           reserveButtonClickHandler={handleWebReserveMenuButtonClick}
+          vacancyAlarmOnClickHandler={vacancyAlarmOnClickHandler}
         />
       )}
     </Box>

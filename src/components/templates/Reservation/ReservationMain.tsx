@@ -1,6 +1,5 @@
 import { FC, useState, useEffect, useCallback } from "react";
 import dayjs from "dayjs";
-import customParseFormat from "dayjs/plugin/customParseFormat";
 import {
   styled,
   Grid,
@@ -26,6 +25,7 @@ import { useModalStore, useReservationStore } from "../../../zustand";
 import { useReservationMenu } from "../../../pages/ReservationPage/hooks/useReservationThing";
 import Format from "../../../services/FormatService";
 import { EAvailDay } from "../../../common/commonContants";
+import { createTimeTableWithStartAndEnd } from "../../../common/utils/timeTableUtils";
 
 const ReservationWrapper = styled(Grid)(({ theme }) => ({
   justifyContent: "center",
@@ -154,33 +154,11 @@ export const ReservationMain: FC<ReservationMainProps> = ({
     if (selectedDate && checkDisableDate(selectedDate)) {
       return;
     }
-    const morning: TimeTableDetail[] = [];
-    const afternoon: TimeTableDetail[] = [];
-
-    dayjs.extend(customParseFormat);
-    let startTime = dayjs(selectedThing.availStartTime, "HH:mm:ss");
-    const lastTime = dayjs(selectedThing.availEndTime, "HH:mm:ss");
-
-    // set morning time table
-    while (startTime < dayjs("12:00:00", "HH:mm:ss")) {
-      const endTime = startTime.add(selectedThing.intervalMin, "minute");
-      morning.push({
-        startTime: startTime.format("HH:mm").toString(),
-        endTime: endTime.format("HH:mm").toString(),
-      });
-
-      startTime = endTime;
-    }
-
-    while (startTime <= lastTime) {
-      const endTime = startTime.add(selectedThing.intervalMin, "minute");
-      afternoon.push({
-        startTime: startTime.format("HH:mm").toString(),
-        endTime: endTime.format("HH:mm").toString(),
-      });
-
-      startTime = endTime;
-    }
+    const { morning, afternoon } = createTimeTableWithStartAndEnd(
+      selectedThing?.availStartTime,
+      selectedThing?.availEndTime,
+      selectedThing?.intervalMin
+    );
 
     setTimeTable({ morning, afternoon });
   }, [selectedThing, selectedDate]);
