@@ -10,3 +10,4 @@ export * from "./DialogContent";
 export * from "./DialogTitle";
 export * from "./RoundChip";
 export * from "./Tab";
+export * from "./Toast";

@@ -7,6 +7,7 @@ import { ReserveFormType } from "../../../model/ReservationType";
 import Api from "../../../services/ApiService";
 import { ReserveMutationProps } from "./useReserveThing";
 import { queryKeys } from "../../../react-query";
+import { useToastStore } from "../../../zustand";
 
 async function cancelReservation(
   thingId: number | undefined,
@@ -35,6 +36,9 @@ export function useCancelReservation(): UseMutateFunction<
     {
       onSuccess: () => {
         queryClient.invalidateQueries([queryKeys.myPage]);
+        // 예약 취소 성공 시 토스트 메시지 노출
+        const { showToast } = useToastStore.getState();
+        showToast("취소되었습니다", "success");
       },
     }
   );

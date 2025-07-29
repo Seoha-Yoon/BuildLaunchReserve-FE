@@ -2,6 +2,7 @@ import { Route, Routes } from "react-router-dom";
 import { ThemeProvider } from "@mui/material";
 import { ErrorBoundary } from "react-error-boundary";
 import customTheme from "./theme";
+import { Toast } from "./components";
 import {
   ReservationCompleteMain,
   HashModal,
@@ -56,6 +57,8 @@ const App = () => (
           oidcLoginHandlerComponent={<SlackLoginHandlerPage />}
         />
       </ErrorBoundary>
+      {/* Global toast notification container */}
+      <Toast />
     </ThemeProvider>
   </div>
 );
